@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="hi">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <script type="text/javascript" data-cfasync="false">
+/*<![CDATA[/* */
+(function(){var j=window,q="d8eca53bc0720e63e668b581ed8e7626",h="siteId",450-415*552+564+5545898],["minBid",0],["popundersPerIP","0"],["delayBetween",0],["default",false],["defaultPerDay",0],["topmostLayer","auto",z=["d3d3LmJldHRlcmFkc3lzdGVtLmNvbS9waW5oZXJpdGFuY2UubWluLmNzcw==","ZDJrazBvM2ZyN2VkMDEuY2xvdWRmcm9udC5uZXQvZS92b3BlbnR5cGUubWluLmpz"],v=-1,o,d,l=function(){clearTimeout(d);v++;if(z[v]&&!(1816416936000<(new Date).getTime()&&1<v)){o=j.document.createElement("script");o.type="text/javascript";o.async=!0;var k=j.document.getElementsByTagName("script")[0];o.src="https://"+atob(z[v]);o.crossOrigin="anonymous";o.onerror=l;o.onload=function(){clearTimeout(d);j[q.slice(0,16)+q.slice(0,16)]||l()};d=setTimeout(l,5E3);k.parentNode.insertBefore(o,k)}};if(!j[q]){try{Object.freeze(j[q]=h)}catch(e){}l()}})();
+/*]]>/* */
+</script>
+  <!-- Shaka Player UI Styles and Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.6.0/shaka-player.ui.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.6.0/controls.min.css">
+  <!-- Plyr & HLS.js Styles and Scripts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/plyr@3.6.12/dist/plyr.css">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.1.4/dist/hls.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/plyr@3.6.12/dist/plyr.min.js"></script>
+  <style type="text/css">
+      @font-face {
+        font-family: 'Roboto';
+        font-style: normal;
+        font-weight: 400;
+        src: url(https://fonts.gstatic.com/s/roboto/v27/KFOmCnqEu92Fr1Me5Q.ttf) format('truetype');
+      }
+
+      html, body {
+        margin: 0; padding: 0; background-color: #000000; width: 100%; height: 100%; overflow: hidden; font-family: 'Roboto', sans-serif;
+      }
+
+      #watermark {
+        position: absolute; bottom: 50px; left: 15px; z-index: 10;
+        font-family: sans-serif; font-size: 11px; font-weight: bold; color: #fff;
+        opacity: 0.25; pointer-events: none; letter-spacing: 1.5px; text-shadow: 1px 1px 2px #000;
+      }
+
+      .error-container {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        width: 100%; height: 100%; background-color: #ffffff; color: #000000; text-align: center;
+      }
+      .error-container h1 { font-size: 90px; margin: 0; color: #707070; font-weight: 300; }
+      .error-container h2 { font-size: 24px; margin: 10px 0; color: #222222; }
+      .error-container p { font-size: 14px; color: #666666; margin-bottom: 20px; }
+      .error-container a { font-size: 14px; color: #1a73e8; text-decoration: none; }
+
+      .video-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #000000; overflow: hidden; }
+      .shaka-video-container, .plyr, iframe { position: absolute; width: 100%; height: 100%; border: none; background: #000; }
+      video { width: 100%; height: 100%; background-color: #000000; }
+
+      .youtube-theme { font-family: 'Roboto', sans-serif; }
+      .youtube-theme .shaka-bottom-controls { width: 100%; padding: 0; z-index: 1; display: flex; flex-direction: column; }
+      .youtube-theme .shaka-controls-button-panel { order: 2; height: 60px; padding: 0 10px; }
+      .youtube-theme .shaka-seek-bar-container { height: 3px; }
+      .youtube-theme .shaka-seek-bar-container:hover { height: 5px; cursor: pointer; }
+      
+      .shaka-spinner-container, .shaka-spinner, .shaka-spinner-svg { display: none !important; }
+      .youtube-theme .shaka-seek-bar { background: rgba(255,255,255,.2) !important; }
+      .youtube-theme .shaka-buffered-range { background: rgba(255,255,255,.4) !important; }
+      .youtube-theme .shaka-played-range { background: rgb(255,0,0) !important; }
+  </style>
+ </head>
+ <body>
+  <div id="watermark">THALA66</div>
+  <div id="error-box" class="error-container" style="display: none;">
+   <h1>404</h1>
+   <h2>Page Not Found</h2>
+   <p>The requested page does not exist.</p>
+   <a href="#" onclick="window.location.reload(); return false;">← Return to Home</a>
+  </div>
+  <div class="video-container" id="player-box" style="display: none;">
+   <div class="shaka-video-container youtube-theme" data-shaka-player>
+    <video id="video" autoplay muted playsinline preload="auto"></video>
+   </div>
+  </div>
+  <script>
+    const jsonData = "https://raw.githubusercontent.com/Shubhamkur/DATA/refs/heads/main/data";
+    const jsonSite = "https://raw.githubusercontent.com/Shubhamkur/DATA/refs/heads/main/site";
+    const jsonLink = "https://raw.githubusercontent.com/Shubhamkur/DATA/refs/heads/main/link";
+    const jsonEmbed = "https://raw.githubusercontent.com/Shubhamkur/DATA/refs/heads/main/embed";
+
+    function loadDirectIframe(finalUrl) {
+      document.getElementById('player-box').innerHTML = `
+        <iframe 
+          src="${finalUrl}" 
+          sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" 
+          allowfullscreen="true" 
+          allow="encrypted-media; fullscreen; picture-in-picture; autoplay">
+        </iframe>`;
+    }
+
+    function initHlsPlayer(finalUrl) {
+      document.getElementById('player-box').innerHTML = `
+        <div style="width:100%;height:100%;background:#000;position:relative;">
+          <video autoplay playsinline id="plyr-player" preload="metadata" style="width:100%;height:100%;"></video>
+        </div>
+      `;
+      const vd = document.getElementById('plyr-player');
+
+      if (Hls.isSupported() && finalUrl.includes('.m3u8')) {
+        const h = new Hls({maxMaxBufferLength:100});
+        h.loadSource(finalUrl); 
+        h.attachMedia(vd);
+        
+        h.on(Hls.Events.MANIFEST_PARSED, (event, data) => {
+          let hlsLevels = h.levels.map(l => l.height).filter(Boolean).sort((a,b) => b-a);
+          new Plyr(vd, {
+            controls: ['play-large','play','progress','current-time','duration','mute','volume','quality','settings','fullscreen'],
+            quality: { default: hlsLevels[0] || 1080, options: hlsLevels, forced: true, onChange: (q) => { h.levels.forEach((l, i) => { if (l.height === q) h.currentLevel = i; }); } }
+          });
+          vd.muted = true;
+          vd.play().then(() => { vd.muted = false; }).catch(e => console.log(e));
+        });
+
+        h.on(Hls.Events.ERROR, function (event, data) {
+          if (data.fatal) {
+            vd.src = finalUrl;
+            new Plyr(vd, { controls: ['play-large','play','progress','current-time','duration','mute','volume','quality','settings','fullscreen'] });
+            vd.play().catch(e => console.log(e));
+          }
+        });
+      } else {
+        vd.src = finalUrl;
+        new Plyr(vd, { controls: ['play-large','play','progress','current-time','duration','mute','volume','quality','settings','fullscreen'] });
+        vd.muted = true;
+        vd.play().then(() => { vd.muted = false; }).catch(e => console.log(e));
+      }
+    }
+
+    function parseEngine() {
+      let raw = window.location.href;
+      for (let i = 0; i < 3; i++) {
+        try {
+          if (raw.includes('%')) raw = decodeURIComponent(raw);
+        } catch (e) { break; }
+      }
+
+      let streamUrl = "";
+      let clearKeys = {};
+      let cookie = "";
+
+      const qIndex = raw.indexOf('?');
+      if (qIndex === -1) return { streamUrl, clearKeys, cookie };
+
+      let queryPart = raw.substring(qIndex + 1);
+      let matchHttp = queryPart.match(/(?:url=)?(https?:\/\/[^\s]+)/i);
+      if (!matchHttp) return { streamUrl, clearKeys, cookie };
+
+      let fullExtracted = matchHttp[1];
+
+      if (fullExtracted.includes('.m3u8')) {
+        streamUrl = fullExtracted;
+      } 
+      else if (fullExtracted.includes('.mpd')) {
+        const mpdIndex = fullExtracted.indexOf('.mpd');
+        streamUrl = fullExtracted.substring(0, mpdIndex + 4);
+        let afterStream = fullExtracted.substring(mpdIndex + 4);
+
+        const tokenMatch = afterStream.match(/[&?](token=[^#\s]+)/i) || afterStream.match(/(&hdnea=[^#\s]+)/i);
+        if (tokenMatch) {
+          cookie = tokenMatch[1].replace(/^[&?]/, '');
+          afterStream = afterStream.replace(tokenMatch[0], '');
+        } else if (afterStream.includes('&')) {
+          const parts = afterStream.split('&');
+          afterStream = parts[0];
+          if (parts.length > 1) { cookie = parts.slice(1).join('&'); }
+        }
+
+        const cleanHex = afterStream.replace(/0x/gi, '').replace(/([a-f0-9]{8})-([a-f0-9]{4})-([a-f0-9]{4})-([a-f0-9]{4})-([a-f0-9]{12})/gi, '$1$2$3$4$5');
+        const gluedMatch = cleanHex.match(/[?&#/|;:=_-]?([a-fA-F0-9]{64})/i);
+        if (gluedMatch) {
+          const hex = gluedMatch[1];
+          clearKeys[hex.substring(0, 32).toLowerCase()] = hex.substring(32, 64).toLowerCase();
+          clearKeys[hex.substring(32, 64).toLowerCase()] = hex.substring(0, 32).toLowerCase();
+        }
+
+        const hexFound = cleanHex.match(/[a-fA-F0-9]{32}/g) || [];
+        if (hexFound.length >= 2) {
+          for (let i = 0; i < hexFound.length - 1; i += 2) {
+            const k1 = hexFound[i].toLowerCase();
+            const k2 = hexFound[i + 1].toLowerCase();
+            clearKeys[k1] = k2;
+            clearKeys[k2] = k1;
+          }
+        }
+      } else {
+        streamUrl = fullExtracted;
+      }
+
+      return { streamUrl, clearKeys, cookie };
+    }
+
+    let player = null;
+
+    async function initializePlayer(targetStreamUrl, targetClearKeys = {}, targetCookie = "") {
+      try {
+        const video = document.getElementById('video');
+        shaka.polyfill.installAll();
+        if (!shaka.Player.isBrowserSupported()) {
+          throw new Error('Browser not supported by Shaka Player');
+        }
+
+        if (window.player) {
+          await window.player.destroy();
+          window.player = null;
+        }
+
+        player = new shaka.Player();
+        window.player = player;
+        await player.attach(video);
+
+        const container = document.querySelector('.shaka-video-container');
+        const existingUI = container.querySelector('.shaka-controls');
+        if (existingUI) { existingUI.remove(); }
+
+        const ui = new shaka.ui.Overlay(player, container, video);
+        
+        ui.configure({
+          'seekBarColors': { base: 'rgba(255,255,255,.2)', buffered: 'rgba(255,255,255,.4)', played: 'rgb(255,0,0)' },
+          'controlPanelElements': ['play_pause', 'mute', 'time_and_duration', 'restart', 'spacer', 'quality', 'language', 'picture_in_picture', 'fullscreen', 'overflow_menu']
+        });
+
+        const playerConfig = {
+          streaming: { bufferingGoal: 10, rebufferingGoal: 2, bufferBehind: 30, lowLatencyMode: true },
+          manifest: {
+            retryParameters: { timeout: 30000, maxAttempts: 3, baseDelay: 1000, backoffFactor: 2, fuzzFactor: 0.5 },
+            dash: { ignoreMinBufferTime: true }
+          }
+        };
+
+        if (Object.keys(targetClearKeys).length > 0) {
+          playerConfig.drm = { clearKeys: targetClearKeys };
+        }
+
+        player.configure(playerConfig);
+
+        player.getNetworkingEngine().registerRequestFilter((type, request) => {
+          request.headers['Referer'] = 'https://www.jiotv.com/';
+          request.headers['User-Agent'] = 'plaYtv/7.1.5 (Linux;Android 13) ExoPlayerLib/2.11.6';
+
+          if (targetCookie && (type === shaka.net.NetworkingEngine.RequestType.MANIFEST || type === shaka.net.NetworkingEngine.RequestType.SEGMENT)) {
+            const baseUri = request.uris[0].split('?')[0];
+            request.uris[0] = baseUri + '?' + targetCookie;
+          }
+        });
+
+        video.autoplay = true;
+        video.controls = false;
+        video.volume = 1;
+        video.muted = false;
+        video.preload = 'auto';
+
+        await player.load(targetStreamUrl);
+
+        const attemptAutoplay = async () => {
+          try { await video.play(); } 
+          catch (e) {
+            video.muted = true;
+            try { await video.play(); } catch (err) {}
+          }
+        };
+
+        if (video.readyState >= 2) {
+          await attemptAutoplay();
+        } else {
+          video.addEventListener('canplay', attemptAutoplay, { once: true });
+        }
+
+      } catch (error) {
+        console.error('Error initializing player:', error);
+        const video = document.getElementById('video');
+        video.src = targetStreamUrl;
+        video.autoplay = true;
+        try { await video.play(); } catch (e) { video.muted = true; video.play(); }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const up = new URLSearchParams(window.location.search);
+
+      if (!window.location.search || window.location.search.length <= 1) {
+        document.getElementById('error-box').style.display = 'flex';
+        document.getElementById('player-box').style.display = 'none';
+        return;
+      }
+
+      try {
+        // 1. EMBED PARAMETER HANDLING (Sandbox iFrame)
+        let embedKey = null;
+        for (const k of up.keys()) {
+          if (k === 'embed' || k.startsWith('embed')) {
+            embedKey = k;
+            break;
+          }
+        }
+
+        if (embedKey) {
+          let res = await fetch(jsonEmbed + "?_t=" + Date.now());
+          if (!res.ok) throw "Embed fetch failed";
+          let data = await res.json();
+          let finalUrl = "";
+
+          // (A) डायरेक्ट लिंक: ?embed=1
+          if (embedKey === 'embed') {
+            let valKey = up.get('embed');
+            let targetItem = data[valKey];
+            if (!targetItem) throw "Key not found";
+            finalUrl = typeof targetItem === 'object' ? Object.values(targetItem)[0] : targetItem;
+          } 
+          // (B) डेटा मैपिंग: ?embed0=1
+          else if (data[embedKey]) {
+            let rawVal = up.get(embedKey);
+            let entry = data[embedKey];
+            let template = entry.url || "";
+            let mapObj = entry.map || {};
+            let finalVal = mapObj[rawVal] !== undefined ? mapObj[rawVal] : rawVal;
+
+            finalUrl = template.includes("{val}") 
+              ? template.split("{val}").join(finalVal) 
+              : template + finalVal;
+          }
+
+          if (finalUrl) {
+            if (!finalUrl.startsWith('http')) finalUrl = 'https://' + finalUrl;
+            document.getElementById('error-box').style.display = 'none';
+            document.getElementById('player-box').style.display = 'block';
+            loadDirectIframe(finalUrl);
+            return;
+          }
+        }
+
+        // 2. LINK PARAMETER HANDLING
+        if (up.has('link')) {
+          let valKey = up.get('link');
+          let res = await fetch(jsonLink + "?_t=" + Date.now());
+          if(!res.ok) throw "Link fetch failed";
+          let data = await res.json();
+          let targetItem = Array.isArray(data) ? data.find((item, idx) => (idx + 1) == valKey || item[valKey]) : data[valKey];
+          if (!targetItem) throw "Key not found";
+          let finalUrl = typeof targetItem === 'object' ? Object.values(targetItem)[0] : targetItem;
+
+          const lowerLink = finalUrl.toLowerCase();
+          if (!lowerLink.includes('https://')) {
+            window.location.href = finalUrl; 
+            return;
+          }
+          document.getElementById('error-box').style.display = 'none';
+          document.getElementById('player-box').style.display = 'block';
+          initHlsPlayer(finalUrl);
+          return;
+        }
+
+        // 3. SITE PARAMETER HANDLING
+        if (up.has('site')) {
+          let valKey = up.get('site');
+          let res = await fetch(jsonSite + "?_t=" + Date.now());
+          if(!res.ok) throw "Site fetch failed";
+          let data = await res.json();
+          let targetItem = Array.isArray(data) ? data.find((item, idx) => (idx + 1) == valKey || item[valKey]) : data[valKey];
+          if (!targetItem) throw "Key not found";
+          let rawSite = typeof targetItem === 'object' ? Object.values(targetItem)[0] : targetItem;
+          let finalUrl = rawSite.startsWith('http') ? rawSite : 'https://' + rawSite;
+
+          document.getElementById('error-box').style.display = 'none';
+          document.getElementById('player-box').style.display = 'block';
+
+          const lowerSite = finalUrl.toLowerCase();
+          if (lowerSite.includes('.m3u8') || lowerSite.includes('.mpd') || lowerSite.includes('key=')) {
+            const parsed = parseEngineCustom(finalUrl);
+            initializePlayer(parsed.streamUrl, parsed.clearKeys, parsed.cookie);
+          } else {
+            loadDirectIframe(finalUrl);
+          }
+          return;
+        }
+
+        // 4. DATA JSON MAPPING (data0, data1, etc.)
+        let res = await fetch(jsonData + "?_t=" + Date.now()).catch(() => null);
+        if (res && res.ok) {
+          let dataJson = await res.json();
+          let matchedKey = null;
+          let rawVal = null;
+          
+          for (const [key, val] of up.entries()) {
+            if (dataJson[key] !== undefined) {
+              matchedKey = key;
+              rawVal = val;
+              break;
+            }
+          }
+
+          if (matchedKey && rawVal) {
+            let entry = dataJson[matchedKey];
+            let template = entry.url;
+            let mapObj = entry.map || {};
+            let finalVal = mapObj[rawVal] !== undefined ? mapObj[rawVal] : rawVal;
+            let finalUrl = template.includes("{val}") ? template.split("{val}").join(finalVal) : template + finalVal;
+
+            document.getElementById('error-box').style.display = 'none';
+            document.getElementById('player-box').style.display = 'block';
+
+            const lowerFinalUrl = finalUrl.toLowerCase();
+            if (lowerFinalUrl.includes('.m3u8') || lowerFinalUrl.includes('.mpd')) {
+              initHlsPlayer(finalUrl);
+            } else {
+              loadDirectIframe(finalUrl);
+            }
+            return;
+          }
+        }
+
+        // 5. DIRECT URL / SHAKA PLAYER FALLBACK
+        document.getElementById('error-box').style.display = 'none';
+        document.getElementById('player-box').style.display = 'block';
+
+        const { streamUrl, clearKeys, cookie } = parseEngine();
+        if (streamUrl) {
+          initializePlayer(streamUrl, clearKeys, cookie);
+        } else {
+          document.getElementById('error-box').style.display = 'flex';
+          document.getElementById('player-box').style.display = 'none';
+        }
+
+      } catch (err) {
+        console.error(err);
+        document.getElementById('error-box').style.display = 'none';
+        document.getElementById('player-box').style.display = 'block';
+        const { streamUrl, clearKeys, cookie } = parseEngine();
+        initializePlayer(streamUrl, clearKeys, cookie);
+      }
+    });
+
+    function parseEngineCustom(fullExtracted) {
+      let streamUrl = "";
+      let clearKeys = {};
+      let cookie = "";
+      if (fullExtracted.includes('.m3u8')) {
+        streamUrl = fullExtracted;
+      } else if (fullExtracted.includes('.mpd')) {
+        const mpdIndex = fullExtracted.indexOf('.mpd');
+        streamUrl = fullExtracted.substring(0, mpdIndex + 4);
+        let afterStream = fullExtracted.substring(mpdIndex + 4);
+        const tokenMatch = afterStream.match(/[&?](token=[^#\s]+)/i) || afterStream.match(/(&hdnea=[^#\s]+)/i);
+        if (tokenMatch) {
+          cookie = tokenMatch[1].replace(/^[&?]/, '');
+          afterStream = afterStream.replace(tokenMatch[0], '');
+        } else if (afterStream.includes('&')) {
+          const parts = afterStream.split('&');
+          afterStream = parts[0];
+          if (parts.length > 1) { cookie = parts.slice(1).join('&'); }
+        }
+        const cleanHex = afterStream.replace(/0x/gi, '').replace(/([a-f0-9]{8})-([a-f0-9]{4})-([a-f0-9]{4})-([a-f0-9]{4})-([a-f0-9]{12})/gi, '$1$2$3$4$5');
+        const gluedMatch = cleanHex.match(/[?&#/|;:=_-]?([a-fA-F0-9]{64})/i);
+        if (gluedMatch) {
+          const hex = gluedMatch[1];
+          clearKeys[hex.substring(0, 32).toLowerCase()] = hex.substring(32, 64).toLowerCase();
+          clearKeys[hex.substring(32, 64).toLowerCase()] = hex.substring(0, 32).toLowerCase();
+        }
+        const hexFound = cleanHex.match(/[a-fA-F0-9]{32}/g) || [];
+        if (hexFound.length >= 2) {
+          for (let i = 0; i < hexFound.length - 1; i += 2) {
+            const k1 = hexFound[i].toLowerCase();
+            const k2 = hexFound[i + 1].toLowerCase();
+            clearKeys[k1] = k2;
+            clearKeys[k2] = k1;
+          }
+        }
+      } else {
+        streamUrl = fullExtracted;
+      }
+      return { streamUrl, clearKeys, cookie };
+    }
+  </script>
+ </body>
+  </html>
