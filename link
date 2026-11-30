@@ -1,0 +1,60 @@
+{"40":"https://stream-through-spark.lovable.app/api/proxy?u=http%3A%2F%2Flive.ftpbdlive.com%3A8080%2Flive%2FFTPBD-LIVETV%2FFTPBD-2026%2F19.m3u8",
+"39":"https://stream-through-spark.lovable.app/api/proxy?u=http%3A%2F%2Flive.ftpbdlive.com%3A8080%2Flive%2FFTPBD-LIVETV%2FFTPBD-2026%2F15.m3u8",
+"38":"https://stream-through-spark.lovable.app/api/proxy?u=http%3A%2F%2Flive.ftpbdlive.com%3A8080%2Flive%2FFTPBD-LIVETV%2FFTPBD-2026%2F22.m3u8",
+"37":"https://live.msnetworks.net/ten-sports/master.m3u8",
+"36":"https://live.msnetworks.net/ptv-sports/master.m3u8",
+"35":"https://live.msnetworks.net/a-sports/master.m3u8",
+"34":"https://nkafmbewiff.gpcdn.net/tile_2/master.m3u8",
+"33":"https://mbgthz-veto.akamaized.net/f98c8ae68a354ab59a4e28e3dd700d4f/playlist.m3u8",
+"32":"https://rtmp01.voaplus.com/hls/6x6ik312qk4grfxocfcv.m3u8",
+
+"31":"https://hrt-stream.movie.af/live/smil:solhetv.smil/playlist.m3u8",
+"30":"https://bdtop1.tvhunter.top/T-SPORTS-HD/index.m3u8",
+
+
+
+
+"29":"https://d3bq19vx8xhpwy.cloudfront.net/live/myStream/playlist.m3u8",
+"28":"https://lbgo.bozztv.com/ssh101/ssh101/pksportshd/playlist.m3u8",
+
+
+"27":"https://real-vk.proxy.nellaiiptv.com/SDMEDIA/index.m3u8",
+
+
+
+"26":"https://flussonic.defineatoz.com/PTV/index.m3u8",
+"25":"https://flussonic.defineatoz.com/starsportsselect2sw/tracks-v1a1/mono.m3u8",
+"24":"https://flussonic.defineatoz.com/starsportsselect1/tracks-v1/mono.m3u8",
+"23":"https://flussonic.defineatoz.com/Starsports1/tracks-v1a1/mono.m3u8",
+
+
+"22":"https://d36r8jifhgsk5j.cloudfront.net/Willow_TV.m3u8",
+ "21":"https://amg01269-amg01269c1-sportstribal-emea-5204.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg01269-willowtvfast-willowplus-sportstribalemea/playlist.m3u8",
+
+
+"20":"https://stream.ottplus.live/live/ten_1_hd_abr/live/ten_1_hd_720/chunks.m3u8",
+"19":"https://stream.ottplus.live/live/ten_2_hd_abr/live/ten_2_hd_720/chunks.m3u8",
+"18":"https://stream.ottplus.live/live/ten_5_hd_abr/live/ten_5_hd_720/chunks.m3u8",
+"17":"https://stream.ottplus.live/live/ten_cricket_hd_abr/live/ten_cricket_hd_720/chunks.m3u8",
+
+
+
+
+"16":"https://tvsen7.aynaott.com/Sports1/index.m3u8",
+"15":"http://tvsen5.aynascope.net/willowhd/index.m3u8",
+"14":"https://tvsen5.aynaott.com/TnMn5kZz8aLm/index.m3u8",
+"13":"https://tvsen5.aynaott.com/kP9vX2mZ7qL5wN3t/index.m3u8",
+"12":"https://tvsen6.aynaott.com/zv68oqPDu7MZZwmHhRxt/tracks-v1a1/mono.ts.m3u8",
+"11":"https://tvsen7.aynascope.net/zY3hJ7pQ2vM5gD8s/index.m3u8",
+"10":"https://tvsen7.aynascope.net/rEBp38Ax/index.m3u8",
+"9":"http://tvsen7.aynascope.net/sspts1/index.m3u8",
+"8": "https://tvsen7.aynaott.com/ssport2hd/index.m3u8",
+"7": "https://tvsen5.aynaott.com/cXPB2LKkErN9/index.m3u8",
+"6": "https://tvsen6.aynaott.com/beinsports/index.m3u8",
+"5": "https://tvsen6.aynaott.com/TntSports1HD/index.m3u8",
+"4": "https://tvsen6.aynaott.com/btSport1/index.m3u8",
+"3": "https://tvsen7.aynaott.com/tsn3/index.m3u8",
+"2": "https://tvsen7.aynascope.net/tsn2/index.m3u8",
+"1": "https://tvsen7.aynaott.com/tsn1/index.m3u8"
+
+}
