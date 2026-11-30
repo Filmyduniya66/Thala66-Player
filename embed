@@ -1,0 +1,77 @@
+{
+  "1": "https://sonucdn-v5.pages.dev/channel/all",
+  "2": "https://sonucdn-v5.pages.dev/channel/ten3",
+  "3":"https://sonucdn-v5.pages.dev/channel/willow",
+  "4":"https://sonucdn-v5.pages.dev/channel/prime.html",
+"5":"https://allrounder3-0.pages.dev/eng",
+"6":"https://allrounder3-0.pages.dev/cricket/sony-3",
+"7":"https://allrounder-live12.pages.dev/hotstar",
+"8":"https://cinexfootball.pages.dev/sony3/",
+"9":"https://elitexcore-live.pages.dev/?id=ios",
+"10":"https://elitexcore-live.pages.dev/?id=hindi",
+"11":"https://cinearena-live.pages.dev/?id=ios-hindi3",
+
+
+
+
+"embed0": {
+    "url": "https://sportlink10-ajp.pages.dev/ios2?url=https://sportlinks10.lovable.app/api/proxy?u=https://dishmt.slivcdn.com/hls/live/{val}/hdntl=exp=1796091002~acl=%2f*~id=cf96f220-db09-4662-a097-3d00b773725e~data=hdntl~hmac=7cc5f2cffad7cd485c26e52bb5e4d3d08535cf21357c9b91faf8244bcf97f1ce/master_3500.m3u8",
+    "map": {
+    "1": "2011671/SETHD",
+    "2": "2011749/SABHD",
+    "3": "2011740/SonyMarathi",
+    "4": "2011741/SonyPalSD",
+    "5": "2011641/SonyAathSD",
+    "6": "2011746/SonyYaySD",
+    "7": "2011670/SonyMaxhd",
+    "8": "2011745/SonyMaxSD",
+    "9": "2011906/SonyWah",
+    "10": "2011908/MAX2",
+    "11": "2011748/PIXHD",
+    "12": "2011747/TEN1HD",
+    "13": "2011739/TEN1SD",
+    "14": "2020434/TEN2HD",
+    "15": "2020590/TEN2SD",
+    "16": "2020591/TEN3HD",
+    "17": "2020592/TEN3SD",
+    "18": "2020589/ten4hd",
+    "19": "2020437/ten4sd",
+    "20": "2020593/SONYSIXHD",
+    "21": "2020594/SONYSIXSD",
+    "22": "2011907/SonyBBCEarthHD"
+}
+
+
+
+  },
+
+
+
+"embed1": {
+    "url": "https://sportlink10-ajp.pages.dev/ios2?url=https://sportlinks10.lovable.app/api/proxy?u=https://allinonereborn2.online/sony-new/playlists/{val}",
+    "map": {
+      "1": "sony_hd.m3u8",
+      "2": "sab_hd.m3u8",
+      "3": "sony_marathi.m3u8",
+      "4": "sony_pal.m3u8",
+      "5": "sony_aath.m3u8",
+      "6": "sony_yay.m3u8",
+      "7": "sony_max_hd.m3u8",
+      "8": "sony_max.m3u8",
+      "9": "sony_wah.m3u8",
+      "10": "sony_max2.m3u8",
+      "11": "sony_pix_hd.m3u8",
+      "12": "sony_ten1_hd.m3u8",
+      "13": "sony_ten1.m3u8",
+      "14": "sony_ten2_hd.m3u8",
+      "15": "sony_ten2.m3u8",
+      "16": "sony_ten3_hd.m3u8",
+      "17": "sony_ten3.m3u8",
+      "18": "sony_ten4_hd.m3u8",
+      "19": "sony_ten4.m3u8",
+      "20": "sony_ten5_hd.m3u8",
+      "21": "sony_ten5.m3u8",
+      "22": "bbc_earth.m3u8"
+    }
+  }
+}
