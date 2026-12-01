@@ -1,10 +1,10 @@
-{"000":"https://dishmt.slivcdn.com/hls/live/2020591-b/TEN3HD/hdntl=exp=1796177327~acl=%2f*~id=13140836860224421923243941771235~data=hdntl~hmac=a60a3be439a578efc3754c9de314e27670f68f9c6ca077c58a09452e62b2586e/master_3500.m3u8",
-"00":"https://dishmt.slivcdn.com/hls/live/2020592-b/TEN3SD/hdntl=exp=1796177327~acl=%2f*~id=13140836860224421923243941771235~data=hdntl~hmac=a60a3be439a578efc3754c9de314e27670f68f9c6ca077c58a09452e62b2586e/master_3500.m3u8",
+{"000":"https://cine-proxy.pages.dev/universal?url=https://dishmt.slivcdn.com/hls/live/2020591/TEN3HD/hdntl=exp=1796155480~acl=%2f*~id=57b2d882-a61d-4cf6-a771-c0bd8c78494e~data=hdntl~hmac=978b6df840420bf565bc3d407a13dd22220637b10f34d24cef3a1b90e941711b/master_2000.m3u8",
+"00":"https://cinearena.fun/proxy/universal.php?url=https://dishmt.slivcdn.com/hls/live/2020591/TEN3HD/hdntl=exp=1796155480~acl=%2f*~id=57b2d882-a61d-4cf6-a771-c0bd8c78494e~data=hdntl~hmac=978b6df840420bf565bc3d407a13dd22220637b10f34d24cef3a1b90e941711b/master_3500.m3u8",
 
-"0":"https://liveakmt-p-md.slivcdn.com/hls/live/2119941/cricodi_3011/TEL/master.m3u8?hdnea=exp=1796118657~acl=/*~id=09b37504b85f92b8d00123e3859e404f-1796020869791~hmac=cfbb5c6adbd92b81dd8077921f8745e9e7f0c36e5fd77eb07adb3295a643f0f5",
+"0":"https://liveakdai-p.slivcdn.com/hls/live/2119921/cricodi_2611/HIN/master.m3u8?hdnea=exp=1796109630~acl=/*~id=13140836860224421923243941771235~hmac=55a38f49ea1bf19bd833ef353c886ef3be09d74547b765f8d8714086c2641c41",
 
 
-   "1": "https://a96aivottlinear-a.akamaihd.net/OTTB/iad-nitro/live/clients/dash/enc/lh8ttkfw9o/out/v1/541944e02297413c8df5241fadc939ec/cenc.mpdbc9a3702a01b3be164436b8954a2fbbb2416a00c47bd045286c8592295865bd7",
+   "1": "https://a96aivottlinear-a.akamaihd.net/OTTB/iad-nitro/live/clients/dash/enc/kucf2h1t9d/out/v1/6507895d82844936aa867ed310affcce/cenc.mpd43791556ff6b879056f156ce170c4597940301c0276c3ff783397a48d3d2f43b",
 
 
    "2": "https://r2.amml.in/sony-ten-3-hd/live.m3u8",
