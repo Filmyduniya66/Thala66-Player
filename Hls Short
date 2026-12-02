@@ -2,12 +2,6 @@ export default {
   async fetch(request) {
     const url = new URL(request.url);
     const path = url.pathname.toLowerCase();
-    const accept = request.headers.get("Accept") || "";
-
-    // 1. Direct browser me kholne se rokne ke liye
-    if (path === "/" || path === "" || !path.endsWith(".m3u8") || accept.includes("text/html")) {
-      return new Response("Access Denied", { status: 403 });
-    }
 
     const playlistUrl = "https://raw.githubusercontent.com/sportlive18/Sonyliv-Playlist-Autoupdate/refs/heads/main/sony.m3u";
 
@@ -17,7 +11,7 @@ export default {
       });
 
       if (!response.ok) {
-        return new Response("Playlist error", { status: 502 });
+        return new Response("Playlist load nathi thai shaki", { status: 502 });
       }
 
       const text = await response.text();
@@ -40,44 +34,30 @@ export default {
         }
       }
 
+      if (path === "/" || path === "") {
+        const list = Object.keys(channels)
+          .map(k => `${url.origin}${k}`)
+          .join("\n");
+        return new Response(list || "Koi channel nathi mali", {
+          headers: { "Content-Type": "text/plain" }
+        });
+      }
+
       const targetUrl = channels[path];
-      if (!targetUrl) {
-        return new Response("Not Found", { status: 404 });
+      if (targetUrl) {
+        return new Response(null, {
+          status: 302,
+          headers: {
+            "Location": targetUrl,
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "no-cache"
+          }
+        });
       }
 
-      // 2. Redirect ki jagah content fetch karke serve karna (Asli URL hide rahega)
-      const streamRes = await fetch(targetUrl, {
-        headers: {
-          "User-Agent": request.headers.get("User-Agent") || "Mozilla/5.0"
-        }
-      });
-
-      if (!streamRes.ok) {
-        return new Response("Stream unavailable", { status: 502 });
-      }
-
-      let m3u8Text = await streamRes.text();
-
-      // Relative links ko fix karna taaki player me stream smoothly chale
-      const baseUrl = streamRes.url || targetUrl;
-      m3u8Text = m3u8Text.split("\n").map(line => {
-        const trimmed = line.trim();
-        if (trimmed && !trimmed.startsWith("#") && !trimmed.startsWith("http")) {
-          return new URL(trimmed, baseUrl).href;
-        }
-        return line;
-      }).join("\n");
-
-      return new Response(m3u8Text, {
-        status: 200,
-        headers: {
-          "Content-Type": "application/vnd.apple.mpegurl",
-          "Access-Control-Allow-Origin": "*",
-          "Cache-Control": "no-cache"
-        }
-      });
+      return new Response("Channel not found", { status: 404 });
     } catch (err) {
-      return new Response("Error", { status: 500 });
+      return new Response("Error: " + err.message, { status: 500 });
     }
   }
 };
