@@ -1,15 +1,15 @@
 {"000":"https://cine-proxy.pages.dev/universal?url=https://dishmt.slivcdn.com/hls/live/2020591/TEN3HD/hdntl=exp=1796155480~acl=%2f*~id=57b2d882-a61d-4cf6-a771-c0bd8c78494e~data=hdntl~hmac=978b6df840420bf565bc3d407a13dd22220637b10f34d24cef3a1b90e941711b/master_2000.m3u8",
 "00":"https://cinearena.fun/proxy/universal.php?url=https://dishmt.slivcdn.com/hls/live/2020591/TEN3HD/hdntl=exp=1796155480~acl=%2f*~id=57b2d882-a61d-4cf6-a771-c0bd8c78494e~data=hdntl~hmac=978b6df840420bf565bc3d407a13dd22220637b10f34d24cef3a1b90e941711b/master_3500.m3u8",
 
-"0":"https://liveakdai-p.slivcdn.com/hls/live/2119921/cricodi_2611/HIN/master.m3u8?hdnea=exp=1796109630~acl=/*~id=13140836860224421923243941771235~hmac=55a38f49ea1bf19bd833ef353c886ef3be09d74547b765f8d8714086c2641c41",
+"0":"https://jute-chappal.lovable.app/api/public/hls?url=https://jo-isp-sa-block-kare-uski-maa-ki-xhud.pages.dev//sliv/ten3hd.m3u8",
 
 
-   "1": "https://a96aivottlinear-a.akamaihd.net/OTTB/iad-nitro/live/clients/dash/enc/kucf2h1t9d/out/v1/6507895d82844936aa867ed310affcce/cenc.mpd43791556ff6b879056f156ce170c4597940301c0276c3ff783397a48d3d2f43b",
+   "1": "",
 
 
-   "2": "https://r2.amml.in/sony-ten-3-hd/live.m3u8",
+   "2": "",
 
-   "3": "https://jute-chappal.lovable.app/api/public/hls?url=https://jo-isp-sa-block-kare-uski-maa-ki-xhud.pages.dev//sliv/ten3hd.m3u8",
+   "3": "",
     
    
 
@@ -26,9 +26,12 @@
 "9": "https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/tdijwiga2k/out/v1/f5fde318678f4f7583bf27b7231bde1f/cenc.mpdfa34fa8c90336dd528c7a23871cad1fe552a78d1aeb74f1650d68255c5749408",
 
 "10":"https://a96aivottlinear-a.akamaihd.net/OTTB/iad-nitro/enc/1vdoqfiqvt/out/v1/0fbbc55b90b74ce9b62ef2cf1391951d/cenc.mpd552a78d1aeb74f1650d68255c5749408fa34fa8c90336dd528c7a23871cad1fe",
+"11":"https://stream-sprout-proxy.lovable.app/api/proxy?u=https://d1iwj24qiokrul.cloudfront.net/live/media/Unite8_Sports_1_HD/dash/Unite8_Sports_1_HD.mpd8c5ea12b47f007566c9057195af6d1fb5152dd5304644971b67a86a1c8534515",
 
-"11":"https://stream-sprout-proxy.lovable.app/api/proxy?u=https://d1iwj24qiokrul.cloudfront.net/live/media/Unite8_Sports_1_HD/dash/Unite8_Sports_1_HD.mpd91f5211b3df24094acba29bbe937c97f883acc4b6347335a5293e54e28e916a0",
-"12":"https://wbd.skandha.tv/EuroSport_HD/EuroSport_HD.isml/.mpd12ed56d780abcfebcd23aa27e4ac50156784567890abcfebcd23aa27e4ac2814"
+
+"12":"https://wbd.skandha.tv/EuroSport_HD/EuroSport_HD.isml/.mpd12ed56d780abcfebcd23aa27e4ac50156784567890abcfebcd23aa27e4ac2814",
+
+"13":"https://stream-sprout-proxy.lovable.app/api/proxy?u=https://d1iwj24qiokrul.cloudfront.net/live/media/Unite8_Sports_1_HD/dash/Unite8_Sports_1_HD.mpd91f5211b3df24094acba29bbe937c97f883acc4b6347335a5293e54e28e916a0"
 
 
 }
