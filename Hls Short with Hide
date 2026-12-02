@@ -3,20 +3,6 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname.toLowerCase();
 
-    const accept = request.headers.get("Accept") || "";
-    const secFetchDest = request.headers.get("Sec-Fetch-Dest") || "";
-    const secFetchMode = request.headers.get("Sec-Fetch-Mode") || "";
-
-    // Direct browser navigation ane non-.m3u8 links block karo
-    if (
-      !path.endsWith(".m3u8") ||
-      accept.includes("text/html") ||
-      secFetchDest === "document" ||
-      secFetchMode === "navigate"
-    ) {
-      return new Response("Access Denied", { status: 403 });
-    }
-
     const playlistUrl = "https://raw.githubusercontent.com/sportlive18/Sonyliv-Playlist-Autoupdate/refs/heads/main/sony.m3u";
 
     try {
@@ -48,6 +34,15 @@ export default {
         }
       }
 
+      if (path === "/" || path === "") {
+        const error = Object.keys(channels)
+          .map(k => `${url.origin}${k}`)
+          .join("\n");
+        return new Response(list || "Koi channel nathi mali", {
+          headers: { "Content-Type": "text/plain" }
+        });
+      }
+
       const targetUrl = channels[path];
       if (targetUrl) {
         return new Response(null, {
@@ -55,7 +50,7 @@ export default {
           headers: {
             "Location": targetUrl,
             "Access-Control-Allow-Origin": "*",
-            "Cache-Control": "no-store"
+            "Cache-Control": "no-cache"
           }
         });
       }
