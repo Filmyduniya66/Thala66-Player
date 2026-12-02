@@ -2,10 +2,18 @@ export default {
   async fetch(request) {
     const url = new URL(request.url);
     const path = url.pathname.toLowerCase();
-    const accept = request.headers.get("Accept") || "";
 
-    // 1. Root URL (/), non-.m3u8 links, ane browser (HTML) view block karo
-    if (!path.endsWith(".m3u8") || accept.includes("text/html")) {
+    const accept = request.headers.get("Accept") || "";
+    const secFetchDest = request.headers.get("Sec-Fetch-Dest") || "";
+    const secFetchMode = request.headers.get("Sec-Fetch-Mode") || "";
+
+    // Direct browser navigation ane non-.m3u8 links block karo
+    if (
+      !path.endsWith(".m3u8") ||
+      accept.includes("text/html") ||
+      secFetchDest === "document" ||
+      secFetchMode === "navigate"
+    ) {
       return new Response("Access Denied", { status: 403 });
     }
 
@@ -47,7 +55,7 @@ export default {
           headers: {
             "Location": targetUrl,
             "Access-Control-Allow-Origin": "*",
-            "Cache-Control": "no-cache"
+            "Cache-Control": "no-store"
           }
         });
       }
