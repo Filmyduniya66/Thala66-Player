@@ -1,0 +1,132 @@
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const path = url.pathname.toLowerCase();
+
+    const accept = request.headers.get("Accept") || "";
+    const secFetchDest = request.headers.get("Sec-Fetch-Dest") || "";
+    const secFetchMode = request.headers.get("Sec-Fetch-Mode") || "";
+
+    // Allowed extensions check
+    const isM3u8 = path.endsWith(".m3u8");
+    const isMpd = path.endsWith(".mpd");
+    const isM3u = path.endsWith(".m3u");
+
+    // Secret key check
+    const isAdmin = url.searchParams.get("key") === "thala66";
+
+    // Browser view ane invalid paths block karo (pan admin ne allow karo)
+    if (
+      !isAdmin &&
+      ((!isM3u8 && !isMpd && !isM3u) ||
+        accept.includes("text/html") ||
+        secFetchDest === "document" ||
+        secFetchMode === "navigate")
+    ) {
+      return new Response("Access Denied", { status: 403 });
+    }
+
+    const playlistUrl = "https://premiumplugx.me/vzy/playlist.php";
+
+    try {
+      const response = await fetch(playlistUrl, { cf: { cacheTtl: 300 } });
+      if (!response.ok) {
+        return new Response("Playlist load nathi thai shaki", { status: 502 });
+      }
+
+      const text = await response.text();
+      const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+
+      const channels = {};
+      let currentName = "";
+      let currentBlock = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        if (line.startsWith("#EXTINF")) {
+          currentBlock = [line];
+          const parts = line.split(",");
+          currentName = parts.length > 1
+            ? parts[parts.length - 1].toLowerCase().replace(/[^a-z0-9]/g, "")
+            : "";
+        } else if (
+          line.startsWith("#KODIPROP") ||
+          line.startsWith("#EXTVLCOPT") ||
+          line.startsWith("#EXTHTTP")
+        ) {
+          currentBlock.push(line);
+        } else if (line.startsWith("http") && currentName) {
+          const metaLines = [...currentBlock];
+          currentBlock.push(line);
+          channels[currentName] = {
+            url: line,
+            meta: metaLines,
+            m3u: "#EXTM3U\n" + currentBlock.join("\n")
+          };
+          currentName = "";
+          currentBlock = [];
+        }
+      }
+
+      // Aakhi auto-updating playlist (/playlist.m3u)
+      if (path === "/playlist.m3u") {
+        let fullM3u = "#EXTM3U\n";
+        for (const [slug, ch] of Object.entries(channels)) {
+          const ext = ch.url.toLowerCase().includes(".mpd") ? "mpd" : "m3u8";
+          fullM3u += ch.meta.join("\n") + "\n";
+          fullM3u += `${url.origin}/${slug}.${ext}\n`;
+        }
+        return new Response(fullM3u, {
+          status: 200,
+          headers: {
+            "Content-Type": "application/x-mpegURL; charset=utf-8",
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "no-store"
+          }
+        });
+      }
+
+      // Secret key sachi hoy to badhi short links nu list batavo
+      if (isAdmin) {
+        const list = Object.keys(channels)
+          .map(name => `${url.origin}/${name}.m3u8  |  ${url.origin}/${name}.m3u`)
+          .join("\n");
+        return new Response(list || "Koi channel nathi mali", {
+          headers: { "Content-Type": "text/plain" }
+        });
+      }
+
+      // Path mathi extension kadhine channel nu naam nikalo
+      const slug = path.replace(/^\//, "").replace(/\.(m3u8|mpd|m3u)$/, "");
+      const channel = channels[slug];
+
+      if (!channel) {
+        return new Response("Channel not found", { status: 404 });
+      }
+
+      // 1. Jo .m3u mangyu hoy
+      if (isM3u) {
+        return new Response(channel.m3u, {
+          status: 200,
+          headers: {
+            "Content-Type": "audio/x-mpegurl",
+            "Access-Control-Allow-Origin": "*",
+            "Cache-Control": "no-store"
+          }
+        });
+      }
+
+      // 2. Jo .m3u8 ke .mpd mangyu hoy -> Direct 302 Redirect
+      return new Response(null, {
+        status: 302,
+        headers: {
+          "Location": channel.url,
+          "Access-Control-Allow-Origin": "*",
+          "Cache-Control": "no-store"
+        }
+      });
+    } catch (err) {
+      return new Response("Error: " + err.message, { status: 500 });
+    }
+  }
+};
