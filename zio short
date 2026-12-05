@@ -1,3 +1,4 @@
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
@@ -26,7 +27,7 @@ export default {
       return new Response("Access Denied", { status: 403 });
     }
 
-    const playlistUrl = "https://lodalahsun.com/";
+    const playlistUrl = "https://jiobkl.ytzinadabaad.workers.dev/";
 
     try {
       const response = await fetch(playlistUrl, { cf: { cacheTtl: 300 } });
