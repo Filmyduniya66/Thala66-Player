@@ -101,6 +101,12 @@
         background: #000;
       }
 
+      /*
+     * This is the actual video viewport.
+     *
+     * JavaScript sets its dimensions so it always
+     * fits inside the available screen.
+     */
       #playerContainer {
         position: relative;
 
@@ -140,6 +146,10 @@
         background: #000;
       }
 
+      /*
+     * Keep Video.js controls above the video
+     * and inside the player.
+     */
       .video-js .vjs-control-bar {
         z-index: 50;
         display: flex;
@@ -176,6 +186,10 @@
         background: rgba(20, 20, 20, 0.72);
       }
 
+      /*
+     * Title shown instantly from the URL, not after the
+     * player finishes loading.
+     */
       #titleBar {
         position: absolute;
         top: 0;
@@ -213,6 +227,9 @@
         white-space: nowrap;
       }
 
+      /*
+     * Initial loading screen.
+     */
       #bootLoader {
         position: absolute;
         inset: 0;
@@ -295,6 +312,9 @@
         line-height: 1.5;
       }
 
+      /*
+     * Buffering indicator.
+     */
       #buffering {
         position: absolute;
         inset: 0;
@@ -312,6 +332,9 @@
         display: flex;
       }
 
+      /*
+     * Seek feedback.
+     */
       #seekFeedback {
         position: absolute;
         inset: 0;
@@ -352,6 +375,9 @@
         transform: scale(1);
       }
 
+      /*
+     * Error screen.
+     */
       #errorScreen {
         position: absolute;
         inset: 0;
@@ -403,6 +429,9 @@
         margin-top: 16px;
       }
 
+      /*
+     * Fullscreen.
+     */
       .video-js.vjs-fullscreen {
         width: 100vw !important;
         height: 100vh !important;
@@ -466,6 +495,7 @@
         }
 
         const loaderTitle = document.getElementById("loaderTitle");
+
         const nowPlaying = document.getElementById("nowPlayingTitle");
 
         if (loaderTitle) {
@@ -491,40 +521,33 @@
         const DOUBLE_TAP_DELAY = 300;
 
         /* ---------------------------------------------
-         * Short Link Movie List (?movie=3)
-         * ------------------------------------------- */
-
-        const MOVIES = {
-          "3": {
-            u: "aHR0cHM6Ly9lYTQ0MDc1N2RiMDgxODg5MTlkYjY5Mjc0MDhlNTY2MS5yMi5jbG91ZGZsYXJlc3RvcmFnZS5jb20vaHViLzRmNjlkZTM2NjhlODQ1MGViZTI3NTU4NmRhMmE2ZjlmP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9YTI3YTg5MGU2OTE0MmJiYTRiODliZGVmZDJkMzY1ZTMlMkYyMDI2MTIwNSUyRmF1dG8lMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjA1VDE4MjA1MlomWC1BbXotRXhwaXJlcz0yODgwMCZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj1hdHRhY2htZW50JTNCJTIwZmlsZW5hbWUlM0QlMjJTY2VuZSUyMCUyODIwMjYlMjklMjBEUzRLJTIwRHVhbCUyMEF1ZGlvJTIwJTI4SGluZGklMjAlMkIlMjBUYW1pbCUyOSUyME1vdmllJTIwSEQlMjBFU3ViJTIwMTA4MHAubWt2JTIyJlgtQW16LVNpZ25hdHVyZT00MzQxZGIwZWQxYmI4YjIyNWViOGEwOWE0NjQ5MGI4YjY2YWM1ZDRkMjUwNjhjMThhZGE4M2RkMzJhODY2ODcz",
-            m: "video/x-matroska",
-            t: "Scene (2026) DS4K Dual Audio (Hindi + Tamil) Movie HD ESub 1080p.mkv",
-          },
-          // Navi movie add karva mate niche mujab add karo:
-          // "4": {
-          //   u: "https://direct-link-athva-base64",
-          //   m: "video/mp4",
-          //   t: "Movie Name",
-          // },
-        };
-
-        /* ---------------------------------------------
          * DOM
          * ------------------------------------------- */
 
         const params = new URLSearchParams(window.location.search);
 
         const videoElement = document.getElementById("videoPlayer");
+
         const playerContainer = document.getElementById("playerContainer");
+
         const bootLoader = document.getElementById("bootLoader");
+
         const loadingText = document.getElementById("loadingText");
+
         const loaderTitle = document.getElementById("loaderTitle");
+
         const titleBar = document.getElementById("titleBar");
+
         const nowPlayingTitle = document.getElementById("nowPlayingTitle");
+
         const buffering = document.getElementById("buffering");
+
         const seekToast = document.getElementById("seekToast");
+
         const errorScreen = document.getElementById("errorScreen");
+
         const errorTitle = document.getElementById("errorTitle");
+
         const errorMessage = document.getElementById("errorMessage");
 
         /* ---------------------------------------------
@@ -532,12 +555,18 @@
          * ------------------------------------------- */
 
         let player = null;
+
         let lastTapTime = 0;
         let lastTapSide = null;
+
         let seekToastTimer = null;
 
         /* ---------------------------------------------
          * Base64 decoder
+         *
+         * Supports:
+         * - normal Base64
+         * - URL-safe Base64
          * ------------------------------------------- */
 
         function decodeBase64(value) {
@@ -556,6 +585,7 @@
             }
 
             const binary = atob(input);
+
             const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
 
             return new TextDecoder("utf-8").decode(bytes);
@@ -568,27 +598,12 @@
          * Parameters
          * ------------------------------------------- */
 
-        const movieId = params.get("movie");
-        const selectedMovie = movieId ? MOVIES[movieId] : null;
+        const videoUrl = decodeBase64(params.get("u"));
 
-        let videoUrl = "";
-        let mimeType = "";
-        let videoTitle = "HubCloud";
+        const mimeType = decodeBase64(params.get("m"));
 
-        if (selectedMovie) {
-          videoUrl = selectedMovie.u.startsWith("http")
-            ? selectedMovie.u
-            : decodeBase64(selectedMovie.u);
-          mimeType = selectedMovie.m.includes("/")
-            ? selectedMovie.m
-            : decodeBase64(selectedMovie.m);
-          videoTitle = selectedMovie.t || "HubCloud";
-        } else {
-          videoUrl = decodeBase64(params.get("u"));
-          mimeType = decodeBase64(params.get("m"));
-          videoTitle =
-            window.__hubTitle || decodeBase64(params.get("t")) || "HubCloud";
-        }
+        const videoTitle =
+          window.__hubTitle || decodeBase64(params.get("t")) || "HubCloud";
 
         document.title = videoTitle + " - HubCloud";
 
@@ -607,6 +622,7 @@
         function isValidUrl(url) {
           try {
             const parsed = new URL(url);
+
             return parsed.protocol === "https:" || parsed.protocol === "http:";
           } catch {
             return false;
@@ -615,9 +631,674 @@
 
         function isMatroska(mime, url) {
           const type = (mime || "").toLowerCase();
+
           const haystack = `${type} ${url || ""} ${videoTitle || ""}`;
 
           return (
             type.includes("matrosk") ||
             type.includes("mkv") ||
-            /\.mkv(\b|$|\?|#|"|'|&)/i.
+            /\.mkv(\b|$|\?|#|"|'|&)/i.test(haystack)
+          );
+        }
+
+        /*
+         * Video.js asks the browser canPlayType("video/x-matroska")
+         * and most browsers return "". It then shows
+         * "No compatible source" without fetching the file.
+         *
+         * This handler claims MKV so the HTML5 tech actually
+         * sets video.src and the browser requests the URL.
+         */
+        function allowMatroskaOnHtml5() {
+          const Html5Tech = videojs.getTech("Html5");
+
+          if (
+            !Html5Tech ||
+            typeof Html5Tech.registerSourceHandler !== "function"
+          ) {
+            return;
+          }
+
+          Html5Tech.registerSourceHandler(
+            {
+              canPlayType(type) {
+                return isMatroska(type, "") ? "maybe" : "";
+              },
+
+              canHandleSource(source) {
+                if (!source) {
+                  return "";
+                }
+
+                return isMatroska(source.type, source.src) ? "maybe" : "";
+              },
+
+              handleSource(source, tech) {
+                tech.setSrc(source.src);
+
+                return {
+                  dispose() {},
+                };
+              },
+            },
+            0,
+          );
+        }
+
+        function showError(title, message) {
+          errorTitle.textContent = title;
+
+          errorMessage.textContent = message;
+
+          errorScreen.classList.add("show");
+
+          bootLoader.classList.add("hidden");
+        }
+
+        if (!videoUrl) {
+          showError(
+            "Missing video URL",
+            "The parameter 'u' is missing or invalid.",
+          );
+
+          return;
+        }
+
+        if (!isValidUrl(videoUrl)) {
+          showError(
+            "Invalid video URL",
+            "Only HTTP and HTTPS URLs are supported.",
+          );
+
+          return;
+        }
+
+        if (!mimeType) {
+          showError(
+            "Missing MIME type",
+            "The parameter 'm' is missing or invalid.",
+          );
+
+          return;
+        }
+
+        if (typeof videojs === "undefined") {
+          showError(
+            "Player failed to load",
+            "Video.js could not be initialized.",
+          );
+
+          return;
+        }
+
+        allowMatroskaOnHtml5();
+
+        /* ---------------------------------------------
+         * Initialize Video.js
+         * ------------------------------------------- */
+
+        if (loadingText) {
+          loadingText.textContent = "Starting playback…";
+        }
+
+        player = videojs("videoPlayer", {
+          controls: true,
+
+          /*
+           * We control dimensions ourselves.
+           */
+          fluid: false,
+
+          responsive: false,
+
+          preload: "auto",
+
+          autoplay: false,
+
+          playsinline: true,
+
+          liveui: true,
+
+          enableSourceset: true,
+
+          html5: {
+            nativeTextTracks: false,
+
+            nativeAudioTracks: false,
+
+            nativeVideoTracks: false,
+
+            vhs: {
+              overrideNative: true,
+
+              experimentalUseMMS: true,
+
+              llhls: true,
+
+              useNetworkInformationApi: true,
+            },
+          },
+
+          controlBar: {
+            playToggle: true,
+
+            volumePanel: {
+              inline: false,
+            },
+
+            currentTimeDisplay: true,
+
+            timeDivider: true,
+
+            durationDisplay: true,
+
+            progressControl: true,
+
+            pictureInPictureToggle: true,
+
+            fullscreenToggle: true,
+          },
+        });
+
+        /* ---------------------------------------------
+         * Responsive sizing
+         *
+         * The player is always contained inside
+         * the viewport.
+         * ------------------------------------------- */
+
+        function resizePlayer() {
+          if (!player || player.isFullscreen()) {
+            return;
+          }
+
+          const viewportWidth = window.innerWidth;
+
+          const viewportHeight = window.innerHeight;
+
+          /*
+           * Default before metadata loads..
+           */
+          let aspectRatio = 16 / 9;
+
+          const videoWidth = player.videoWidth();
+
+          const videoHeight = player.videoHeight();
+
+          if (videoWidth > 0 && videoHeight > 0) {
+            aspectRatio = videoWidth / videoHeight;
+          }
+
+          let width = viewportWidth;
+
+          let height = width / aspectRatio;
+
+          /*
+           * If height exceeds viewport,
+           * constrain by height instead.
+           */
+          if (height > viewportHeight) {
+            height = viewportHeight;
+
+            width = height * aspectRatio;
+          }
+
+          /*
+           * Video.js dimensions.
+           */
+          player.width(Math.floor(width));
+
+          player.height(Math.floor(height));
+        }
+
+        window.addEventListener("resize", resizePlayer, {
+          passive: true,
+        });
+
+        window.addEventListener(
+          "orientationchange",
+          () => {
+            setTimeout(resizePlayer, 100);
+          },
+          {
+            passive: true,
+          },
+        );
+
+        /*
+         * Modern viewport changes,
+         * particularly useful on mobile browsers.
+         */
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener("resize", resizePlayer, {
+            passive: true,
+          });
+        }
+
+        /* ---------------------------------------------
+         * Load source
+         * ------------------------------------------- */
+
+        let triedSrcFallback = false;
+
+        function getTechElement() {
+          const tech = player.tech(true);
+
+          return tech && tech.el();
+        }
+
+        /*
+         * Match the VHS demo load path: set src once with
+         * preload=auto so the browser ranges in playable
+         * data instead of waiting forever for MKV cues.
+         */
+        function assignSource(url, type) {
+          player.preload("auto");
+
+          player.src({
+            src: url,
+            type,
+          });
+        }
+
+        player.ready(() => {
+          const playbackType = isMatroska(mimeType, videoUrl)
+            ? "video/x-matroska"
+            : mimeType;
+
+          assignSource(videoUrl, playbackType);
+
+          resizePlayer();
+        });
+
+        player.on("loadstart", () => {
+          if (loadingText) {
+            loadingText.textContent = "Starting playback…";
+          }
+
+          window.setTimeout(() => {
+            bootLoader.classList.add("hidden");
+          }, 1200);
+        });
+
+        player.on("loadedmetadata", () => {
+          resizePlayer();
+
+          bootLoader.classList.add("hidden");
+        });
+
+        player.on("loadeddata", () => {
+          bootLoader.classList.add("hidden");
+        });
+
+        player.on("canplay", () => {
+          bootLoader.classList.add("hidden");
+
+          buffering.classList.remove("show");
+        });
+
+        player.on("progress", () => {
+          if (player.readyState() >= 1) {
+            bootLoader.classList.add("hidden");
+          }
+        });
+
+        /* ---------------------------------------------
+         * Buffering
+         * ------------------------------------------- */
+
+        let stallTimer = null;
+
+        player.on("waiting", () => {
+          if (bootLoader.classList.contains("hidden")) {
+            buffering.classList.add("show");
+          }
+
+          window.clearTimeout(stallTimer);
+
+          stallTimer = window.setTimeout(() => {
+            const time = player.currentTime();
+
+            if (player.paused() || !Number.isFinite(time) || time <= 0) {
+              return;
+            }
+
+            player.currentTime(time + 0.001);
+          }, 6000);
+        });
+
+        player.on("seeking", () => {
+          if (bootLoader.classList.contains("hidden")) {
+            buffering.classList.add("show");
+          }
+        });
+
+        player.on("seeked", () => {
+          buffering.classList.remove("show");
+        });
+
+        player.on("useractive", () => {
+          titleBar.classList.remove("faded");
+        });
+
+        player.on("userinactive", () => {
+          if (!player.paused()) {
+            titleBar.classList.add("faded");
+          }
+        });
+
+        player.on("pause", () => {
+          titleBar.classList.remove("faded");
+        });
+
+        player.on("playing", () => {
+          window.clearTimeout(stallTimer);
+
+          buffering.classList.remove("show");
+        });
+
+        player.on("canplaythrough", () => {
+          buffering.classList.remove("show");
+        });
+
+        /* ---------------------------------------------
+         * Seek
+         * ------------------------------------------- */
+
+        function clamp(value, min, max) {
+          return Math.min(Math.max(value, min), max);
+        }
+
+        function seekBy(seconds) {
+          if (!player) {
+            return;
+          }
+
+          const current = player.currentTime();
+
+          const duration = player.duration();
+
+          if (!Number.isFinite(current)) {
+            return;
+          }
+
+          let next = current + seconds;
+
+          if (Number.isFinite(duration)) {
+            next = clamp(next, 0, duration);
+          } else {
+            next = Math.max(0, next);
+          }
+
+          const el = getTechElement();
+
+          if (el && typeof el.fastSeek === "function") {
+            el.fastSeek(next);
+          } else {
+            player.currentTime(next);
+          }
+
+          showSeekFeedback(seconds);
+        }
+
+        function showSeekFeedback(seconds) {
+          clearTimeout(seekToastTimer);
+
+          seekToast.textContent =
+            seconds > 0 ? `+${seconds} seconds` : `${seconds} seconds`;
+
+          seekToast.classList.add("show");
+
+          seekToastTimer = setTimeout(() => {
+            seekToast.classList.remove("show");
+          }, 600);
+        }
+
+        /* ---------------------------------------------
+         * Keyboard controls
+         * ------------------------------------------- */
+
+        document.addEventListener("keydown", (event) => {
+          if (!player) {
+            return;
+          }
+
+          const target = event.target;
+
+          if (
+            target instanceof HTMLInputElement ||
+            target instanceof HTMLTextAreaElement ||
+            target?.isContentEditable
+          ) {
+            return;
+          }
+
+          switch (event.key) {
+            case "ArrowLeft":
+              event.preventDefault();
+
+              seekBy(-SEEK_SECONDS);
+
+              break;
+
+            case "ArrowRight":
+              event.preventDefault();
+
+              seekBy(SEEK_SECONDS);
+
+              break;
+
+            case "ArrowUp":
+              event.preventDefault();
+
+              player.volume(clamp(player.volume() + VOLUME_STEP, 0, 1));
+
+              player.muted(false);
+
+              break;
+
+            case "ArrowDown":
+              event.preventDefault();
+
+              player.volume(clamp(player.volume() - VOLUME_STEP, 0, 1));
+
+              break;
+
+            case " ":
+            case "k":
+            case "K":
+              event.preventDefault();
+
+              if (player.paused()) {
+                player.play().catch(() => {});
+              } else {
+                player.pause();
+              }
+
+              break;
+
+            case "m":
+            case "M":
+              event.preventDefault();
+
+              player.muted(!player.muted());
+
+              break;
+
+            case "f":
+            case "F":
+              event.preventDefault();
+
+              if (player.isFullscreen()) {
+                player.exitFullscreen();
+              } else {
+                player.requestFullscreen();
+              }
+
+              break;
+          }
+        });
+
+        /* ---------------------------------------------
+         * Mobile double tap
+         * ------------------------------------------- */
+
+        videoElement.addEventListener(
+          "pointerup",
+          (event) => {
+            /*
+             * Don't interfere with controls.
+             */
+            if (event.target.closest(".vjs-control-bar")) {
+              return;
+            }
+
+            const now = Date.now();
+
+            const rect = videoElement.getBoundingClientRect();
+
+            const x = event.clientX - rect.left;
+
+            const side = x < rect.width / 2 ? "left" : "right";
+
+            const isDoubleTap =
+              now - lastTapTime < DOUBLE_TAP_DELAY && side === lastTapSide;
+
+            if (isDoubleTap) {
+              if (side === "left") {
+                seekBy(-SEEK_SECONDS);
+              } else {
+                seekBy(SEEK_SECONDS);
+              }
+
+              lastTapTime = 0;
+              lastTapSide = null;
+
+              return;
+            }
+
+            lastTapTime = now;
+
+            lastTapSide = side;
+          },
+          {
+            passive: true,
+          },
+        );
+
+        /* ---------------------------------------------
+         * Fullscreen orientation
+         * ------------------------------------------- */
+
+        function lockLandscape() {
+          try {
+            if (
+              screen.orientation &&
+              typeof screen.orientation.lock === "function"
+            ) {
+              screen.orientation.lock("landscape").catch(() => {});
+            }
+          } catch {}
+        }
+
+        function unlockOrientation() {
+          try {
+            if (
+              screen.orientation &&
+              typeof screen.orientation.unlock === "function"
+            ) {
+              screen.orientation.unlock();
+            }
+          } catch {}
+        }
+
+        player.on("fullscreenchange", () => {
+          if (player.isFullscreen()) {
+            lockLandscape();
+          } else {
+            unlockOrientation();
+          }
+        });
+
+        videoElement.addEventListener("webkitbeginfullscreen", lockLandscape);
+
+        videoElement.addEventListener("webkitendfullscreen", unlockOrientation);
+
+        /* ---------------------------------------------
+         * Media Session
+         * ------------------------------------------- */
+
+        if (
+          "mediaSession" in navigator &&
+          typeof MediaMetadata !== "undefined"
+        ) {
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: videoTitle,
+            });
+          } catch {}
+        }
+
+        /* ---------------------------------------------
+         * Errors
+         * ------------------------------------------- */
+
+        player.on("error", () => {
+          const error = player.error();
+
+          const el = getTechElement();
+
+          if (
+            !triedSrcFallback &&
+            error?.code === 4 &&
+            el &&
+            !el.getAttribute("src") &&
+            !el.currentSrc
+          ) {
+            triedSrcFallback = true;
+
+            player.error(null);
+
+            errorScreen.classList.remove("show");
+
+            el.preload = "auto";
+
+            el.src = videoUrl;
+
+            return;
+          }
+
+          if (isMatroska(mimeType, videoUrl)) {
+            showError(
+              "This device cannot play this MKV",
+              "The player requested the file, but this browser could not decode Matroska (MKV). Try Chrome or Edge on desktop. 5.1 AC3/DTS audio and embedded MKV subtitles usually will not play. An MP4 version is more reliable.",
+            );
+
+            return;
+          }
+
+          showError(
+            "Playback error",
+
+            error?.message || "The video could not be loaded or played.",
+          );
+        });
+
+        /* ---------------------------------------------
+         * Cleanup
+         * ------------------------------------------- */
+
+        window.addEventListener("pagehide", () => {
+          unlockOrientation();
+
+          if (player && !player.isDisposed()) {
+            player.dispose();
+          }
+        });
+      })();
+    </script>
+  <!-- Cloudflare Pages Analytics -->
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;bb565b206f074e21b080e3c64eca4b89&quot;}"></script>
+  <!-- Cloudflare Pages Analytics -->
+ </body>
+ </html>
