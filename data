@@ -4,21 +4,21 @@
 
 
 "data0": {
-    "url": "https://thedaddy.li/stream/stream-{val}.php",
+    "url": "https://sonyeventsglobal.akamaized.net/hls/live/{val}/master.m3u8?hdnea=exp=1796922845~acl=/*~id=0b58db656b6c71a8dd382da21081fa69-1796879645268~hmac=099cbb63265339536891e5b3c162671fc5e7c6cda8265b562433c9afb2c0b6ef",
     "map": {
-        "1": "346",
-        "2": "369",
-        "3": "370",
-        "4": "270",
-        "5": "412",
-        "6": "65"
+     "1": "2120308/criclive1012/ENG",
+     "2": "2119921/cricodi_3011/HIN/",
+     "3": "2119951/cricodi_3011/TAM/",
+     "4": "2119941/cricodi_3011/TEL/",
+     "5": "2119782/cricodi_3011/KAN/"
+        
     }
 },
 
 
 
 "data1": {
-    "url": "https://tv1.ashoktyar1.workers.dev/proxy/https://techandeat.online/sliv/stream.m3u8?id={val}",
+    "url": "https://tv.ashoktvgo.workers.dev/proxy/https://techandeat.online/sliv/stream.m3u8?id={val}",
     "map": {
     "1": "1000009246",
     "2": "1000009248",
@@ -46,8 +46,15 @@
 
   },
 
+
+
+    
+    
+
+
+
 "data2": {
-    "url": "https://stream-through-spark.lovable.app/api/proxy?u=https://dishmt.slivcdn.com/hls/live/{val}/hdntl=exp=1796155480~acl=%2f*~id=57b2d882-a61d-4cf6-a771-c0bd8c78494e~data=hdntl~hmac=978b6df840420bf565bc3d407a13dd22220637b10f34d24cef3a1b90e941711b/master_2000.m3u8",
+    "url": "https://stream-through-spark.lovable.app/api/proxy?u=https://dishmt.slivcdn.com/hls/live/{val}/hdntl=exp=1796783578~acl=%2f*~id=b91772a6-95ce-4e09-9760-fa3fbd1808bc~data=hdntl~hmac=94066236a4ecc68b1e7ca9089cd74917cf51714e3bf9ab869403d3d34d0d4df4/master_2000.m3u8",
     "map": {
     "1": "2011671/SETHD",
     "2": "2011749/SABHD",
@@ -78,37 +85,89 @@
   },
 
 
-    
-    
-  "data3": {
-    "url": "https://stream-through-spark.lovable.app/api/proxy?u=https://sonuxssliv.pages.dev/sliv/{val}.m3u8",
-    "map": {
-      "1": "sethd",
-      "2": "sabhd",
-      "3": "marathi",
-      "4": "pal",
-      "5": "aath",
-      "6": "yay",
-      "7": "maxhd",
-      "8": "max",
-      "9": "wah",
-      "10": "max2",
-      "11": "pixhd",
-      "12": "bbcearthhd",
-      "13": "ten1hd",
-      "14": "ten1",
-      "15": "ten2hd",
-      "16": "ten2",
-      "17": "ten3hd",
-      "18": "ten3",
-      "19": "ten4hd",
-      "20": "ten4",
-      "21": "ten5hd",
-      "22": "ten5"
-    }
-
-  },
   "data4": {
+    "url": "https://drk6xq0vhn.gpcdn.net/hls/{val}.m3u8",
+    "map": {
+      "1": "zee_tv_hd_x7vb3yn9pd6wr2k",
+      "2": "zee_anmol_h8tq4lm2rv6wz1p",
+      "3": "sony_ent_hd_k7nm9px2qw4vz8a",
+      "4": "sony_k7nm9px2qw4vz8a",
+      "5": "sony_sab_b3rt8lp1kx9fm6y",
+      "6": "and_tv_hd_s6vz2lp9tw5nm3k",
+      "7": "zee_café_f4rn9wp5kx2tm7v",
+      "8": "zee_cinema_hd_t4tm1xp7lv5fd9z",
+      "9": "zee_action_y1kb7mn3xd8vr5w",
+      "10": "set_max_hd_x9yw3tq7lm1rv5k",
+      "11": "set_max_m4fb8dz2wp6kr9s",
+      "12": "sony_max_2_h2gn8bv4sk6tp9m",
+      "13": "and_pictures_hd_c9wk5vb2rp8my3t",
+      "14": "b4u_movies",
+      "15": "b4u_music",
+      "16": "zing_r2wp8mv4kq1yt6m",
+      "17": "ten_cricket_hd",
+      "18": "sony_ten_1_j5wk9mr2xp7tq3v",
+      "19": "sony_ten_2_r6bv1yn8pk4wm9q",
+      "20": "sony_ten_5_n3tm7xp2lv9fd8z",
+      "21": "euro_sports_hd",
+      "22": "discovery_hd",
+      "23": "discovery_sd",
+      "24": "discovery_science",
+      "25": "discovery_turbo",
+      "26": "animal_planet_hd",
+      "27": "animal_plnet_sd",
+      "28": "tlc_hd",
+      "29": "tlc_sd",
+      "30": "id_hd",
+      "31": "cn_hd",
+      "32": "zee_bangla_a5dz1rb8wt4mk7p",
+      "33": "sony_c1kn7tv9qm3lx5w",
+      "34": "hum_tv",
+      "35": "hum_sitaray",
+      "36": "hum_masala",
+      "37": "kbs_world",
+      "38": "arirang_world",
+      "39": "channel_s_hd",
+      "40": "rajdhani_tv",
+      "41": "nexus_tv",
+      "42": "mohona_tv",
+      "43": "global_tv_hd",
+      "44": "channel_9",
+      "45": "bijoy_tv",
+      "46": "bangla_tv_hd",
+      "47": "asian_tv",
+      "48": "zee_bangla_cinema_e7kn3tv8qp5lx2z",
+      "49": "movie_bangla",
+      "50": "sony_pix_t8pz2vb6gd4ry1m",
+      "51": "i_flim",
+      "52": "lotus_macau_hd",
+      "53": "jamuna_tv",
+      "54": "channel_24",
+      "55": "independent_tv",
+      "56": "al_jazeera_int",
+      "57": "cnn_sd",
+      "58": "cna_sd",
+      "59": "nhk_world",
+      "60": "france24",
+      "61": "euro_news",
+      "62": "cgtn",
+      "63": "tv5_monde",
+      "64": "trt_world",
+      "65": "russia_today",
+      "66": "dw_tv_asia",
+      "67": "rtr_planeta",
+      "68": "islamic_tv",
+      "69": "saudi_quran",
+      "70": "saudi_sunnah"
+    }
+  },
+
+
+
+
+
+
+
+  "data5": {
     "url": "https://warm-caverns-48629-92fab798385f.herokuapp.com/https://drk6xq0vhn.gpcdn.net/live/{val}/index.m3u8",
     "map": {
       "1": "and_picture_hd_720",
