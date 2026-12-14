@@ -26,7 +26,7 @@ export default {
       return new Response("Access Denied", { status: 403 });
     }
 
-    const playlistUrl = "https://fancode7.theironman.workers.dev/";
+    const playlistUrl = "https://premiumplugx.top/fcd/playlist.php";
 
     try {
       const response = await fetch(playlistUrl, { cf: { cacheTtl: 300 } });
