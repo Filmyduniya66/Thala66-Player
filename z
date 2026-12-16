@@ -1,1 +1,462 @@
-
+[
+    {
+        "id": 1,
+        "name": "ZEE TV HD",
+        "genre": "Entertainment",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/yHNSuG1V.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/ZEE_TV_HD/dash/ZEE_TV_HD.mpd",
+        "keyId": "796a9eb90bb649e1ba60c7c7db798249",
+        "key": "ffbec19616f08ebc2da434cee513a421"
+    },
+    {
+        "id": 2,
+        "name": "&Tv HD",
+        "genre": "Entertainment",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/T1CCvaAQ.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/And_Tv_HD/dash/And_Tv_HD.mpd",
+        "keyId": "e8c064c41d7042658598b91b222aaf11",
+        "key": "afe8148803c6b7b925c0e03f2bb6213e"
+    },
+    {
+        "id": 3,
+        "name": "Zee Anmol",
+        "genre": "Entertainment",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/QjKdER9Z.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Anmol/dash/Zee_Anmol.mpd",
+        "keyId": "431578c38689450fbb8e32c2c2255576",
+        "key": "6d42f937ff9c75b6109c7eadad578277"
+    },
+    {
+        "id": 4,
+        "name": "Big Magic",
+        "genre": "Entertainment",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Big_Magic/dash/Big_Magic.mpd",
+        "keyId": "8008f768a1534d3bab6b625a899a11ef",
+        "key": "16dca312a5464c180217c4968db38f44"
+    },
+    {
+        "id": 5,
+        "name": "Zoom",
+        "genre": "Entertainment",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/jLvKrs62.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zoom/dash/Zoom.mpd",
+        "keyId": "16f2ea2e7dd245edbd5e9495fb950e0c",
+        "key": "f80deff5a6398fd0d482fd72bceee349"
+    },
+    {
+        "id": 6,
+        "name": "Zee Marathi HD",
+        "genre": "Entertainment",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/4bimlHJj.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Marathi_HD/dash/Zee_Marathi_HD.mpd",
+        "keyId": "a40acf473896458382dd49e0c8aca3ea",
+        "key": "4c6cfd7935b43305c96700caccea2f34"
+    },
+    {
+        "id": 7,
+        "name": "Zee Yuva",
+        "genre": "Entertainment",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Yuva/dash/Zee_Yuva.mpd",
+        "keyId": "29ffe37cae9d4ac99999e578346f3926",
+        "key": "e481ab1da271d55a764ef24a81a76428"
+    },
+    {
+        "id": 8,
+        "name": "Zee Bangla HD",
+        "genre": "Entertainment",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/9XHWylqs.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Bangla_HD/dash/Zee_Bangla_HD.mpd",
+        "keyId": "5ec436d51ba941aa991a3af98e27ef22",
+        "key": "bd6e4c03954d93f80a49f9f6e59e3916"
+    },
+    {
+        "id": 9,
+        "name": "Zee Bangla Sonar",
+        "genre": "Entertainment",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/gLSSl4nG.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Bangla_Cinema/dash/Zee_Bangla_Cinema.mpd",
+        "keyId": "892450673b4649c191e339c253f30a54",
+        "key": "ebb40ce5469a74fd5d37319ddf94295f"
+    },
+    {
+        "id": 10,
+        "name": "Zee Telugu HD",
+        "genre": "Entertainment",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/6vNzRaRK.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/ZEE_Telugu_HD/dash/ZEE_Telugu_HD.mpd",
+        "keyId": "a31db5c358984003b4a0b76f84976e34",
+        "key": "380f35fb5c5cd1080dad341ba108bf58"
+    },
+    {
+        "id": 11,
+        "name": "Zee Tamil HD",
+        "genre": "Entertainment",
+        "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Zee_Tamil.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/ZEE_Tamil_HD/dash/ZEE_Tamil_HD.mpd",
+        "keyId": "a187fc5a03a541e794dd5777953cf170",
+        "key": "ce5a7ebe1efa2ea715940d9f0f247153"
+    },
+    {
+        "id": 12,
+        "name": "Zee Kannada HD",
+        "genre": "Entertainment",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/1PrOGXAh.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Kannada_HD/dash/Zee_Kannada_HD.mpd",
+        "keyId": "35cfae7fd83c4c85843b4f688b38ce92",
+        "key": "a2b2a2da9da104b3d7dc335d42591dee"
+    },
+    {
+        "id": 13,
+        "name": "Zee Power",
+        "genre": "Entertainment",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Power/dash/Zee_Power.mpd",
+        "keyId": "7b48db3802fb4888a493b828917a919b",
+        "key": "92408a7ba1c83ae8b8c824a45b946d18"
+    },
+    {
+        "id": 14,
+        "name": "Zee Keralam HD",
+        "genre": "Entertainment",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Keralam_HD/dash/Zee_Keralam_HD.mpd",
+        "keyId": "b82e5e45bc8e496eaa9d3cb08231eb9e",
+        "key": "cba04693ac2f059ce0456fbbf63a745e"
+    },
+    {
+        "id": 15,
+        "name": "Zee Sarthak",
+        "genre": "Entertainment",
+        "logo": "https://d388d59m61mm0v.cloudfront.net/optimized/content/common/logos/channel/logos/zee-sarthak.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Sarthak/dash/Zee_Sarthak.mpd",
+        "keyId": "d92d44d2a48e4ceeaa728d5ff8de57cd",
+        "key": "84e55c0689a32e2143a62fb2dbe5eefc"
+    },
+    {
+        "id": 16,
+        "name": "ZEE PUNJABI",
+        "genre": "Entertainment",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/ZEE_PUNJABI/dash/ZEE_PUNJABI.mpd",
+        "keyId": "04bd6c4ed6174727a33b1ce7cf949893",
+        "key": "5bc7feed578406d00aa118fbdd9ebcfa"
+    },
+    {
+        "id": 17,
+        "name": "Zee Cinema HD",
+        "genre": "Movies",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/qss9gFuH.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Cinema_HD/dash/Zee_Cinema_HD.mpd",
+        "keyId": "637efd663ec94c90b0fe1c7517f92d70",
+        "key": "f6bb0022a3587d52c53733862da53862"
+    },
+    {
+        "id": 18,
+        "name": "&Pictures HD",
+        "genre": "Movies",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/HivVrdof.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/And_Pictures_HD/dash/And_Pictures_HD.mpd",
+        "keyId": "5769f73869ac4205ba14e793f15199e4",
+        "key": "95f1af6b4879398a5a7e81aef56459ba"
+    },
+    {
+        "id": 19,
+        "name": "Zee Bollywood",
+        "genre": "Movies",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/EqDlflgi.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Bollywood/dash/Zee_Bollywood.mpd",
+        "keyId": "b000f37cd0e44f718ed60748a14b0522",
+        "key": "7776a7e05c5c04440a5d3a1ade591c48"
+    },
+    {
+        "id": 20,
+        "name": "Zee Action",
+        "genre": "Movies",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Action/dash/Zee_Action.mpd",
+        "keyId": "352255274a9e4c55a0199d8978741276",
+        "key": "067f881bd0dda7c74206415bb5dfd750"
+    },
+    {
+        "id": 21,
+        "name": "Zee Classic",
+        "genre": "Movies",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Classic/dash/Zee_Classic.mpd",
+        "keyId": "4e0af5c557f247daaee75519861181bb",
+        "key": "b3cd1d79817f16c0e9e3375f086490b8"
+    },
+    {
+        "id": 22,
+        "name": "Zee Anmol Cinema",
+        "genre": "Movies",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/diYkUOnX.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Anmol_Cinema/dash/Zee_Anmol_Cinema.mpd",
+        "keyId": "e17d04c93d6742429f6bd408147acfb8",
+        "key": "fa0ff52ae037b6ec7e9cba9070fbd1f3"
+    },
+    {
+        "id": 23,
+        "name": "Anmol Cinema 2",
+        "genre": "Movies",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Anmol_Cinema_2/dash/Anmol_Cinema_2.mpd",
+        "keyId": "ac34fdbdf73a4ad5978568001537b571",
+        "key": "67c63d10575c3a48650b3e4b4767cc18"
+    },
+    {
+        "id": 24,
+        "name": "Zee Talkies HD",
+        "genre": "Movies",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/VGfIqjrc.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Talkies_HD/dash/Zee_Talkies_HD.mpd",
+        "keyId": "c5b81058dc6c4d5da30cf1a9b3f6cc19",
+        "key": "b7b3072d7cb9d9763efda5af87981028"
+    },
+    {
+        "id": 25,
+        "name": "Zee Cinemalu HD",
+        "genre": "Movies",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Cinemalu_HD/dash/Zee_Cinemalu_HD.mpd",
+        "keyId": "79e3324e93da4866939e5e478ed1adef",
+        "key": "9caa630f0e7223bff2067c482518f6c5"
+    },
+    {
+        "id": 26,
+        "name": "Zee Thirai",
+        "genre": "Movies",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Thirai_SD/dash/Zee_Thirai_SD.mpd",
+        "keyId": "69534dbceb3943c0af0514a6ef904220",
+        "key": "07fa31afacf9ebbd0fc4e4df010fb6d8"
+    },
+    {
+        "id": 27,
+        "name": "Zee Biskope",
+        "genre": "Movies",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Biskope/dash/Zee_Biskope.mpd",
+        "keyId": "b19b0106ffd44d08b61bb8b8488dfc94",
+        "key": "b37f7d1993ab29857cd1386db195aeb1"
+    },
+    {
+        "id": 28,
+        "name": "Zee Zest",
+        "genre": "Sports",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Zest_SD/dash/Zee_Zest_SD.mpd",
+        "keyId": "7b08300840c44ec5837446f886d3b28e",
+        "key": "dc938e687c71b97fe4b1bcf070450271"
+    },
+    {
+        "id": 29,
+        "name": "Unite8 Sports 1 HD",
+        "genre": "Sports",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Unite8_Sports_1_HD/dash/Unite8_Sports_1_HD.mpd",
+        "keyId": "a6a3ca35ffab4461a3aad236c95cf672",
+        "key": "01b547c2ef92a51b724d532d587dbafe"
+    },
+    {
+        "id": 30,
+        "name": "Unite8 Sports 2 HD",
+        "genre": "Sports",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Unite8_Sports_2_HD/dash/Unite8_Sports_2_HD.mpd",
+        "keyId": "faa0abe2043a41dea524531c519b00fb",
+        "key": "315f0ce68ee08add94dcf2773bf0b9ff"
+    },
+    {
+        "id": 31,
+        "name": "Zee News",
+        "genre": "News",
+        "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuqgsvfVCC5WZxPxIp7vXTQ11WpCqTd8BZeg&s",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_News/dash/Zee_News.mpd",
+        "keyId": "f6e2fb3c706d4a8e83c2124c290c4207",
+        "key": "037f7bdc627b693ee3a8fe21ff865dff"
+    },
+    {
+        "id": 32,
+        "name": "ZEE Bharat",
+        "genre": "News",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/TknReKLD.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_BHARAT/dash/Zee_BHARAT.mpd",
+        "keyId": "4922200729d9465fa4ad8f6c7a27fa02",
+        "key": "a387dab5b5db45ea457929528ea00309"
+    },
+    {
+        "id": 33,
+        "name": "Wion",
+        "genre": "News",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Wion/dash/Wion.mpd",
+        "keyId": "4ff75e0f26014186902e97f38754278c",
+        "key": "5240dec72fa3768af0f5fab51e5b36d0"
+    },
+    {
+        "id": 34,
+        "name": "Zee Business",
+        "genre": "Business News",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/vExrDK9r.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Business/dash/Zee_Business.mpd",
+        "keyId": "691adb7f62f343c5899aebea6fb0be50",
+        "key": "71f6a903288d528a856be66d32069951"
+    },
+    {
+        "id": 35,
+        "name": "ET Now",
+        "genre": "Business News",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/ET_Now/dash/ET_Now.mpd",
+        "keyId": "aa5293a4c5e845d2a0bc4f2ef3dbbace",
+        "key": "c46befa0850a693814bfdce36b52766e"
+    },
+    {
+        "id": 36,
+        "name": "Zee 24 GHANTA",
+        "genre": "News",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Twenty_Four_Ghanta/dash/Zee_Twenty_Four_Ghanta.mpd",
+        "keyId": "de85b1c1ab524adfbae724d093063481",
+        "key": "2465eeb99ce59931f7e05823b28e3bcc"
+    },
+    {
+        "id": 37,
+        "name": "Zee Bihar Jharkhand",
+        "genre": "News",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/5zkMvEbF.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Bihar_Jharkhand/dash/Zee_Bihar_Jharkhand.mpd",
+        "keyId": "6d477b6e5624487badfad365fca4d9e8",
+        "key": "ca01ec1039acbaba0e47dddc9c6b3e42"
+    },
+    {
+        "id": 38,
+        "name": "Zee Delhi NCR Haryana",
+        "genre": "News",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/ZEE_NCR/dash/ZEE_NCR.mpd",
+        "keyId": "342e2cad4e934e07ad52c45c4783c369",
+        "key": "d0198d60b09d6c78f5a2cf92b86d9a2b"
+    },
+    {
+        "id": 39,
+        "name": "Zee MP Chattisgarh",
+        "genre": "News",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_MP_Chattisgarh/dash/Zee_MP_Chattisgarh.mpd",
+        "keyId": "bcda6062ff7848dc8f1cf322bd65f399",
+        "key": "5584aa963c8d84f0a005b33aac1a3ec9"
+    },
+    {
+        "id": 40,
+        "name": "Zee Punjab Haryana Himachal",
+        "genre": "News",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/ZEE_PUNJAB_HARYANA_HIMACHAL/dash/ZEE_PUNJAB_HARYANA_HIMACHAL.mpd",
+        "keyId": "d79c5fadc42a4c998c23c3f7d0c994f7",
+        "key": "5fb5c94a8241fb2cec6cef5c2f947319"
+    },
+    {
+        "id": 41,
+        "name": "Zing",
+        "genre": "Music",
+        "logo": "https://imagesdishtvd2h.whatsonindia.com/dasimages/channel/landscape/360x270/Nyi83z1G.png",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Zing/dash/Zing.mpd",
+        "keyId": "61ab59c8c6c7451d9c6fa0206a6dd0f9",
+        "key": "2379e822a19be2ec715819d48d2511cf"
+    },
+    {
+        "id": 42,
+        "name": "DD National",
+        "genre": "Entertainment",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/DD_National/hls_fta/DD_National.m3u8"
+    },
+    {
+        "id": 43,
+        "name": "Fakt Marathi",
+        "genre": "Entertainment",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Fakt_Marathi/hls_fta/Fakt_Marathi.m3u8"
+    },
+    {
+        "id": 44,
+        "name": "DD Bharti",
+        "genre": "Infotainment",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/DD_Bharti/hls_fta/DD_Bharti.m3u8"
+    },
+    {
+        "id": 45,
+        "name": "News Nation",
+        "genre": "News",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/News_Nation/hls_fta/News_Nation.m3u8"
+    },
+    {
+        "id": 46,
+        "name": "Sansad TV 1",
+        "genre": "News",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Sansad_TV_HD/hls_fta/Sansad_TV_HD.m3u8"
+    },
+    {
+        "id": 47,
+        "name": "Sansad TV 2",
+        "genre": "News",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Sansad_TV_2_HD/hls_fta/Sansad_TV_2_HD.m3u8"
+    },
+    {
+        "id": 48,
+        "name": "9XM",
+        "genre": "Music",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/9XM/hls_fta/9XM.m3u8"
+    },
+    {
+        "id": 49,
+        "name": "9X Jalwa",
+        "genre": "Music",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/9X_Jalwa/hls_fta/9X_Jalwa.m3u8"
+    },
+    {
+        "id": 50,
+        "name": "Music India",
+        "genre": "Music",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Music_India/hls_fta/Music_India.m3u8"
+    },
+    {
+        "id": 51,
+        "name": "9X Tashan",
+        "genre": "Music",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/9X_Tashan/hls_fta/9X_Tashan.m3u8"
+    },
+    {
+        "id": 52,
+        "name": "9X Jhakaas",
+        "genre": "Music",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/9X_Jhakaas/hls_fta/9X_Jhakaas.m3u8"
+    },
+    {
+        "id": 53,
+        "name": "Sangeet Bangla",
+        "genre": "Music",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Sangeet_Bangla/hls_fta/Sangeet_Bangla.m3u8"
+    },
+    {
+        "id": 54,
+        "name": "Sangeet Bhojpuri",
+        "genre": "Music",
+        "logo": "",
+        "url": "https://d1iwj24qiokrul.cloudfront.net/live/media/Sangeet_Bhojpuri/hls_fta/Sangeet_Bhojpuri.m3u8"
+    }
+]
