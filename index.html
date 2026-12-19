@@ -12,16 +12,20 @@
     .header h1 { font-size: 1.45rem; color: #facc15; letter-spacing: 0.4px; }
     .header p { font-size: 0.88rem; color: #94a3b8; margin-top: 4px; }
 
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
     .tab { flex: 1; text-align: center; padding: 10px 8px; border-radius: 10px; background: #141824; border: 1px solid #262c3d; color: #cbd5e1; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
     .tab.active { background: #e11d48; border-color: #e11d48; color: #fff; }
+
+    .mode-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+    .mode-btn { flex: 1; padding: 8px; border-radius: 8px; background: #141824; border: 1px solid #1f2638; color: #94a3b8; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .mode-btn.active { background: #1e293b; border-color: #facc15; color: #facc15; }
 
     .search-box { display: flex; gap: 8px; margin-bottom: 12px; }
     .search { flex: 1; padding: 12px 14px; border-radius: 10px; border: 1px solid #262c3d; background: #141824; color: #fff; font-size: 0.95rem; outline: none; }
     .search:focus { border-color: #e11d48; }
     .back-btn { display: none; align-items: center; padding: 0 14px; border-radius: 10px; background: #1e293b; color: #fff; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; }
 
-    .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; font-size: 0.83rem; color: #94a3b8; }
+    .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; font-size: 0.82rem; color: #94a3b8; }
     .crumb { color: #cbd5e1; cursor: pointer; padding: 4px 8px; border-radius: 6px; background: #141824; border: 1px solid #1f2638; }
     .crumb:hover { border-color: #e11d48; color: #fff; }
     .crumb.active { background: #e11d48; border-color: #e11d48; color: #fff; cursor: default; }
@@ -31,9 +35,9 @@
     .card:hover { border-color: #e11d48; background: #1a2030; }
     .icon { font-size: 1.25rem; flex-shrink: 0; }
     .info { flex: 1; min-width: 0; }
-    .title { font-size: 0.98rem; font-weight: 500; word-break: break-word; }
+    .title { font-size: 0.97rem; font-weight: 500; word-break: break-word; }
     .path-sub { font-size: 0.76rem; color: #94a3b8; margin-top: 3px; word-break: break-word; }
-    .badge { font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; background: #1e293b; color: #cbd5e1; font-weight: 600; flex-shrink: 0; }
+    .badge { font-size: 0.74rem; padding: 4px 10px; border-radius: 999px; background: #1e293b; color: #cbd5e1; font-weight: 600; flex-shrink: 0; }
     .badge.play { background: #e11d48; color: #fff; }
     .status { text-align: center; color: #94a3b8; padding: 30px 10px; line-height: 1.5; }
   </style>
@@ -51,6 +55,11 @@
       <button class="tab" data-root="Web Series">📺 Web Series</button>
     </div>
 
+    <div class="mode-bar">
+      <button class="mode-btn active" data-mode="folder">📁 Folder View</button>
+      <button class="mode-btn" data-mode="all">📃 Direct All HTML</button>
+    </div>
+
     <div class="search-box">
       <button id="backBtn" class="back-btn">⬅ Back</button>
       <input id="search" class="search" type="text" placeholder="Movie, Web Series ya Folder search karo..." />
@@ -59,325 +68,380 @@
     <div class="breadcrumbs" id="breadcrumbs"></div>
 
     <div class="list" id="list">
-      <div class="status">Folders load thai rahya chhe...</div>
+      <div class="status">Folders ane HTML files load thai rahya chhe...</div>
     </div>
   </div>
 
   <script>
-    const OWNER = "Filmyduniya66";
-    const REPO = "Thala66-Player";
-    const BRANCH = "main";
-    const ROOT_FOLDERS = ["Movies", "Web Series"];
+    (() => {
+      const OWNER = "Filmyduniya66";
+      const REPO = "Thala66-Player";
+      const BRANCH = "main";
+      const ROOT_FOLDERS = ["Movies", "Web Series"];
 
-    const listEl = document.getElementById("list");
-    const subtitleEl = document.getElementById("subtitle");
-    const backBtn = document.getElementById("backBtn");
-    const searchInput = document.getElementById("search");
-    const crumbsEl = document.getElementById("breadcrumbs");
-    const tabBtns = document.querySelectorAll(".tab");
+      const listEl = document.getElementById("list");
+      const subtitleEl = document.getElementById("subtitle");
+      const backBtn = document.getElementById("backBtn");
+      const searchInput = document.getElementById("search");
+      const crumbsEl = document.getElementById("breadcrumbs");
+      const tabBtns = document.querySelectorAll(".tab");
+      const modeBtns = document.querySelectorAll(".mode-btn");
 
-    let allFolders = [];
-    let allItems = [];
-    let currentDir = "";
+      let allFolders = [];
+      let allItems = [];
+      let currentDir = "";
+      let viewMode = "folder";
 
-    window.onerror = (msg, src, line) => {
-      listEl.innerHTML = `<div class="status">JS Error (Line ${line}): ${msg}</div>`;
-    };
+      window.onerror = (msg, src, line) => {
+        listEl.innerHTML = `<div class="status">JS Error (Line ${line}): ${msg}</div>`;
+      };
 
-    const encodePath = (p) => p.split("/").filter(Boolean).map(encodeURIComponent).join("/");
-    const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    const naturalSort = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+      const encodePath = (p) => p.split("/").filter(Boolean).map(encodeURIComponent).join("/");
+      const esc = (s) => String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+      const naturalSort = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
 
-    const isAllowed = (p) => {
-      const low = p.toLowerCase();
-      return ROOT_FOLDERS.some((r) => {
-        const rl = r.toLowerCase();
-        return low === rl || low.startsWith(rl + "/");
-      });
-    };
+      const isAllowed = (p) => {
+        const low = p.toLowerCase();
+        return ROOT_FOLDERS.some((r) => {
+          const rl = r.toLowerCase();
+          return low === rl || low.startsWith(rl + "/");
+        });
+      };
 
-    function getPlayUrl(filePath) {
-      return `?play=${encodeURIComponent(filePath)}`;
-    }
+      const getPlayUrl = (filePath) => `?play=${encodeURIComponent(filePath)}`;
 
-    async function openWebView(filePath) {
-      if (!filePath || filePath.includes("..") || !isAllowed(filePath)) {
-        subtitleEl.textContent = "Invalid Link";
-        listEl.innerHTML = `<div class="status">Invalid file path.</div>`;
-        return;
+      async function openWebView(filePath) {
+        if (!filePath || filePath.includes("..") || !isAllowed(filePath)) {
+          subtitleEl.textContent = "Invalid Link";
+          listEl.innerHTML = `<div class="status">Invalid file path.</div>`;
+          return;
+        }
+        subtitleEl.textContent = "WebView load thai rahyu chhe...";
+        listEl.innerHTML = `<div class="status">Player open thai rahyo chhe...</div>`;
+        try {
+          const rawUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${encodePath(filePath)}`;
+          const res = await fetch(rawUrl);
+          if (!res.ok) throw new Error(`HTML file nathi mali (HTTP ${res.status})`);
+          const html = await res.text();
+          document.open();
+          document.write(html);
+          document.close();
+        } catch (err) {
+          subtitleEl.textContent = "Load Error";
+          listEl.innerHTML = `<div class="status">Player load nathi thayo:<br>${esc(err.message)}</div>`;
+        }
       }
 
-      subtitleEl.textContent = "WebView load thai rahyu chhe...";
-      listEl.innerHTML = `<div class="status">Player open thai rahyo chhe...</div>`;
-
-      try {
-        const rawUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${encodePath(filePath)}`;
-        const res = await fetch(rawUrl);
-        if (!res.ok) throw new Error(`HTML file nathi mali (HTTP ${res.status})`);
-
-        const html = await res.text();
-        document.open();
-        document.write(html);
-        document.close();
-      } catch (err) {
-        subtitleEl.textContent = "Load Error";
-        listEl.innerHTML = `<div class="status">Player load nathi thayo:<br>${esc(err.message)}</div>`;
+      function getInitialDir() {
+        const d = new URLSearchParams(location.search).get("dir") || "";
+        if (!d || d.includes("..") || !isAllowed(d)) return "";
+        return allFolders.find((f) => f.toLowerCase() === d.toLowerCase()) || d;
       }
-    }
 
-    function getInitialDir() {
-      const d = new URLSearchParams(location.search).get("dir") || "";
-      if (!d || d.includes("..") || !isAllowed(d)) return "";
-      const exact = allFolders.find((f) => f.toLowerCase() === d.toLowerCase());
-      return exact || d;
-    }
-
-    function updateTabs() {
-      const curLow = currentDir.toLowerCase();
-      tabBtns.forEach((btn) => {
-        const rootLow = btn.dataset.root.toLowerCase();
-        const active = rootLow === ""
-          ? curLow === ""
-          : curLow === rootLow || curLow.startsWith(rootLow + "/");
-        btn.classList.toggle("active", active);
-      });
-    }
-
-    function openFolder(dirPath, push = true) {
-      const exact = dirPath
-        ? (allFolders.find((f) => f.toLowerCase() === dirPath.toLowerCase()) || dirPath)
-        : "";
-      currentDir = exact;
-      searchInput.value = "";
-      if (push) {
-        const nextUrl = currentDir ? `?dir=${encodeURIComponent(currentDir)}` : location.pathname;
-        history.pushState({ dir: currentDir }, "", nextUrl);
-      }
-      renderCurrentFolder();
-    }
-
-    function renderBreadcrumbs() {
-      let html = `<span class="crumb ${!currentDir ? "active" : ""}" data-dir="">🏠 Home</span>`;
-      if (currentDir) {
-        const parts = currentDir.split("/");
-        parts.forEach((part, idx) => {
-          const fullPath = parts.slice(0, idx + 1).join("/");
-          const isLast = idx === parts.length - 1;
-          html += `<span>›</span><span class="crumb ${isLast ? "active" : ""}" data-dir="${esc(fullPath)}">${esc(part)}</span>`;
+      function updateUIControls() {
+        const curLow = currentDir.toLowerCase();
+        tabBtns.forEach((btn) => {
+          const r = btn.dataset.root.toLowerCase();
+          const active = r === "" ? curLow === "" : curLow === r || curLow.startsWith(r + "/");
+          btn.classList.toggle("active", active);
+        });
+        modeBtns.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.mode === viewMode);
         });
       }
-      crumbsEl.innerHTML = html;
-      crumbsEl.querySelectorAll(".crumb:not(.active)").forEach((el) => {
-        el.onclick = () => openFolder(el.dataset.dir);
-      });
-    }
 
-    function renderCurrentFolder() {
-      updateTabs();
-      renderBreadcrumbs();
-      const prefix = currentDir ? currentDir + "/" : "";
-      const prefixLow = prefix.toLowerCase();
-
-      if (currentDir) {
-        backBtn.style.display = "inline-flex";
-        const parentDir = currentDir.includes("/") ? currentDir.split("/").slice(0, -1).join("/") : "";
-        backBtn.onclick = () => openFolder(parentDir);
-      } else {
-        backBtn.style.display = "none";
+      function openFolder(dirPath, push = true) {
+        currentDir = dirPath
+          ? (allFolders.find((f) => f.toLowerCase() === dirPath.toLowerCase()) || dirPath)
+          : "";
+        searchInput.value = "";
+        if (push) {
+          const nextUrl = currentDir ? `?dir=${encodeURIComponent(currentDir)}` : location.pathname;
+          history.pushState({ dir: currentDir }, "", nextUrl);
+        }
+        render();
       }
 
-      const folders = allFolders
-        .filter((f) => {
-          if (!f.toLowerCase().startsWith(prefixLow)) return false;
-          const rel = f.slice(prefix.length);
-          return rel && !rel.includes("/");
-        })
-        .sort(naturalSort);
-
-      const files = allItems
-        .filter((m) => {
-          if (!m.path.toLowerCase().startsWith(prefixLow)) return false;
-          const rel = m.path.slice(prefix.length);
-          return rel && !rel.includes("/");
-        })
-        .sort((a, b) => naturalSort(a.name, b.name));
-
-      const movieCount = allItems.filter((i) => i.isMovie).length;
-      const seriesCount = allItems.length - movieCount;
-      subtitleEl.textContent = currentDir
-        ? `${currentDir.split("/").pop()} • ${folders.length} Folders • ${files.length} HTML`
-        : `${movieCount} Movies • ${seriesCount} Web Series`;
-
-      if (!folders.length && !files.length) {
-        listEl.innerHTML = `<div class="status">Aa folder ma koi folder ke HTML file nathi mali.</div>`;
-        return;
-      }
-
-      const fHtml = folders.map((fPath) => {
-        const name = fPath.split("/").pop();
-        const lowPath = fPath.toLowerCase();
-        const subFolderCount = allFolders.filter((sub) => {
-          if (!sub.toLowerCase().startsWith(lowPath + "/")) return false;
-          const rel = sub.slice(fPath.length + 1);
-          return rel && !rel.includes("/");
-        }).length;
-        const htmlCount = allItems.filter((m) => m.path.toLowerCase().startsWith(lowPath + "/")).length;
-        const icon = lowPath === "movies" ? "🎬" : lowPath === "web series" ? "📺" : "📁";
-        const subText = subFolderCount ? `${subFolderCount} Folders` : "Direct HTML";
-
-        return `
-          <div class="card folder-card" data-dir="${esc(fPath)}">
-            <span class="icon">${icon}</span>
-            <div class="info">
-              <div class="title">${esc(name)}</div>
-              <div class="path-sub">${esc(subText)}</div>
-            </div>
-            <span class="badge">${htmlCount} HTML</span>
-          </div>`;
-      }).join("");
-
-      const mHtml = files.map((m) => `
-        <a class="card" href="${getPlayUrl(m.path)}">
-          <span class="icon">${m.isMovie ? "🎬" : "📺"}</span>
-          <div class="info">
-            <div class="title">${esc(m.name)}</div>
-          </div>
-          <span class="badge play">Watch</span>
-        </a>`).join("");
-
-      listEl.innerHTML = fHtml + mHtml;
-
-      listEl.querySelectorAll(".folder-card").forEach((el) => {
-        el.onclick = () => openFolder(el.dataset.dir);
-      });
-    }
-
-    function renderSearch(query) {
-      const q = query.trim().toLowerCase();
-      if (!q) {
-        renderCurrentFolder();
-        return;
-      }
-
-      const matchedFolders = allFolders
-        .filter((f) => f.toLowerCase().includes(q))
-        .sort(naturalSort)
-        .slice(0, 15);
-
-      const matchedFiles = allItems
-        .filter((m) => m.searchText.includes(q))
-        .sort((a, b) => naturalSort(a.name, b.name));
-
-      subtitleEl.textContent = `Search Results: ${matchedFolders.length} Folders • ${matchedFiles.length} HTML`;
-
-      if (!matchedFolders.length && !matchedFiles.length) {
-        listEl.innerHTML = `<div class="status">"${esc(query)}" naam nu kai nathi malyu.</div>`;
-        return;
-      }
-
-      const fHtml = matchedFolders.map((fPath) => {
-        const parts = fPath.split("/");
-        const name = parts.pop();
-        return `
-          <div class="card folder-card" data-dir="${esc(fPath)}">
-            <span class="icon">📁</span>
-            <div class="info">
-              <div class="title">${esc(name)}</div>
-              <div class="path-sub">${esc(parts.join(" › ") || "Root")}</div>
-            </div>
-            <span class="badge">Folder</span>
-          </div>`;
-      }).join("");
-
-      const mHtml = matchedFiles.map((m) => `
-        <a class="card" href="${getPlayUrl(m.path)}">
-          <span class="icon">${m.isMovie ? "🎬" : "📺"}</span>
-          <div class="info">
-            <div class="title">${esc(m.name)}</div>
-            <div class="path-sub">${esc(m.folderLabel)}</div>
-          </div>
-          <span class="badge play">Watch</span>
-        </a>`).join("");
-
-      listEl.innerHTML = fHtml + mHtml;
-
-      listEl.querySelectorAll(".folder-card").forEach((el) => {
-        el.onclick = () => openFolder(el.dataset.dir);
-      });
-    }
-
-    async function init() {
-      try {
-        const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
-        const res = await fetch(apiUrl);
-        if (!res.ok) throw new Error(`GitHub API Error: HTTP ${res.status}`);
-
-        const data = await res.json();
-
-        allFolders = data.tree
-          .filter((item) => item.type === "tree" && isAllowed(item.path))
-          .map((item) => item.path);
-
-        allItems = data.tree
-          .filter((item) => {
-            if (item.type !== "blob" || !isAllowed(item.path)) return false;
-            const fileName = item.path.split("/").pop();
-            return /\.html?$/i.test(fileName);
-          })
-          .map((item) => {
-            const parts = item.path.split("/");
-            const fileName = parts.pop();
-            const rawName = fileName.replace(/\.html?$/i, "");
-            const name = rawName.toLowerCase() === "index" && parts.length
-              ? parts[parts.length - 1]
-              : rawName;
-            const folderLabel = parts.join(" › ");
-            const isMovie = item.path.toLowerCase().startsWith("movies/");
-            return {
-              path: item.path,
-              name,
-              folderLabel,
-              isMovie,
-              searchText: `${name} ${folderLabel}`.toLowerCase()
-            };
+      function renderBreadcrumbs() {
+        let html = `<span class="crumb ${!currentDir ? "active" : ""}" data-dir="">🏠 Home</span>`;
+        if (currentDir) {
+          const parts = currentDir.split("/");
+          parts.forEach((part, idx) => {
+            const fullPath = parts.slice(0, idx + 1).join("/");
+            const isLast = idx === parts.length - 1;
+            html += `<span>›</span><span class="crumb ${isLast ? "active" : ""}" data-dir="${esc(fullPath)}">${esc(part)}</span>`;
           });
+        }
+        crumbsEl.innerHTML = html;
+        crumbsEl.querySelectorAll(".crumb:not(.active)").forEach((el) => {
+          el.onclick = () => openFolder(el.dataset.dir);
+        });
+      }
 
-        if (!allFolders.length && !allItems.length) {
-          const roots = [...new Set(data.tree.map((i) => i.path.split("/")[0]))];
-          subtitleEl.textContent = "Folder Match Nathi Thayu";
-          listEl.innerHTML = `<div class="status">${esc(REPO)} repo ma aa folders malya:<br>${esc(roots.join(", "))}</div>`;
+      function render() {
+        updateUIControls();
+        renderBreadcrumbs();
+
+        const prefix = currentDir ? currentDir + "/" : "";
+        const prefixLow = prefix.toLowerCase();
+
+        if (currentDir) {
+          backBtn.style.display = "inline-flex";
+          const parentDir = currentDir.includes("/") ? currentDir.split("/").slice(0, -1).join("/") : "";
+          backBtn.onclick = () => openFolder(parentDir);
+        } else {
+          backBtn.style.display = "none";
+        }
+
+        // Direct All HTML Mode (currentDir ni andar badha subfolders ni HTML files ek sathe)
+        if (viewMode === "all") {
+          const deepFiles = allItems
+            .filter((m) => !prefixLow || m.path.toLowerCase().startsWith(prefixLow))
+            .sort((a, b) => naturalSort(a.name, b.name));
+
+          const label = currentDir ? currentDir.split("/").pop() : "All Collection";
+          subtitleEl.textContent = `${label} • ${deepFiles.length} Total HTML Files`;
+
+          if (!deepFiles.length) {
+            listEl.innerHTML = `<div class="status">Aa folder ma koi HTML file nathi mali.</div>`;
+            return;
+          }
+
+          listEl.innerHTML = deepFiles.map((m) => `
+            <a class="card" href="${getPlayUrl(m.path)}">
+              <span class="icon">${m.isMovie ? "🎬" : "📺"}</span>
+              <div class="info">
+                <div class="title">${esc(m.name)}</div>
+                <div class="path-sub">${esc(m.folderLabel)}</div>
+              </div>
+              <span class="badge play">Watch</span>
+            </a>`).join("");
           return;
         }
 
-        currentDir = getInitialDir();
-        renderCurrentFolder();
-      } catch (err) {
-        subtitleEl.textContent = "Error";
-        listEl.innerHTML = `<div class="status">Load nathi thayu:<br>${esc(err.message)}</div>`;
+        // Folder View Mode (Folder -> Subfolder -> HTML)
+        const folders = allFolders
+          .filter((f) => {
+            if (!f.toLowerCase().startsWith(prefixLow)) return false;
+            const rel = f.slice(prefix.length);
+            return rel && !rel.includes("/");
+          })
+          .sort(naturalSort);
+
+        const files = allItems
+          .filter((m) => {
+            if (!m.path.toLowerCase().startsWith(prefixLow)) return false;
+            const rel = m.path.slice(prefix.length);
+            return rel && !rel.includes("/");
+          })
+          .sort((a, b) => naturalSort(a.name, b.name));
+
+        const movieCount = allItems.filter((i) => i.isMovie).length;
+        const seriesCount = allItems.length - movieCount;
+        subtitleEl.textContent = currentDir
+          ? `${currentDir.split("/").pop()} • ${folders.length} Folders • ${files.length} HTML`
+          : `${movieCount} Movies • ${seriesCount} Web Series`;
+
+        if (!folders.length && !files.length) {
+          listEl.innerHTML = `<div class="status">Aa folder ma koi folder ke HTML file nathi mali.</div>`;
+          return;
+        }
+
+        const fHtml = folders.map((fPath) => {
+          const name = fPath.split("/").pop();
+          const lowPath = fPath.toLowerCase();
+          const subCount = allFolders.filter((sub) => {
+            if (!sub.toLowerCase().startsWith(lowPath + "/")) return false;
+            const rel = sub.slice(fPath.length + 1);
+            return rel && !rel.includes("/");
+          }).length;
+          const htmlCount = allItems.filter((m) => m.path.toLowerCase().startsWith(lowPath + "/")).length;
+          const icon = lowPath === "movies" ? "🎬" : lowPath === "web series" ? "📺" : "📁";
+          const subLabel = subCount ? `${subCount} Subfolders` : "Open Folder";
+
+          return `
+            <div class="card folder-card" data-dir="${esc(fPath)}">
+              <span class="icon">${icon}</span>
+              <div class="info">
+                <div class="title">${esc(name)}</div>
+                <div class="path-sub">${esc(subLabel)}</div>
+              </div>
+              <span class="badge">${htmlCount} HTML</span>
+            </div>`;
+        }).join("");
+
+        const mHtml = files.map((m) => `
+          <a class="card" href="${getPlayUrl(m.path)}">
+            <span class="icon">${m.isMovie ? "🎬" : "📺"}</span>
+            <div class="info">
+              <div class="title">${esc(m.name)}</div>
+            </div>
+            <span class="badge play">Watch</span>
+          </a>`).join("");
+
+        listEl.innerHTML = fHtml + mHtml;
+
+        listEl.querySelectorAll(".folder-card").forEach((el) => {
+          el.onclick = () => openFolder(el.dataset.dir);
+        });
       }
-    }
 
-    tabBtns.forEach((btn) => {
-      btn.onclick = () => openFolder(btn.dataset.root);
-    });
+      function renderSearch(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) {
+          render();
+          return;
+        }
 
-    searchInput.addEventListener("input", () => renderSearch(searchInput.value));
-    window.addEventListener("popstate", () => {
-      const p = new URLSearchParams(location.search).get("play");
-      if (p) {
-        openWebView(p);
+        const matchedFolders = allFolders
+          .filter((f) => f.toLowerCase().includes(q))
+          .sort(naturalSort)
+          .slice(0, 15);
+
+        const matchedFiles = allItems
+          .filter((m) => m.searchText.includes(q))
+          .sort((a, b) => naturalSort(a.name, b.name));
+
+        subtitleEl.textContent = `Search Results: ${matchedFolders.length} Folders • ${matchedFiles.length} HTML`;
+
+        if (!matchedFolders.length && !matchedFiles.length) {
+          listEl.innerHTML = `<div class="status">"${esc(query)}" naam nu kai nathi malyu.</div>`;
+          return;
+        }
+
+        const fHtml = matchedFolders.map((fPath) => {
+          const parts = fPath.split("/");
+          const name = parts.pop();
+          return `
+            <div class="card folder-card" data-dir="${esc(fPath)}">
+              <span class="icon">📁</span>
+              <div class="info">
+                <div class="title">${esc(name)}</div>
+                <div class="path-sub">${esc(parts.join(" › ") || "Root")}</div>
+              </div>
+              <span class="badge">Folder</span>
+            </div>`;
+        }).join("");
+
+        const mHtml = matchedFiles.map((m) => `
+          <a class="card" href="${getPlayUrl(m.path)}">
+            <span class="icon">${m.isMovie ? "🎬" : "📺"}</span>
+            <div class="info">
+              <div class="title">${esc(m.name)}</div>
+              <div class="path-sub">${esc(m.folderLabel)}</div>
+            </div>
+            <span class="badge play">Watch</span>
+          </a>`).join("");
+
+        listEl.innerHTML = fHtml + mHtml;
+
+        listEl.querySelectorAll(".folder-card").forEach((el) => {
+          el.onclick = () => {
+            viewMode = "folder";
+            openFolder(el.dataset.dir);
+          };
+        });
+      }
+
+      async function init() {
+        try {
+          const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+          const res = await fetch(apiUrl);
+          if (!res.ok) throw new Error(`GitHub API Error: HTTP ${res.status}`);
+
+          const data = await res.json();
+          const folderSet = new Set();
+
+          data.tree.forEach((item) => {
+            if (item.type === "tree" && isAllowed(item.path)) {
+              folderSet.add(item.path);
+            }
+          });
+
+          allItems = data.tree
+            .filter((item) => {
+              if (item.type !== "blob" || !isAllowed(item.path)) return false;
+              return /\.html?$/i.test(item.path.split("/").pop());
+            })
+            .map((item) => {
+              const parts = item.path.split("/");
+              const fileName = parts.pop();
+
+              // Badha parent folders ne folderSet ma add karo (unlimited nesting safe)
+              let acc = "";
+              parts.forEach((seg) => {
+                acc = acc ? `${acc}/${seg}` : seg;
+                if (isAllowed(acc)) folderSet.add(acc);
+              });
+
+              const rawName = fileName.replace(/\.html?$/i, "");
+              const name = rawName.toLowerCase() === "index" && parts.length
+                ? parts[parts.length - 1]
+                : rawName;
+              const folderLabel = parts.join(" › ");
+              const isMovie = item.path.toLowerCase().startsWith("movies/");
+
+              return {
+                path: item.path,
+                name,
+                folderLabel,
+                isMovie,
+                searchText: `${name} ${folderLabel}`.toLowerCase()
+              };
+            });
+
+          allFolders = Array.from(folderSet);
+
+          if (!allFolders.length && !allItems.length) {
+            const roots = [...new Set(data.tree.map((i) => i.path.split("/")[0]))];
+            subtitleEl.textContent = "Folder Match Nathi Thayu";
+            listEl.innerHTML = `<div class="status">${esc(REPO)} repo ma aa folders malya:<br>${esc(roots.join(", "))}</div>`;
+            return;
+          }
+
+          currentDir = getInitialDir();
+          render();
+        } catch (err) {
+          subtitleEl.textContent = "Error";
+          listEl.innerHTML = `<div class="status">Load nathi thayu:<br>${esc(err.message)}</div>`;
+        }
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.onclick = () => openFolder(btn.dataset.root);
+      });
+
+      modeBtns.forEach((btn) => {
+        btn.onclick = () => {
+          viewMode = btn.dataset.mode;
+          searchInput.value = "";
+          render();
+        };
+      });
+
+      searchInput.addEventListener("input", () => renderSearch(searchInput.value));
+      window.addEventListener("popstate", () => {
+        const p = new URLSearchParams(location.search).get("play");
+        if (p) {
+          openWebView(p);
+        } else {
+          currentDir = getInitialDir();
+          render();
+        }
+      });
+
+      const playParam = new URLSearchParams(location.search).get("play");
+      if (playParam) {
+        openWebView(playParam);
       } else {
-        currentDir = getInitialDir();
-        renderCurrentFolder();
+        init();
       }
-    });
-
-    const playParam = new URLSearchParams(location.search).get("play");
-    if (playParam) {
-      openWebView(playParam);
-    } else {
-      init();
-    }
+    })();
   </script>
 </body>
 </html>
