@@ -53,13 +53,13 @@
 
     <div class="search-box">
       <button id="backBtn" class="back-btn">⬅ Back</button>
-      <input id="search" class="search" type="text" placeholder="Movie ya Web Series search karo..." />
+      <input id="search" class="search" type="text" placeholder="Movie, Web Series ya Folder search karo..." />
     </div>
 
     <div class="breadcrumbs" id="breadcrumbs"></div>
 
     <div class="list" id="list">
-      <div class="status">Collection load thai rahyu chhe...</div>
+      <div class="status">Folders load thai rahya chhe...</div>
     </div>
   </div>
 
@@ -68,10 +68,6 @@
     const REPO = "Thala66-Player";
     const BRANCH = "main";
     const ROOT_FOLDERS = ["Movies", "Web Series"];
-
-    // Thala66-Player repo jya host hoy teni link:
-    // Jo GitHub Pages par kholvu hoy to: "https://filmyduniya66.github.io/Thala66-Player"
-    const PLAYER_DOMAIN = "https://thala66-player.theironman.workers.dev".replace(/\/+$/, "");
 
     const listEl = document.getElementById("list");
     const subtitleEl = document.getElementById("subtitle");
@@ -90,6 +86,8 @@
 
     const encodePath = (p) => p.split("/").filter(Boolean).map(encodeURIComponent).join("/");
     const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const naturalSort = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+
     const isAllowed = (p) => {
       const low = p.toLowerCase();
       return ROOT_FOLDERS.some((r) => {
@@ -98,10 +96,40 @@
       });
     };
 
+    function getPlayUrl(filePath) {
+      return `?play=${encodeURIComponent(filePath)}`;
+    }
+
+    async function openWebView(filePath) {
+      if (!filePath || filePath.includes("..") || !isAllowed(filePath)) {
+        subtitleEl.textContent = "Invalid Link";
+        listEl.innerHTML = `<div class="status">Invalid file path.</div>`;
+        return;
+      }
+
+      subtitleEl.textContent = "WebView load thai rahyu chhe...";
+      listEl.innerHTML = `<div class="status">Player open thai rahyo chhe...</div>`;
+
+      try {
+        const rawUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${encodePath(filePath)}`;
+        const res = await fetch(rawUrl);
+        if (!res.ok) throw new Error(`HTML file nathi mali (HTTP ${res.status})`);
+
+        const html = await res.text();
+        document.open();
+        document.write(html);
+        document.close();
+      } catch (err) {
+        subtitleEl.textContent = "Load Error";
+        listEl.innerHTML = `<div class="status">Player load nathi thayo:<br>${esc(err.message)}</div>`;
+      }
+    }
+
     function getInitialDir() {
       const d = new URLSearchParams(location.search).get("dir") || "";
       if (!d || d.includes("..") || !isAllowed(d)) return "";
-      return d;
+      const exact = allFolders.find((f) => f.toLowerCase() === d.toLowerCase());
+      return exact || d;
     }
 
     function updateTabs() {
@@ -116,11 +144,14 @@
     }
 
     function openFolder(dirPath, push = true) {
-      currentDir = dirPath;
+      const exact = dirPath
+        ? (allFolders.find((f) => f.toLowerCase() === dirPath.toLowerCase()) || dirPath)
+        : "";
+      currentDir = exact;
       searchInput.value = "";
       if (push) {
-        const nextUrl = dirPath ? `?dir=${encodeURIComponent(dirPath)}` : location.pathname;
-        history.pushState({ dir: dirPath }, "", nextUrl);
+        const nextUrl = currentDir ? `?dir=${encodeURIComponent(currentDir)}` : location.pathname;
+        history.pushState({ dir: currentDir }, "", nextUrl);
       }
       renderCurrentFolder();
     }
@@ -161,7 +192,7 @@
           const rel = f.slice(prefix.length);
           return rel && !rel.includes("/");
         })
-        .sort((a, b) => a.localeCompare(b));
+        .sort(naturalSort);
 
       const files = allItems
         .filter((m) => {
@@ -169,47 +200,50 @@
           const rel = m.path.slice(prefix.length);
           return rel && !rel.includes("/");
         })
-        .sort((a, b) => a.name.localeCompare(b.name));
+        .sort((a, b) => naturalSort(a.name, b.name));
 
       const movieCount = allItems.filter((i) => i.isMovie).length;
       const seriesCount = allItems.length - movieCount;
       subtitleEl.textContent = currentDir
-        ? `${currentDir.split("/").pop()} • ${files.length} Files${folders.length ? ` • ${folders.length} Folders` : ""}`
+        ? `${currentDir.split("/").pop()} • ${folders.length} Folders • ${files.length} HTML`
         : `${movieCount} Movies • ${seriesCount} Web Series`;
 
       if (!folders.length && !files.length) {
-        listEl.innerHTML = `<div class="status">Aa folder ma koi HTML file nathi mali.</div>`;
+        listEl.innerHTML = `<div class="status">Aa folder ma koi folder ke HTML file nathi mali.</div>`;
         return;
       }
 
       const fHtml = folders.map((fPath) => {
         const name = fPath.split("/").pop();
         const lowPath = fPath.toLowerCase();
-        const isSeriesDir = lowPath === "web series" || lowPath.startsWith("web series/");
-        const count = allItems.filter((m) => m.path.toLowerCase().startsWith(lowPath + "/")).length;
+        const subFolderCount = allFolders.filter((sub) => {
+          if (!sub.toLowerCase().startsWith(lowPath + "/")) return false;
+          const rel = sub.slice(fPath.length + 1);
+          return rel && !rel.includes("/");
+        }).length;
+        const htmlCount = allItems.filter((m) => m.path.toLowerCase().startsWith(lowPath + "/")).length;
         const icon = lowPath === "movies" ? "🎬" : lowPath === "web series" ? "📺" : "📁";
-        const unit = isSeriesDir ? "Series" : "Movies";
+        const subText = subFolderCount ? `${subFolderCount} Folders` : "Direct HTML";
+
         return `
           <div class="card folder-card" data-dir="${esc(fPath)}">
             <span class="icon">${icon}</span>
             <div class="info">
               <div class="title">${esc(name)}</div>
+              <div class="path-sub">${esc(subText)}</div>
             </div>
-            <span class="badge">${count} ${unit}</span>
+            <span class="badge">${htmlCount} HTML</span>
           </div>`;
       }).join("");
 
-      const mHtml = files.map((m) => {
-        const url = `${PLAYER_DOMAIN}/${encodePath(m.path)}`;
-        return `
-          <a class="card" href="${esc(url)}">
-            <span class="icon">${m.isMovie ? "🎬" : "📺"}</span>
-            <div class="info">
-              <div class="title">${esc(m.name)}</div>
-            </div>
-            <span class="badge play">Watch</span>
-          </a>`;
-      }).join("");
+      const mHtml = files.map((m) => `
+        <a class="card" href="${getPlayUrl(m.path)}">
+          <span class="icon">${m.isMovie ? "🎬" : "📺"}</span>
+          <div class="info">
+            <div class="title">${esc(m.name)}</div>
+          </div>
+          <span class="badge play">Watch</span>
+        </a>`).join("");
 
       listEl.innerHTML = fHtml + mHtml;
 
@@ -225,30 +259,54 @@
         return;
       }
 
-      const matches = allItems.filter((m) => m.searchText.includes(q));
-      subtitleEl.textContent = `Search Results: ${matches.length} Found`;
+      const matchedFolders = allFolders
+        .filter((f) => f.toLowerCase().includes(q))
+        .sort(naturalSort)
+        .slice(0, 15);
 
-      if (!matches.length) {
-        listEl.innerHTML = `<div class="status">"${esc(query)}" naam ni koi file nathi mali.</div>`;
+      const matchedFiles = allItems
+        .filter((m) => m.searchText.includes(q))
+        .sort((a, b) => naturalSort(a.name, b.name));
+
+      subtitleEl.textContent = `Search Results: ${matchedFolders.length} Folders • ${matchedFiles.length} HTML`;
+
+      if (!matchedFolders.length && !matchedFiles.length) {
+        listEl.innerHTML = `<div class="status">"${esc(query)}" naam nu kai nathi malyu.</div>`;
         return;
       }
 
-      listEl.innerHTML = matches.map((m) => {
-        const url = `${PLAYER_DOMAIN}/${encodePath(m.path)}`;
+      const fHtml = matchedFolders.map((fPath) => {
+        const parts = fPath.split("/");
+        const name = parts.pop();
         return `
-          <a class="card" href="${esc(url)}">
-            <span class="icon">${m.isMovie ? "🎬" : "📺"}</span>
+          <div class="card folder-card" data-dir="${esc(fPath)}">
+            <span class="icon">📁</span>
             <div class="info">
-              <div class="title">${esc(m.name)}</div>
-              <div class="path-sub">${esc(m.folderLabel)}</div>
+              <div class="title">${esc(name)}</div>
+              <div class="path-sub">${esc(parts.join(" › ") || "Root")}</div>
             </div>
-            <span class="badge play">Watch</span>
-          </a>`;
+            <span class="badge">Folder</span>
+          </div>`;
       }).join("");
+
+      const mHtml = matchedFiles.map((m) => `
+        <a class="card" href="${getPlayUrl(m.path)}">
+          <span class="icon">${m.isMovie ? "🎬" : "📺"}</span>
+          <div class="info">
+            <div class="title">${esc(m.name)}</div>
+            <div class="path-sub">${esc(m.folderLabel)}</div>
+          </div>
+          <span class="badge play">Watch</span>
+        </a>`).join("");
+
+      listEl.innerHTML = fHtml + mHtml;
+
+      listEl.querySelectorAll(".folder-card").forEach((el) => {
+        el.onclick = () => openFolder(el.dataset.dir);
+      });
     }
 
     async function init() {
-      currentDir = getInitialDir();
       try {
         const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
         const res = await fetch(apiUrl);
@@ -264,12 +322,15 @@
           .filter((item) => {
             if (item.type !== "blob" || !isAllowed(item.path)) return false;
             const fileName = item.path.split("/").pop();
-            return /\.html?$/i.test(fileName) && fileName.toLowerCase() !== "index.html";
+            return /\.html?$/i.test(fileName);
           })
           .map((item) => {
             const parts = item.path.split("/");
             const fileName = parts.pop();
-            const name = fileName.replace(/\.html?$/i, "");
+            const rawName = fileName.replace(/\.html?$/i, "");
+            const name = rawName.toLowerCase() === "index" && parts.length
+              ? parts[parts.length - 1]
+              : rawName;
             const folderLabel = parts.join(" › ");
             const isMovie = item.path.toLowerCase().startsWith("movies/");
             return {
@@ -288,6 +349,7 @@
           return;
         }
 
+        currentDir = getInitialDir();
         renderCurrentFolder();
       } catch (err) {
         subtitleEl.textContent = "Error";
@@ -301,11 +363,21 @@
 
     searchInput.addEventListener("input", () => renderSearch(searchInput.value));
     window.addEventListener("popstate", () => {
-      currentDir = getInitialDir();
-      renderCurrentFolder();
+      const p = new URLSearchParams(location.search).get("play");
+      if (p) {
+        openWebView(p);
+      } else {
+        currentDir = getInitialDir();
+        renderCurrentFolder();
+      }
     });
 
-    init();
+    const playParam = new URLSearchParams(location.search).get("play");
+    if (playParam) {
+      openWebView(playParam);
+    } else {
+      init();
+    }
   </script>
 </body>
 </html>
