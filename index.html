@@ -3,22 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Filmyduniya66 | All Movies </title>
+  <title>FILMYDUNIYA66 - Movies & Web Series</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
     body { background: #0b0d14; color: #f1f5f9; min-height: 100vh; padding: 18px 14px 40px; }
     .container { max-width: 820px; margin: 0 auto; }
-    .header { text-align: center; margin-bottom: 18px; }
-    .header h1 { font-size: 1.5rem; color: #facc15; letter-spacing: 0.4px; }
+    .header { text-align: center; margin-bottom: 16px; }
+    .header h1 { font-size: 1.45rem; color: #facc15; letter-spacing: 0.4px; }
     .header p { font-size: 0.88rem; color: #94a3b8; margin-top: 4px; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab { flex: 1; text-align: center; padding: 10px 8px; border-radius: 10px; background: #141824; border: 1px solid #262c3d; color: #cbd5e1; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .tab.active { background: #e11d48; border-color: #e11d48; color: #fff; }
+
     .search-box { display: flex; gap: 8px; margin-bottom: 12px; }
     .search { flex: 1; padding: 12px 14px; border-radius: 10px; border: 1px solid #262c3d; background: #141824; color: #fff; font-size: 0.95rem; outline: none; }
     .search:focus { border-color: #e11d48; }
     .back-btn { display: none; align-items: center; padding: 0 14px; border-radius: 10px; background: #1e293b; color: #fff; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; }
-    .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; font-size: 0.85rem; color: #94a3b8; }
+
+    .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; font-size: 0.83rem; color: #94a3b8; }
     .crumb { color: #cbd5e1; cursor: pointer; padding: 4px 8px; border-radius: 6px; background: #141824; border: 1px solid #1f2638; }
     .crumb:hover { border-color: #e11d48; color: #fff; }
     .crumb.active { background: #e11d48; border-color: #e11d48; color: #fff; cursor: default; }
+
     .list { display: flex; flex-direction: column; gap: 10px; }
     .card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #141824; border: 1px solid #1f2638; border-radius: 12px; text-decoration: none; color: #f8fafc; cursor: pointer; }
     .card:hover { border-color: #e11d48; background: #1a2030; }
@@ -34,13 +41,19 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>🔥 THALA66 MOVIES COLLECTION</h1>
-      <p id="subtitle">Loading all movies...</p>
+      <h1>🔥 FILMYDUNIYA66 COLLECTION</h1>
+      <p id="subtitle">Loading Movies & Web Series...</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-root="">🏠 All</button>
+      <button class="tab" data-root="Movies">🎬 Movies</button>
+      <button class="tab" data-root="Web Series">📺 Web Series</button>
     </div>
 
     <div class="search-box">
       <button id="backBtn" class="back-btn">⬅ Back</button>
-      <input id="search" class="search" type="text" placeholder="Bollywood, Hollywood, South movie search karo..." />
+      <input id="search" class="search" type="text" placeholder="Movie ya Web Series search karo..." />
     </div>
 
     <div class="breadcrumbs" id="breadcrumbs"></div>
@@ -54,10 +67,7 @@
     const OWNER = "Filmyduniya66";
     const REPO = "Thala66-Player";
     const BRANCH = "main";
-
-    // Jo badha folders "Movies" ni andar hoy to "Movies" rakho.
-    // Jo Bollywood/Hollywood/South direct repo na root ma hoy to "" (khali) kari do.
-    const BASE_PATH = "Movies";
+    const ROOT_FOLDERS = ["Movies", "Web Series"];
     const WORKER_DOMAIN = "https://filmyduniya66.theironman.workers.dev";
 
     const listEl = document.getElementById("list");
@@ -65,10 +75,11 @@
     const backBtn = document.getElementById("backBtn");
     const searchInput = document.getElementById("search");
     const crumbsEl = document.getElementById("breadcrumbs");
+    const tabBtns = document.querySelectorAll(".tab");
 
     let allFolders = [];
-    let allMovies = [];
-    let currentDir = BASE_PATH;
+    let allItems = [];
+    let currentDir = "";
 
     window.onerror = (msg, src, line) => {
       listEl.innerHTML = `<div class="status">JS Error (Line ${line}): ${msg}</div>`;
@@ -76,42 +87,44 @@
 
     const encodePath = (p) => p.split("/").filter(Boolean).map(encodeURIComponent).join("/");
     const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const isAllowed = (p) => ROOT_FOLDERS.some((r) => p === r || p.startsWith(r + "/"));
 
     function getInitialDir() {
-      const d = new URLSearchParams(location.search).get("dir") || BASE_PATH;
-      if (d.includes("..")) return BASE_PATH;
-      if (BASE_PATH && d !== BASE_PATH && !d.startsWith(BASE_PATH + "/")) return BASE_PATH;
+      const d = new URLSearchParams(location.search).get("dir") || "";
+      if (!d || d.includes("..") || !isAllowed(d)) return "";
       return d;
+    }
+
+    function updateTabs() {
+      tabBtns.forEach((btn) => {
+        const root = btn.dataset.root;
+        const active = root === ""
+          ? currentDir === ""
+          : currentDir === root || currentDir.startsWith(root + "/");
+        btn.classList.toggle("active", active);
+      });
     }
 
     function openFolder(dirPath, push = true) {
       currentDir = dirPath;
       searchInput.value = "";
       if (push) {
-        const nextUrl = dirPath === BASE_PATH ? location.pathname : `?dir=${encodeURIComponent(dirPath)}`;
+        const nextUrl = dirPath ? `?dir=${encodeURIComponent(dirPath)}` : location.pathname;
         history.pushState({ dir: dirPath }, "", nextUrl);
       }
       renderCurrentFolder();
     }
 
     function renderBreadcrumbs() {
-      const parts = currentDir ? currentDir.split("/") : [];
-      const baseParts = BASE_PATH ? BASE_PATH.split("/") : [];
-      let html = "";
-
-      if (!BASE_PATH) {
-        html += `<span class="crumb ${!currentDir ? "active" : ""}" data-dir="">🏠 Home</span>`;
+      let html = `<span class="crumb ${!currentDir ? "active" : ""}" data-dir="">🏠 Home</span>`;
+      if (currentDir) {
+        const parts = currentDir.split("/");
+        parts.forEach((part, idx) => {
+          const fullPath = parts.slice(0, idx + 1).join("/");
+          const isLast = idx === parts.length - 1;
+          html += `<span>›</span><span class="crumb ${isLast ? "active" : ""}" data-dir="${esc(fullPath)}">${esc(part)}</span>`;
+        });
       }
-
-      parts.forEach((part, idx) => {
-        if (idx < baseParts.length - 1) return;
-        const fullPath = parts.slice(0, idx + 1).join("/");
-        const isLast = idx === parts.length - 1;
-        const label = idx === baseParts.length - 1 ? `🏠 ${part}` : part;
-        if (html) html += `<span>›</span>`;
-        html += `<span class="crumb ${isLast ? "active" : ""}" data-dir="${esc(fullPath)}">${esc(label)}</span>`;
-      });
-
       crumbsEl.innerHTML = html;
       crumbsEl.querySelectorAll(".crumb:not(.active)").forEach((el) => {
         el.onclick = () => openFolder(el.dataset.dir);
@@ -119,10 +132,11 @@
     }
 
     function renderCurrentFolder() {
+      updateTabs();
       renderBreadcrumbs();
       const prefix = currentDir ? currentDir + "/" : "";
 
-      if (currentDir !== BASE_PATH) {
+      if (currentDir) {
         backBtn.style.display = "inline-flex";
         const parentDir = currentDir.includes("/") ? currentDir.split("/").slice(0, -1).join("/") : "";
         backBtn.onclick = () => openFolder(parentDir);
@@ -138,7 +152,7 @@
         })
         .sort((a, b) => a.localeCompare(b));
 
-      const movies = allMovies
+      const files = allItems
         .filter((m) => {
           if (!m.path.startsWith(prefix)) return false;
           const rel = m.path.slice(prefix.length);
@@ -146,35 +160,44 @@
         })
         .sort((a, b) => a.name.localeCompare(b.name));
 
-      const dirTitle = currentDir ? currentDir.split("/").pop() : "All Movies";
-      subtitleEl.textContent = `${dirTitle} • ${allMovies.length} Total Movies`;
+      const movieCount = allItems.filter((i) => i.isMovie).length;
+      const seriesCount = allItems.length - movieCount;
+      subtitleEl.textContent = currentDir
+        ? `${currentDir.split("/").pop()} • ${files.length} Files${folders.length ? ` • ${folders.length} Folders` : ""}`
+        : `${movieCount} Movies • ${seriesCount} Web Series`;
 
-      if (!folders.length && !movies.length) {
-        listEl.innerHTML = `<div class="status">Aa folder ma koi movie nathi mali.</div>`;
+      if (!folders.length && !files.length) {
+        listEl.innerHTML = `<div class="status">Aa folder ma koi HTML file nathi mali.</div>`;
         return;
       }
 
       const fHtml = folders.map((fPath) => {
         const name = fPath.split("/").pop();
-        const count = allMovies.filter((m) => m.path.startsWith(fPath + "/")).length;
+        const isSeriesDir = fPath === "Web Series" || fPath.startsWith("Web Series/");
+        const count = allItems.filter((m) => m.path.startsWith(fPath + "/")).length;
+        const icon = fPath === "Movies" ? "🎬" : fPath === "Web Series" ? "📺" : "📁";
+        const unit = isSeriesDir ? "Series" : "Movies";
         return `
           <div class="card folder-card" data-dir="${esc(fPath)}">
-            <span class="icon">📁</span>
+            <span class="icon">${icon}</span>
             <div class="info">
               <div class="title">${esc(name)}</div>
             </div>
-            <span class="badge">${count} Movies</span>
+            <span class="badge">${count} ${unit}</span>
           </div>`;
       }).join("");
 
-      const mHtml = movies.map((m) => `
-        <a class="card" href="${WORKER_DOMAIN}/${encodePath(m.path)}">
-          <span class="icon">🎬</span>
-          <div class="info">
-            <div class="title">${esc(m.name)}</div>
-          </div>
-          <span class="badge play">Watch</span>
-        </a>`).join("");
+      const mHtml = files.map((m) => {
+        const url = `${WORKER_DOMAIN}/${encodePath(m.path)}`;
+        return `
+          <a class="card" href="${esc(url)}">
+            <span class="icon">${m.isMovie ? "🎬" : "📺"}</span>
+            <div class="info">
+              <div class="title">${esc(m.name)}</div>
+            </div>
+            <span class="badge play">Watch</span>
+          </a>`;
+      }).join("");
 
       listEl.innerHTML = fHtml + mHtml;
 
@@ -190,23 +213,26 @@
         return;
       }
 
-      const matches = allMovies.filter((m) => m.searchText.includes(q));
-      subtitleEl.textContent = `Search Results: ${matches.length} Movies`;
+      const matches = allItems.filter((m) => m.searchText.includes(q));
+      subtitleEl.textContent = `Search Results: ${matches.length} Found`;
 
       if (!matches.length) {
-        listEl.innerHTML = `<div class="status">"${esc(query)}" naam ni koi movie nathi mali.</div>`;
+        listEl.innerHTML = `<div class="status">"${esc(query)}" naam ni koi file nathi mali.</div>`;
         return;
       }
 
-      listEl.innerHTML = matches.map((m) => `
-        <a class="card" href="${WORKER_DOMAIN}/${encodePath(m.path)}">
-          <span class="icon">🎬</span>
-          <div class="info">
-            <div class="title">${esc(m.name)}</div>
-            <div class="path-sub">${esc(m.folderLabel)}</div>
-          </div>
-          <span class="badge play">Watch</span>
-        </a>`).join("");
+      listEl.innerHTML = matches.map((m) => {
+        const url = `${WORKER_DOMAIN}/${encodePath(m.path)}`;
+        return `
+          <a class="card" href="${esc(url)}">
+            <span class="icon">${m.isMovie ? "🎬" : "📺"}</span>
+            <div class="info">
+              <div class="title">${esc(m.name)}</div>
+              <div class="path-sub">${esc(m.folderLabel)}</div>
+            </div>
+            <span class="badge play">Watch</span>
+          </a>`;
+      }).join("");
     }
 
     async function init() {
@@ -217,16 +243,14 @@
         if (!res.ok) throw new Error(`GitHub API Error: HTTP ${res.status}`);
 
         const data = await res.json();
-        const basePrefix = BASE_PATH ? BASE_PATH + "/" : "";
 
         allFolders = data.tree
-          .filter((item) => item.type === "tree" && (!basePrefix || item.path.startsWith(basePrefix)))
+          .filter((item) => item.type === "tree" && isAllowed(item.path))
           .map((item) => item.path);
 
-        allMovies = data.tree
+        allItems = data.tree
           .filter((item) => {
-            if (item.type !== "blob") return false;
-            if (basePrefix && !item.path.startsWith(basePrefix)) return false;
+            if (item.type !== "blob" || !isAllowed(item.path)) return false;
             const fileName = item.path.split("/").pop();
             return /\.html?$/i.test(fileName) && fileName.toLowerCase() !== "index.html";
           })
@@ -235,10 +259,12 @@
             const fileName = parts.pop();
             const name = fileName.replace(/\.html?$/i, "");
             const folderLabel = parts.join(" › ");
+            const isMovie = item.path.startsWith("Movies/");
             return {
               path: item.path,
               name,
               folderLabel,
+              isMovie,
               searchText: `${name} ${folderLabel}`.toLowerCase()
             };
           });
@@ -249,6 +275,10 @@
         listEl.innerHTML = `<div class="status">Load nathi thayu:<br>${esc(err.message)}</div>`;
       }
     }
+
+    tabBtns.forEach((btn) => {
+      btn.onclick = () => openFolder(btn.dataset.root);
+    });
 
     searchInput.addEventListener("input", () => renderSearch(searchInput.value));
     window.addEventListener("popstate", () => {
