@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harry Potter and the Half-Blood Prince (2009) | Filmyduniya66</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#000;overflow:hidden}
+.player-wrap{position:fixed;inset:0;width:100%;height:100%;background:#000;isolation:isolate}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;z-index:1}
+.watermark{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:calc(62px + env(safe-area-inset-bottom));z-index:99999;font:600 13px system-ui;letter-spacing:2px;color:rgba(255,255,255,.45);text-shadow:0 1px 3px #000;pointer-events:none}
+.fs-btn{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:99999;width:34px;height:34px;border:1px solid #ffffff33;border-radius:8px;background:#0008;color:#fff;font-size:16px}
+@media(orientation:landscape){.watermark{left:max(22px,env(safe-area-inset-left));bottom:calc(54px + env(safe-area-inset-bottom));font-size:12px}}
+</style>
+</head>
+<body>
+<div class="player-wrap" id="playerWrap">
+<iframe src="https://hdplay4u.tv/tt0417741" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<div class="watermark">Filmyduniya66</div>
+<button class="fs-btn" id="fsBtn" type="button">⛶</button>
+</div>
+<script>
+const wrap=document.getElementById("playerWrap");
+document.getElementById("fsBtn").addEventListener("click",async()=>{
+try{
+if(!document.fullscreenElement&&!document.webkitFullscreenElement){
+if(wrap.requestFullscreen)await wrap.requestFullscreen();
+else if(wrap.webkitRequestFullscreen)wrap.webkitRequestFullscreen();
+if(screen.orientation?.lock)screen.orientation.lock("landscape").catch(()=>{});
+}else{
+if(document.exitFullscreen)await document.exitFullscreen();
+else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+screen.orientation?.unlock?.();
+}
+}catch(e){}
+});
+</script>
+</body>
+</html>
