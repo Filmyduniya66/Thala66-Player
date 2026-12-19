@@ -87,7 +87,7 @@
     <div class="view-bar">
       <button class="view-btn active" id="btnFolderView">📁 Folder View</button>
       <button class="view-btn" id="btnDirectView">🖼️ All Thumbnails</button>
-      <button class="refresh-btn" id="btnRefresh" title="Force Refresh">🔄</button>
+      <button class="refresh-btn" id="btnRefresh" title="Live Refresh">🔄</button>
     </div>
 
     <div class="search-box">
@@ -111,9 +111,9 @@
     // Optional: Free TMDB API key hoy to ahiya muksho etle extra fast HD posters aavshe
     const TMDB_API_KEY = "";
 
-    const INDEX_CACHE_KEY = `fd66_idx_v3_${OWNER}_${REPO}_${BRANCH}`;
+    const INDEX_CACHE_KEY = `fd66_idx_v4_${OWNER}_${REPO}_${BRANCH}`;
     const POSTER_CACHE_KEY = `fd66_posters_v2`;
-    const INDEX_TTL = 10 * 60 * 1000;
+    const INDEX_TTL = 60 * 1000; // 1 minute auto-update cache
 
     const contentEl = document.getElementById("content");
     const subtitleEl = document.getElementById("subtitle");
@@ -267,7 +267,6 @@
     }
 
     async function fetchPosterOnline(cleanTitle, year, isMovie) {
-      // 1. Optional TMDB Key
       if (TMDB_API_KEY) {
         try {
           const type = isMovie ? "movie" : "tv";
@@ -281,7 +280,6 @@
         } catch (_) {}
       }
 
-      // 2. Web Series: TVMaze -> Wikipedia -> iTunes
       if (!isMovie) {
         const tv = await fetchFromTvMaze(cleanTitle);
         if (tv) return tv;
@@ -290,7 +288,6 @@
         return await fetchFromItunes(cleanTitle, year, false);
       }
 
-      // 3. Movies: iTunes (HD poster) -> Wikipedia (pilicense=any)
       const itunes = await fetchFromItunes(cleanTitle, year, true);
       if (itunes) return itunes;
       return await fetchFromWikipedia(cleanTitle, year, true);
@@ -385,7 +382,7 @@
       let lastErr = "File load nathi thai.";
       for (const u of urls) {
         try {
-          const res = await fetch(u);
+          const res = await fetch(u, { cache: "no-store" });
           if (!res.ok) { lastErr = `HTTP ${res.status}`; continue; }
           const html = await res.text();
           document.open();
@@ -409,7 +406,7 @@
         if (!clean || !isAllowed(clean)) return;
         if (/\.(jpe?g|png|webp)$/i.test(clean)) {
           const noExt = clean.replace(/\.(jpe?g|png|webp)$/i, "").toLowerCase();
-          imgMap[noExt] = `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${encodePath(clean)}`;
+          imgMap[noExt] = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${encodePath(clean)}`;
         }
       });
 
@@ -457,20 +454,23 @@
       allItems = items.sort((a, b) => naturalSort(a.name, b.name));
     }
 
+    async function fetchPathsFromGitHub() {
+      const res = await fetch(
+        `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`,
+        { cache: "no-store" }
+      );
+      if (!res.ok) throw new Error(`GitHub HTTP ${res.status}`);
+      const data = await res.json();
+      if (!Array.isArray(data.tree)) throw new Error("GitHub tree invalid");
+      return data.tree.filter((i) => i.type === "blob").map((i) => i.path);
+    }
+
     async function fetchPathsFromJsDelivr() {
       const res = await fetch(`https://data.jsdelivr.com/v1/packages/gh/${OWNER}/${REPO}@${BRANCH}?structure=flat`);
       if (!res.ok) throw new Error(`jsDelivr HTTP ${res.status}`);
       const data = await res.json();
       if (!Array.isArray(data.files)) throw new Error("jsDelivr data invalid");
       return data.files.map((f) => f.name);
-    }
-
-    async function fetchPathsFromGitHub() {
-      const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`);
-      if (!res.ok) throw new Error(`GitHub HTTP ${res.status}`);
-      const data = await res.json();
-      if (!Array.isArray(data.tree)) throw new Error("GitHub tree invalid");
-      return data.tree.filter((i) => i.type === "blob").map((i) => i.path);
     }
 
     async function loadAllData(forceRefresh = false) {
@@ -485,12 +485,14 @@
       let paths = null;
       let errMsg = "";
 
+      // 1. Pehla Live GitHub API (turant auto-update mate)
       try {
-        paths = await fetchPathsFromJsDelivr();
+        paths = await fetchPathsFromGitHub();
       } catch (e1) {
         errMsg = e1.message;
+        // 2. Fallback: jsDelivr (jo GitHub 403 rate limit aave to)
         try {
-          paths = await fetchPathsFromGitHub();
+          paths = await fetchPathsFromJsDelivr();
         } catch (e2) {
           errMsg = `${e1.message} | ${e2.message}`;
         }
@@ -718,8 +720,7 @@
 
     async function init(force = false) {
       if (force) {
-        posterCache = {};
-        try { localStorage.removeItem(POSTER_CACHE_KEY); } catch (_) {}
+        try { localStorage.removeItem(INDEX_CACHE_KEY); } catch (_) {}
       }
       subtitleEl.textContent = "Loading Movies & Web Series...";
       contentEl.innerHTML = `<div class="status">Collection load thai rahyu chhe...</div>`;
