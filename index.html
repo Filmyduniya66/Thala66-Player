@@ -109,20 +109,17 @@
     const BRANCH = "main";
     const ROOT_FOLDERS = ["Movies", "Web Series", "Movie", "WebSeries", "Series"];
 
-    // Optional: Free TMDB API key hoy to ahiya muksho etle extra fast HD posters aavshe
+    // Best Accuracy: Free TMDB API key (themoviedb.org) ahiya muksho to 99% HD posters instant aavshe
     const TMDB_API_KEY = "";
 
-    // HDPlay4u Thumbnail Source
-    const HDPLAY_BASE = "https://hdplay4u.tv";
-
-    // Koi pan movie nu poster manually set karva mate: "File Name (without .html)": "Image URL"
+    // Manual override (athva GitHub root ma posters.json banavo)
     const CUSTOM_POSTERS = {
-      // "DNK (Donga Naa Koduku) (2026)": "https://example.com/dnk-poster.jpg"
+      // "DNK (Donga Naa Koduku) (2026)": "https://example.com/dnk.jpg"
     };
 
-    const INDEX_CACHE_KEY = `fd66_idx_v4_${OWNER}_${REPO}_${BRANCH}`;
-    const POSTER_CACHE_KEY = `fd66_posters_v5`;
-    const INDEX_TTL = 2 * 60 * 1000; // 2 minutes
+    const INDEX_CACHE_KEY = `fd66_idx_v5_${OWNER}_${REPO}_${BRANCH}`;
+    const POSTER_CACHE_KEY = `fd66_posters_v6`;
+    const INDEX_TTL = 2 * 60 * 1000;
 
     const contentEl = document.getElementById("content");
     const subtitleEl = document.getElementById("subtitle");
@@ -136,13 +133,13 @@
 
     let allFolders = [];
     let allItems = [];
+    let remotePosters = {};
     let posterCache = {};
     let currentDir = "";
     let viewMode = "folder";
     let observer = null;
     let fetchQueue = [];
     let activeWorkers = 0;
-    let hdPlayFailCount = 0;
 
     try {
       posterCache = JSON.parse(localStorage.getItem(POSTER_CACHE_KEY) || "{}");
@@ -165,7 +162,7 @@
       });
     };
 
-    async function fetchWithTimeout(url, timeoutMs = 6500) {
+    async function fetchWithTimeout(url, timeoutMs = 6000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
@@ -176,13 +173,14 @@
     }
 
     function getCustomPoster(name, cleanTitle) {
-      const keys = Object.keys(CUSTOM_POSTERS);
+      const combined = Object.assign({}, remotePosters, CUSTOM_POSTERS);
+      const keys = Object.keys(combined);
       if (!keys.length) return "";
       const nLow = String(name || "").trim().toLowerCase();
       const cLow = String(cleanTitle || "").trim().toLowerCase();
       for (const k of keys) {
         const kl = k.trim().toLowerCase();
-        if (kl === nLow || kl === cLow) return CUSTOM_POSTERS[k];
+        if (kl === nLow || kl === cLow) return combined[k];
       }
       return "";
     }
@@ -193,7 +191,7 @@
 
       const stripJunk = (s) => s
         .replace(/\b(19\d{2}|20\d{2})\b/g, " ")
-        .replace(/\b(480p|720p|1080p|2160p|4k|hd|hdr|web-?dl|webrip|bluray|brrip|hindi|english|telugu|tamil|malayalam|kannada|gujarati|dubbed|dual\s*audio|sub|esub|part\s*\d+|season\s*\d+|s\d+e\d+|ep\s*\d+|episode\s*\d+)\b/gi, " ")
+        .replace(/\b(480p|720p|1080p|2160p|4k|hd|hdr|web-?dl|webrip|bluray|brrip|hdrip|camrip|hindi|english|telugu|tamil|malayalam|kannada|gujarati|south|dubbed|dual\s*audio|sub|esub|part\s*\d+|season\s*\d+|s\d+e\d+|s\d+|ep\s*\d+|episode\s*\d+|full\s*movie)\b/gi, " ")
         .replace(/[:._\-]+/g, " ")
         .replace(/\s+/g, " ")
         .trim();
@@ -204,22 +202,20 @@
 
       const mainClean = stripJunk(rawName.replace(/[\(\[\{].*?[\)\]\}]/g, " "));
 
-      const hdQueries = [...new Set([mainClean, ...bracketMatches].filter(Boolean))];
-      const stdRaw = (bracketMatches.length && mainClean.length <= 5)
+      const ordered = (bracketMatches.length && mainClean.length <= 5)
         ? [...bracketMatches, mainClean]
         : [mainClean, ...bracketMatches];
-      const stdQueries = [...new Set(stdRaw.filter(Boolean))];
 
+      const searchTitles = [...new Set(ordered.filter(Boolean))];
       return {
-        cleanTitle: stdQueries[0] || rawName,
-        hdQueries: hdQueries.length ? hdQueries : [rawName],
-        stdQueries: stdQueries.length ? stdQueries : [rawName],
+        cleanTitle: searchTitles[0] || rawName,
+        searchTitles: searchTitles.length ? searchTitles : [rawName],
         year
       };
     }
 
     function normWords(str) {
-      const stop = new Set(["the", "a", "an", "of", "in", "on", "to", "and", "film", "movie", "series", "tv", "hd", "watch", "online", "free", "full"]);
+      const stop = new Set(["the", "a", "an", "of", "in", "on", "to", "and", "film", "movie", "series", "tv"]);
       return String(str || "")
         .toLowerCase()
         .replace(/[^a-z0-9\s]/g, " ")
@@ -291,132 +287,106 @@
       });
     }
 
-    function fetchTextViaProxyFast(targetUrl, timeoutMs = 3500) {
-      const proxyUrls = [
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
-        `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
-        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`
+    function fetchJsonViaProxyFast(targetUrl, timeoutMs = 4500) {
+      const requests = [
+        () => fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`, timeoutMs)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => (d && d.contents ? JSON.parse(d.contents) : null)),
+        () => fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`, timeoutMs)
+          .then((r) => (r.ok ? r.json() : null)),
+        () => fetchWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`, timeoutMs)
+          .then((r) => (r.ok ? r.json() : null))
       ];
 
       return new Promise((resolve) => {
         let finished = false;
-        let remaining = proxyUrls.length;
+        let remaining = requests.length;
 
-        proxyUrls.forEach((pUrl) => {
-          fetchWithTimeout(pUrl, timeoutMs)
-            .then((res) => (res.ok ? res.text() : ""))
-            .then((txt) => {
-              if (!finished && txt && txt.length > 250) {
+        requests.forEach((fn) => {
+          fn()
+            .then((json) => {
+              if (!finished && json && typeof json === "object") {
                 finished = true;
-                resolve(txt);
+                resolve(json);
               }
             })
             .catch(() => {})
             .finally(() => {
               remaining--;
-              if (!finished && remaining <= 0) resolve("");
+              if (!finished && remaining <= 0) resolve(null);
             });
         });
       });
     }
 
-    function extractPosterFromHdPlayHtml(html, allCandidates) {
-      const toAbs = (src) => {
-        if (!src) return "";
-        const s = src.trim().replace(/^["']|["']$/g, "");
-        if (!s) return "";
-        if (s.startsWith("//")) return "https:" + s;
-        if (s.startsWith("/")) return HDPLAY_BASE + s;
-        return s;
-      };
+    // 1. IMDb Suggestion API (Bollywood, South, Gujarati, Hollywood, 2026 Movies & Series)
+    async function fetchFromImdb(title, allCandidates, year, isMovie) {
+      const cleaned = title.toLowerCase().trim();
+      const firstChar = cleaned.replace(/[^a-z0-9]/g, "")[0] || "x";
+      const imdbUrl = `https://v3.sg.media-imdb.com/suggestion/${firstChar}/${encodeURIComponent(cleaned)}.json`;
 
-      const isGoodPoster = (src) => {
-        const low = String(src || "").toLowerCase();
-        if (!low || low.startsWith("data:") || low.endsWith(".svg")) return false;
-        if (/(logo|icon|favicon|avatar|placeholder|spinner|loader|telegram|whatsapp|ads|banner)/i.test(low)) return false;
-        return /^https?:\/\//i.test(src) || src.startsWith("/") || src.startsWith("//");
-      };
+      const data = await fetchJsonViaProxyFast(imdbUrl, 4500);
+      if (!data || !Array.isArray(data.d)) return "";
 
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      const imgs = Array.from(doc.querySelectorAll("img"));
-      let firstTmdb = "";
-      let firstValid = "";
+      const validItems = data.d.filter((item) =>
+        item &&
+        typeof item.id === "string" &&
+        item.id.startsWith("tt") &&
+        item.i &&
+        item.i.imageUrl &&
+        isTitleMatch(item.l, allCandidates)
+      );
 
-      for (const img of imgs) {
-        const srcsetFirst = (img.getAttribute("srcset") || "").split(",")[0].trim().split(/\s+/)[0];
-        const rawSrc =
-          img.getAttribute("data-src") ||
-          img.getAttribute("data-lazy-src") ||
-          img.getAttribute("data-original") ||
-          srcsetFirst ||
-          img.getAttribute("src") ||
-          "";
+      if (!validItems.length) return "";
 
-        if (!isGoodPoster(rawSrc)) continue;
-        const absUrl = toAbs(rawSrc);
+      const yNum = year ? parseInt(year, 10) : 0;
+      const scored = validItems.map((item) => {
+        let score = 0;
+        const qid = (item.qid || "").toLowerCase();
+        const isItemSeries = qid.includes("tvseries") || qid.includes("tvminiseries");
+        const isItemMovie = qid === "movie" || qid === "tvmovie" || qid === "video" || qid === "short";
 
-        const card = img.closest("a, article, li, .card, .movie, .item, .poster, div");
-        const cardText = card ? (card.textContent || "").replace(/\s+/g, " ").trim().slice(0, 180) : "";
-        const contextText = [
-          img.getAttribute("alt") || "",
-          img.getAttribute("title") || "",
-          card ? (card.getAttribute("title") || card.getAttribute("aria-label") || "") : "",
-          cardText
-        ].join(" ");
+        if (isMovie && isItemMovie) score += 20;
+        if (!isMovie && isItemSeries) score += 20;
 
-        if (isTitleMatch(contextText, allCandidates)) return absUrl;
-        if (!firstTmdb && /image\.tmdb\.org/i.test(absUrl)) firstTmdb = absUrl;
-        if (!firstValid) firstValid = absUrl;
-      }
+        if (yNum && item.y) {
+          const diff = Math.abs(parseInt(item.y, 10) - yNum);
+          if (diff === 0) score += 50;
+          else if (diff === 1) score += 30;
+          else if (diff <= 2) score += 10;
+          else score -= 15;
+        }
 
-      const bgEls = Array.from(doc.querySelectorAll("[style*='background-image'], [data-bg]"));
-      for (const el of bgEls) {
-        const bgMatch = (el.getAttribute("style") || "").match(/url\(([^)]+)\)/i);
-        const rawSrc = el.getAttribute("data-bg") || (bgMatch ? bgMatch[1] : "");
-        if (!isGoodPoster(rawSrc)) continue;
-        const absUrl = toAbs(rawSrc);
-        const txt = (el.getAttribute("title") || el.textContent || "").slice(0, 180);
-        if (isTitleMatch(txt, allCandidates)) return absUrl;
-        if (!firstValid) firstValid = absUrl;
-      }
+        const rNorm = String(item.l || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        if (allCandidates.some((c) => c.toLowerCase().replace(/[^a-z0-9]/g, "") === rNorm)) {
+          score += 25;
+        }
+        return { item, score };
+      }).sort((a, b) => b.score - a.score);
 
-      const tmdbFullMatches = [...html.matchAll(/https?:\/\/image\.tmdb\.org\/t\/p\/[^"'\s\\<>]+?\.(?:jpg|jpeg|png|webp)/gi)];
-      for (const m of tmdbFullMatches) {
-        const idx = m.index || 0;
-        const snippet = html.slice(Math.max(0, idx - 220), idx + 220);
-        if (isTitleMatch(snippet, allCandidates)) return m[0];
-        if (!firstTmdb) firstTmdb = m[0];
-      }
-
-      const posterPathMatches = [...html.matchAll(/"poster_path"\s*:\s*"(\/[^"\\]+\.(?:jpg|jpeg|png|webp))"/gi)];
-      for (const m of posterPathMatches) {
-        const idx = m.index || 0;
-        const snippet = html.slice(Math.max(0, idx - 220), idx + 220);
-        const full = `https://image.tmdb.org/t/p/w342${m[1]}`;
-        if (isTitleMatch(snippet, allCandidates)) return full;
-        if (!firstTmdb) firstTmdb = full;
-      }
-
-      return firstTmdb || firstValid || "";
+      const best = scored[0].item;
+      return best.i.imageUrl.replace(/\._V1_.*\.(jpg|jpeg|png)$/i, "._V1_UX400_.$1");
     }
 
-    async function fetchFromHdPlay4u(hdQueries, allCandidates) {
-      if (hdPlayFailCount >= 3) return "";
-      let gotAnyHtml = false;
-
-      for (const q of hdQueries) {
-        const url = `${HDPLAY_BASE}/?q=${encodeURIComponent(q)}`;
-        const html = await fetchTextViaProxyFast(url, 3500);
-        if (!html) continue;
-        gotAnyHtml = true;
-        const poster = extractPosterFromHdPlayHtml(html, allCandidates);
-        if (poster) {
-          hdPlayFailCount = 0;
-          return poster;
+    async function fetchFromTmdb(title, allCandidates, year, isMovie) {
+      if (!TMDB_API_KEY) return "";
+      try {
+        const type = isMovie ? "movie" : "tv";
+        const yParam = year ? (isMovie ? `&year=${year}` : `&first_air_date_year=${year}`) : "";
+        let res = await fetchWithTimeout(`https://api.themoviedb.org/3/search/${type}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(title)}${yParam}`, 4500);
+        if (res.ok) {
+          let data = await res.json();
+          let hit = (data.results || []).find((r) => r.poster_path && isTitleMatch(r.title || r.name || r.original_title, allCandidates));
+          if (!hit && year) {
+            res = await fetchWithTimeout(`https://api.themoviedb.org/3/search/${type}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(title)}`, 4500);
+            if (res.ok) {
+              data = await res.json();
+              hit = (data.results || []).find((r) => r.poster_path && isTitleMatch(r.title || r.name || r.original_title, allCandidates));
+            }
+          }
+          if (hit) return `https://image.tmdb.org/t/p/w342${hit.poster_path}`;
         }
-      }
-
-      if (!gotAnyHtml) hdPlayFailCount++;
+      } catch (_) {}
       return "";
     }
 
@@ -434,565 +404,4 @@
           const pages = data && data.query && data.query.pages
             ? Object.values(data.query.pages).sort((a, b) => (a.index || 99) - (b.index || 99))
             : [];
-          const hit = pages.find((p) => p.thumbnail && p.thumbnail.source && isTitleMatch(p.title, allCandidates));
-          if (hit) return hit.thumbnail.source;
-        } catch (_) {}
-      }
-      return "";
-    }
-
-    async function fetchFromItunes(title, allCandidates, year, isMovie) {
-      try {
-        const media = isMovie ? "movie" : "tvShow";
-        const data = await jsonpFetch(`https://itunes.apple.com/search?term=${encodeURIComponent(title)}&media=${media}&limit=10`);
-        if (data && Array.isArray(data.results) && data.results.length) {
-          const matched = data.results.filter((r) => isTitleMatch(r.trackName || r.collectionName, allCandidates));
-          if (!matched.length) return "";
-
-          let hit = null;
-          if (year) {
-            hit = matched.find((r) => (r.releaseDate || "").startsWith(year));
-            if (!hit) {
-              const yNum = parseInt(year, 10);
-              hit = matched.find((r) => {
-                const ry = parseInt((r.releaseDate || "").slice(0, 4), 10);
-                return ry && Math.abs(ry - yNum) <= 1;
-              });
-            }
-          }
-          if (!hit) hit = matched[0];
-          if (hit && hit.artworkUrl100) {
-            return hit.artworkUrl100.replace(/100x100/i, "600x600");
-          }
-        }
-      } catch (_) {}
-      return "";
-    }
-
-    async function fetchFromTvMaze(title, allCandidates) {
-      try {
-        const res = await fetchWithTimeout(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(title)}`, 4500);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && isTitleMatch(data.name, allCandidates) && data.image && (data.image.medium || data.image.original)) {
-            return data.image.medium || data.image.original;
-          }
-        }
-      } catch (_) {}
-      return "";
-    }
-
-    async function fetchPosterOnline(hdQueries, stdQueries, year, isMovie) {
-      const allCandidates = [...new Set([...hdQueries, ...stdQueries])];
-
-      // 1. Pehla hdplay4u.tv mathi try karshe
-      const hdPoster = await fetchFromHdPlay4u(hdQueries, allCandidates);
-      if (hdPoster) return hdPoster;
-
-      // 2. Backup: TMDB -> TVMaze / iTunes / Wikipedia
-      for (const title of stdQueries) {
-        if (TMDB_API_KEY) {
-          try {
-            const type = isMovie ? "movie" : "tv";
-            const yParam = year ? (isMovie ? `&year=${year}` : `&first_air_date_year=${year}`) : "";
-            const res = await fetchWithTimeout(`https://api.themoviedb.org/3/search/${type}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(title)}${yParam}`, 4500);
-            if (res.ok) {
-              const data = await res.json();
-              const hit = (data.results || []).find((r) => r.poster_path && isTitleMatch(r.title || r.name || r.original_title, allCandidates));
-              if (hit) return `https://image.tmdb.org/t/p/w342${hit.poster_path}`;
-            }
-          } catch (_) {}
-        }
-
-        if (!isMovie) {
-          const tv = await fetchFromTvMaze(title, allCandidates);
-          if (tv) return tv;
-          const wiki = await fetchFromWikipedia(title, allCandidates, year, false);
-          if (wiki) return wiki;
-          const itunes = await fetchFromItunes(title, allCandidates, year, false);
-          if (itunes) return itunes;
-        } else {
-          const itunes = await fetchFromItunes(title, allCandidates, year, true);
-          if (itunes) return itunes;
-          const wiki = await fetchFromWikipedia(title, allCandidates, year, true);
-          if (wiki) return wiki;
-        }
-      }
-      return "";
-    }
-
-    function applyPosterToImg(imgEl, url) {
-      if (!url || !imgEl || !imgEl.isConnected) return;
-      imgEl.onload = () => imgEl.classList.add("loaded");
-      imgEl.onerror = () => { imgEl.classList.remove("loaded"); imgEl.removeAttribute("src"); };
-      imgEl.src = url;
-    }
-
-    function runPosterWorkers() {
-      const MAX_CONCURRENT = 4;
-      while (activeWorkers < MAX_CONCURRENT && fetchQueue.length) {
-        const task = fetchQueue.shift();
-        activeWorkers++;
-        (async () => {
-          try {
-            if (!task.imgEl.isConnected) return;
-            const cacheKey = `${task.isMovie ? "m" : "s"}:${task.hdQueries.join("|").toLowerCase()}:${task.year}`;
-            if (posterCache[cacheKey]) {
-              applyPosterToImg(task.imgEl, posterCache[cacheKey]);
-              return;
-            }
-            const url = await fetchPosterOnline(task.hdQueries, task.stdQueries, task.year, task.isMovie);
-            if (url) {
-              posterCache[cacheKey] = url;
-              savePosterCache();
-              applyPosterToImg(task.imgEl, url);
-            }
-          } finally {
-            activeWorkers--;
-            runPosterWorkers();
-          }
-        })();
-      }
-    }
-
-    function setupLazyPosters() {
-      if (observer) observer.disconnect();
-      fetchQueue = [];
-
-      const imgs = contentEl.querySelectorAll("img.poster-img");
-      if (!imgs.length) return;
-
-      observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const img = entry.target;
-          observer.unobserve(img);
-
-          const localSrc = img.dataset.local;
-          if (localSrc) {
-            applyPosterToImg(img, localSrc);
-            return;
-          }
-
-          let hdQueries = [];
-          let stdQueries = [];
-          try { hdQueries = JSON.parse(img.dataset.hd || "[]"); } catch (_) {}
-          try { stdQueries = JSON.parse(img.dataset.std || "[]"); } catch (_) {}
-          if (!hdQueries.length && img.dataset.title) hdQueries = [img.dataset.title];
-          if (!stdQueries.length) stdQueries = hdQueries;
-
-          const year = img.dataset.year || "";
-          const isMovie = img.dataset.movie === "1";
-          const cacheKey = `${isMovie ? "m" : "s"}:${hdQueries.join("|").toLowerCase()}:${year}`;
-
-          if (posterCache[cacheKey]) {
-            applyPosterToImg(img, posterCache[cacheKey]);
-            return;
-          }
-
-          fetchQueue.push({ imgEl: img, hdQueries, stdQueries, year, isMovie });
-          runPosterWorkers();
-        });
-      }, { rootMargin: "250px" });
-
-      imgs.forEach((img) => observer.observe(img));
-    }
-
-    async function openWebView(filePath) {
-      if (!filePath || filePath.includes("..") || !isAllowed(filePath)) {
-        subtitleEl.textContent = "Invalid Link";
-        contentEl.innerHTML = `<div class="status">Invalid file path.</div>`;
-        return;
-      }
-
-      subtitleEl.textContent = "WebView load thai rahyu chhe...";
-      contentEl.innerHTML = `<div class="status">Player open thai rahyo chhe...</div>`;
-
-      const urls = [
-        `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${encodePath(filePath)}`,
-        `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${encodePath(filePath)}`
-      ];
-
-      let lastErr = "File load nathi thai.";
-      for (const u of urls) {
-        try {
-          const res = await fetchWithTimeout(u, 8000);
-          if (!res.ok) { lastErr = `HTTP ${res.status}`; continue; }
-          const html = await res.text();
-          document.open();
-          document.write(html);
-          document.close();
-          return;
-        } catch (e) { lastErr = e.message; }
-      }
-
-      subtitleEl.textContent = "Load Error";
-      contentEl.innerHTML = `<div class="status">Player open nathi thayo (${esc(lastErr)}).<br>Path: ${esc(filePath)}</div>`;
-    }
-
-    function buildIndexFromPaths(filePaths) {
-      const folderSet = new Set();
-      const items = [];
-      const imgMap = {};
-
-      filePaths.forEach((rawPath) => {
-        const clean = String(rawPath).replace(/^\/+/, "");
-        if (!clean || !isAllowed(clean)) return;
-        if (/\.(jpe?g|png|webp)$/i.test(clean)) {
-          const noExt = clean.replace(/\.(jpe?g|png|webp)$/i, "").toLowerCase();
-          imgMap[noExt] = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${encodePath(clean)}`;
-        }
-      });
-
-      filePaths.forEach((rawPath) => {
-        const clean = String(rawPath).replace(/^\/+/, "");
-        if (!clean || !isAllowed(clean)) return;
-
-        const parts = clean.split("/");
-        const fileName = parts.pop();
-
-        let cur = "";
-        parts.forEach((seg) => {
-          cur = cur ? `${cur}/${seg}` : seg;
-          if (isAllowed(cur)) folderSet.add(cur);
-        });
-
-        if (/\.html?$/i.test(fileName)) {
-          const rawName = fileName.replace(/\.html?$/i, "");
-          const name = rawName.toLowerCase() === "index" && parts.length
-            ? parts[parts.length - 1]
-            : rawName;
-          const folderPath = parts.join("/");
-          const folderLabel = parts.join(" › ");
-          const { cleanTitle, hdQueries, stdQueries, year } = parseTitleAndYear(name);
-
-          const exactKey = clean.replace(/\.html?$/i, "").toLowerCase();
-          const folderPosterKey = `${folderPath}/poster`.toLowerCase();
-          const folderCoverKey = `${folderPath}/cover`.toLowerCase();
-          const customThumb = getCustomPoster(name, cleanTitle);
-          const localThumb = customThumb || imgMap[exactKey] || imgMap[folderPosterKey] || imgMap[folderCoverKey] || "";
-
-          items.push({
-            path: clean,
-            name,
-            cleanTitle,
-            hdQueries,
-            stdQueries,
-            year,
-            folderLabel,
-            localThumb,
-            isMovie: /^movies?\//i.test(clean),
-            searchText: `${name} ${folderLabel}`.toLowerCase()
-          });
-        }
-      });
-
-      allFolders = Array.from(folderSet).sort(naturalSort);
-      allItems = items.sort((a, b) => naturalSort(a.name, b.name));
-    }
-
-    async function fetchPathsFromGitHub() {
-      const res = await fetchWithTimeout(`https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`, 6500);
-      if (!res.ok) throw new Error(`GitHub HTTP ${res.status}`);
-      const data = await res.json();
-      if (!Array.isArray(data.tree)) throw new Error("GitHub tree invalid");
-      return data.tree.filter((i) => i.type === "blob").map((i) => i.path);
-    }
-
-    async function fetchPathsFromJsDelivr() {
-      const res = await fetchWithTimeout(`https://data.jsdelivr.com/v1/packages/gh/${OWNER}/${REPO}@${BRANCH}?structure=flat`, 6500);
-      if (!res.ok) throw new Error(`jsDelivr HTTP ${res.status}`);
-      const data = await res.json();
-      if (!Array.isArray(data.files)) throw new Error("jsDelivr data invalid");
-      return data.files.map((f) => f.name);
-    }
-
-    async function loadAllData(forceRefresh = false) {
-      let cached = null;
-      try { cached = JSON.parse(localStorage.getItem(INDEX_CACHE_KEY) || "null"); } catch (_) {}
-
-      // Cached data hoy to turant screen par batavi de (loading par atke nahi)
-      const hasCached = cached && Array.isArray(cached.paths) && cached.paths.length > 0;
-      if (hasCached) {
-        buildIndexFromPaths(cached.paths);
-        if (!forceRefresh && (Date.now() - cached.time < INDEX_TTL)) {
-          return;
-        }
-      }
-
-      let paths = null;
-      let errMsg = "";
-
-      // 1. Pehla GitHub API (Live & Instant - navi movies turant aave)
-      try {
-        paths = await fetchPathsFromGitHub();
-      } catch (e1) {
-        errMsg = e1.message;
-        // 2. Fallback: jsDelivr (jo GitHub 403 rate-limit aave to)
-        try {
-          paths = await fetchPathsFromJsDelivr();
-        } catch (e2) {
-          errMsg = `${e1.message} | ${e2.message}`;
-        }
-      }
-
-      if (paths && paths.length) {
-        try { localStorage.setItem(INDEX_CACHE_KEY, JSON.stringify({ time: Date.now(), paths })); } catch (_) {}
-        buildIndexFromPaths(paths);
-        return;
-      }
-
-      if (hasCached) return;
-      throw new Error(errMsg || "Network slow chhe, data load nathi thayu.");
-    }
-
-    function getInitialDir() {
-      const d = new URLSearchParams(location.search).get("dir") || "";
-      if (!d || d.includes("..") || !isAllowed(d)) return "";
-      return allFolders.find((f) => f.toLowerCase() === d.toLowerCase()) || d;
-    }
-
-    function updateTabs() {
-      const curLow = currentDir.toLowerCase();
-      tabBtns.forEach((btn) => {
-        const rootLow = btn.dataset.root.toLowerCase();
-        const active = rootLow === ""
-          ? curLow === ""
-          : curLow === rootLow || curLow.startsWith(rootLow + "/");
-        btn.classList.toggle("active", active);
-      });
-      btnFolderView.classList.toggle("active", viewMode === "folder");
-      btnDirectView.classList.toggle("active", viewMode === "direct");
-    }
-
-    function openFolder(dirPath, push = true) {
-      const exact = dirPath
-        ? (allFolders.find((f) => f.toLowerCase() === dirPath.toLowerCase()) || dirPath)
-        : "";
-      currentDir = exact;
-      searchInput.value = "";
-      if (push) {
-        const nextUrl = currentDir ? `?dir=${encodeURIComponent(currentDir)}` : location.pathname;
-        history.pushState({ dir: currentDir }, "", nextUrl);
-      }
-      render();
-    }
-
-    function renderBreadcrumbs() {
-      let html = `<span class="crumb ${!currentDir ? "active" : ""}" data-dir="">🏠 Home</span>`;
-      if (currentDir) {
-        const parts = currentDir.split("/");
-        parts.forEach((part, idx) => {
-          const fullPath = parts.slice(0, idx + 1).join("/");
-          const isLast = idx === parts.length - 1;
-          html += `<span>›</span><span class="crumb ${isLast ? "active" : ""}" data-dir="${esc(fullPath)}">${esc(part)}</span>`;
-        });
-      }
-      crumbsEl.innerHTML = html;
-      crumbsEl.querySelectorAll(".crumb:not(.active)").forEach((el) => {
-        el.onclick = () => openFolder(el.dataset.dir);
-      });
-    }
-
-    function renderPosterCard(m, showFolderSub = false) {
-      const typeLabel = m.isMovie ? "MOVIE" : "SERIES";
-      return `
-        <a class="movie-card" href="${getPlayUrl(m.path)}">
-          <div class="poster-wrap">
-            <span class="tag-type">${typeLabel}</span>
-            ${m.year ? `<span class="tag-year">${esc(m.year)}</span>` : ""}
-            <div class="poster-fallback">
-              <div class="fb-icon">${m.isMovie ? "🎬" : "📺"}</div>
-              <div class="fb-name">${esc(m.name)}</div>
-            </div>
-            <img class="poster-img"
-                 alt="${esc(m.name)}"
-                 referrerpolicy="no-referrer"
-                 data-local="${esc(m.localThumb)}"
-                 data-title="${esc(m.cleanTitle)}"
-                 data-hd="${esc(JSON.stringify(m.hdQueries))}"
-                 data-std="${esc(JSON.stringify(m.stdQueries))}"
-                 data-year="${esc(m.year)}"
-                 data-movie="${m.isMovie ? "1" : "0"}" />
-            <div class="play-pill">▶</div>
-          </div>
-          <div class="movie-meta">
-            <div class="movie-title">${esc(m.name)}</div>
-            ${showFolderSub ? `<div class="movie-sub">${esc(m.folderLabel)}</div>` : ""}
-          </div>
-        </a>`;
-    }
-
-    function bindFolderClicks() {
-      contentEl.querySelectorAll(".folder-card").forEach((el) => {
-        el.onclick = () => openFolder(el.dataset.dir);
-      });
-    }
-
-    function render() {
-      updateTabs();
-      renderBreadcrumbs();
-
-      const q = searchInput.value.trim().toLowerCase();
-      if (q) {
-        renderSearch(q);
-        return;
-      }
-
-      const prefix = currentDir ? currentDir + "/" : "";
-      const prefixLow = prefix.toLowerCase();
-
-      if (currentDir) {
-        backBtn.style.display = "inline-flex";
-        const parentDir = currentDir.includes("/") ? currentDir.split("/").slice(0, -1).join("/") : "";
-        backBtn.onclick = () => openFolder(parentDir);
-      } else {
-        backBtn.style.display = "none";
-      }
-
-      if (viewMode === "direct") {
-        const directFiles = allItems.filter((m) => !prefixLow || m.path.toLowerCase().startsWith(prefixLow));
-        const label = currentDir ? currentDir.split("/").pop() : "All Collection";
-        subtitleEl.textContent = `${label} • ${directFiles.length} Total`;
-
-        if (!directFiles.length) {
-          contentEl.innerHTML = `<div class="status">Koi movie ya web series nathi mali.</div>`;
-          return;
-        }
-
-        contentEl.innerHTML = `<div class="poster-grid">${directFiles.map((m) => renderPosterCard(m, true)).join("")}</div>`;
-        setupLazyPosters();
-        return;
-      }
-
-      const folders = allFolders.filter((f) => {
-        if (!f.toLowerCase().startsWith(prefixLow)) return false;
-        const rel = f.slice(prefix.length);
-        return rel && !rel.includes("/");
-      });
-
-      const files = allItems.filter((m) => {
-        if (!m.path.toLowerCase().startsWith(prefixLow)) return false;
-        const rel = m.path.slice(prefix.length);
-        return rel && !rel.includes("/");
-      });
-
-      const movieCount = allItems.filter((i) => i.isMovie).length;
-      const seriesCount = allItems.length - movieCount;
-      subtitleEl.textContent = currentDir
-        ? `${currentDir.split("/").pop()} • ${folders.length} Folders • ${files.length} Items`
-        : `${movieCount} Movies • ${seriesCount} Web Series`;
-
-      if (!folders.length && !files.length) {
-        contentEl.innerHTML = `<div class="status">Aa folder ma koi folder ke HTML file nathi mali.</div>`;
-        return;
-      }
-
-      let html = "";
-
-      if (folders.length) {
-        html += `<div class="folder-grid">` + folders.map((fPath) => {
-          const name = fPath.split("/").pop();
-          const lowPath = fPath.toLowerCase();
-          const count = allItems.filter((m) => m.path.toLowerCase().startsWith(lowPath + "/")).length;
-          const icon = lowPath === "movies" ? "🎬" : lowPath === "web series" ? "📺" : "📁";
-          return `
-            <div class="folder-card" data-dir="${esc(fPath)}">
-              <span class="folder-icon">${icon}</span>
-              <div class="folder-info">
-                <div class="folder-title">${esc(name)}</div>
-              </div>
-              <span class="badge">${count}</span>
-            </div>`;
-        }).join("") + `</div>`;
-      }
-
-      if (files.length) {
-        if (folders.length) html += `<div class="section-label">Movies & Web Series</div>`;
-        html += `<div class="poster-grid">` + files.map((m) => renderPosterCard(m, false)).join("") + `</div>`;
-      }
-
-      contentEl.innerHTML = html;
-      bindFolderClicks();
-      setupLazyPosters();
-    }
-
-    function renderSearch(q) {
-      const matchedFolders = allFolders.filter((f) => f.toLowerCase().includes(q)).slice(0, 12);
-      const matchedFiles = allItems.filter((m) => m.searchText.includes(q));
-      subtitleEl.textContent = `Search Results: ${matchedFolders.length} Folders • ${matchedFiles.length} Items`;
-
-      if (!matchedFolders.length && !matchedFiles.length) {
-        contentEl.innerHTML = `<div class="status">"${esc(searchInput.value)}" naam nu kai nathi malyu.</div>`;
-        return;
-      }
-
-      let html = "";
-      if (matchedFolders.length) {
-        html += `<div class="section-label">Folders</div><div class="folder-grid">` + matchedFolders.map((fPath) => {
-          const parts = fPath.split("/");
-          const name = parts.pop();
-          return `
-            <div class="folder-card" data-dir="${esc(fPath)}">
-              <span class="folder-icon">📁</span>
-              <div class="folder-info">
-                <div class="folder-title">${esc(name)}</div>
-                <div class="folder-sub">${esc(parts.join(" › ") || "Root")}</div>
-              </div>
-              <span class="badge">Open</span>
-            </div>`;
-        }).join("") + `</div>`;
-      }
-
-      if (matchedFiles.length) {
-        html += `<div class="section-label">Movies & Web Series</div><div class="poster-grid">` +
-          matchedFiles.map((m) => renderPosterCard(m, true)).join("") + `</div>`;
-      }
-
-      contentEl.innerHTML = html;
-      bindFolderClicks();
-      setupLazyPosters();
-    }
-
-    async function init(force = false) {
-      if (force) {
-        posterCache = {};
-        hdPlayFailCount = 0;
-        try { localStorage.removeItem(POSTER_CACHE_KEY); } catch (_) {}
-      }
-
-      if (!allItems.length) {
-        subtitleEl.textContent = "Loading Movies & Web Series...";
-        contentEl.innerHTML = `<div class="status">Collection load thai rahyu chhe...</div>`;
-      } else {
-        subtitleEl.textContent = "Updating latest movies...";
-      }
-
-      try {
-        await loadAllData(force);
-        currentDir = getInitialDir();
-        render();
-      } catch (err) {
-        subtitleEl.textContent = "Error";
-        contentEl.innerHTML = `<div class="status">Load nathi thayu:<br>${esc(err.message)}<br><button class="retry-btn" onclick="init(true)">🔄 Retry</button></div>`;
-      }
-    }
-
-    tabBtns.forEach((btn) => { btn.onclick = () => openFolder(btn.dataset.root); });
-    btnFolderView.onclick = () => { viewMode = "folder"; render(); };
-    btnDirectView.onclick = () => { viewMode = "direct"; render(); };
-    btnRefresh.onclick = () => init(true);
-    searchInput.addEventListener("input", () => render());
-
-    window.addEventListener("popstate", () => {
-      const p = new URLSearchParams(location.search).get("play");
-      if (p) openWebView(p);
-      else { currentDir = getInitialDir(); render(); }
-    });
-
-    const playParam = new URLSearchParams(location.search).get("play");
-    if (playParam) openWebView(playParam);
-    else init(false);
-  </script>
-</body>
-</html>
+          const hit = pages.find((p) => p.thumbnail && p.thumbnail.
