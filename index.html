@@ -111,13 +111,8 @@
     // Optional: Free TMDB API key hoy to ahiya muksho etle extra fast HD posters aavshe
     const TMDB_API_KEY = "";
 
-    // Koi pan movie nu poster manually set karva mate ahiya "File Name (without .html)": "Image URL" muko
-    const CUSTOM_POSTERS = {
-      // "DNK (Donga Naa Koduku) (2026)": "https://your-poster-image-url.jpg",
-    };
-
     const INDEX_CACHE_KEY = `fd66_idx_v3_${OWNER}_${REPO}_${BRANCH}`;
-    const POSTER_CACHE_KEY = `fd66_posters_v3`;
+    const POSTER_CACHE_KEY = `fd66_posters_v2`;
     const INDEX_TTL = 10 * 60 * 1000;
 
     const contentEl = document.getElementById("content");
@@ -160,84 +155,17 @@
       });
     };
 
-    function getCustomPoster(name, cleanTitle) {
-      const keys = Object.keys(CUSTOM_POSTERS);
-      if (!keys.length) return "";
-      const nLow = String(name || "").trim().toLowerCase();
-      const cLow = String(cleanTitle || "").trim().toLowerCase();
-      for (const k of keys) {
-        const kl = k.trim().toLowerCase();
-        if (kl === nLow || kl === cLow) return CUSTOM_POSTERS[k];
-      }
-      return "";
-    }
-
     function parseTitleAndYear(rawName) {
       const yearMatch = rawName.match(/\b(19\d{2}|20\d{2})\b/);
       const year = yearMatch ? yearMatch[1] : "";
-
-      const stripJunk = (s) => s
+      let clean = rawName
+        .replace(/[\(\[\{].*?[\)\]\}]/g, " ")
         .replace(/\b(19\d{2}|20\d{2})\b/g, " ")
-        .replace(/\b(480p|720p|1080p|2160p|4k|hd|hdr|web-?dl|webrip|bluray|brrip|hindi|english|telugu|tamil|malayalam|kannada|gujarati|dubbed|dual\s*audio|sub|esub|part\s*\d+|season\s*\d+|s\d+e\d+|ep\s*\d+|episode\s*\d+)\b/gi, " ")
-        .replace(/[:._\-]+/g, " ")
+        .replace(/\b(480p|720p|1080p|2160p|4k|hd|hdr|web-?dl|webrip|bluray|brrip|hindi|english|dual\s*audio|sub|esub|part\s*\d+|season\s*\d+|s\d+e\d+|ep\s*\d+|episode\s*\d+)\b/gi, " ")
+        .replace(/[:._]+/g, " ")
         .replace(/\s+/g, " ")
         .trim();
-
-      const bracketMatches = [...rawName.matchAll(/[\(\[\{]([^\)\]\}]*)[\)\]\}]/g)]
-        .map((m) => stripJunk(m[1]))
-        .filter((t) => t.length >= 2);
-
-      const mainClean = stripJunk(rawName.replace(/[\(\[\{].*?[\)\]\}]/g, " "));
-
-      const searchTitles = [];
-      if (bracketMatches.length && mainClean.length <= 5) {
-        searchTitles.push(...bracketMatches);
-        if (mainClean) searchTitles.push(mainClean);
-      } else {
-        if (mainClean) searchTitles.push(mainClean);
-        searchTitles.push(...bracketMatches);
-      }
-
-      const uniqueTitles = [...new Set(searchTitles.filter(Boolean))];
-      return {
-        cleanTitle: uniqueTitles[0] || rawName,
-        searchTitles: uniqueTitles.length ? uniqueTitles : [rawName],
-        year
-      };
-    }
-
-    function normWords(str) {
-      const stop = new Set(["the", "a", "an", "of", "in", "on", "to", "and", "film", "movie", "series", "tv"]);
-      return String(str || "")
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, " ")
-        .split(/\s+/)
-        .filter((w) => (w.length > 1 || /^\d+$/.test(w)) && !stop.has(w));
-    }
-
-    function isTitleMatch(resultTitle, candidateTitles) {
-      const rNorm = String(resultTitle || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-      const rWords = normWords(resultTitle);
-      if (!rNorm) return false;
-
-      for (const cand of candidateTitles) {
-        if (!cand) continue;
-        const cNorm = cand.toLowerCase().replace(/[^a-z0-9]/g, "");
-        if (!cNorm) continue;
-
-        if (cNorm.length <= 3) {
-          if (rNorm === cNorm || rWords.includes(cNorm)) return true;
-        } else {
-          if (rNorm.includes(cNorm) || (rNorm.length >= 4 && cNorm.includes(rNorm))) return true;
-        }
-
-        const cWords = normWords(cand);
-        if (cWords.length) {
-          const matched = cWords.filter((w) => rWords.includes(w)).length;
-          if (matched / cWords.length >= 0.6) return true;
-        }
-      }
-      return false;
+      return { cleanTitle: clean || rawName, year };
     }
 
     function savePosterCache() {
@@ -279,47 +207,44 @@
       });
     }
 
-    async function fetchFromWikipedia(title, allCandidates, year, isMovie) {
+    async function fetchFromWikipedia(cleanTitle, year, isMovie) {
       const queries = year
-        ? [`${title} ${year} ${isMovie ? "film" : "series"}`, `${title} ${isMovie ? "film" : "TV series"}`, title]
-        : [`${title} ${isMovie ? "film" : "TV series"}`, title];
+        ? [`${cleanTitle} ${year} ${isMovie ? "film" : "series"}`, `${cleanTitle} ${isMovie ? "film" : "TV series"}`]
+        : [`${cleanTitle} ${isMovie ? "film" : "TV series"}`, cleanTitle];
 
       for (const q of queries) {
         try {
-          const url = `https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&pilicense=any&pithumbsize=500&generator=search&gsrlimit=5&gsrsearch=${encodeURIComponent(q)}`;
+          const url = `https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&pilicense=any&pithumbsize=500&generator=search&gsrlimit=3&gsrsearch=${encodeURIComponent(q)}`;
           const res = await fetch(url);
           if (!res.ok) continue;
           const data = await res.json();
           const pages = data && data.query && data.query.pages
             ? Object.values(data.query.pages).sort((a, b) => (a.index || 99) - (b.index || 99))
             : [];
-          const hit = pages.find((p) => p.thumbnail && p.thumbnail.source && isTitleMatch(p.title, allCandidates));
+          const hit = pages.find((p) => p.thumbnail && p.thumbnail.source);
           if (hit) return hit.thumbnail.source;
         } catch (_) {}
       }
       return "";
     }
 
-    async function fetchFromItunes(title, allCandidates, year, isMovie) {
+    async function fetchFromItunes(cleanTitle, year, isMovie) {
       try {
         const media = isMovie ? "movie" : "tvShow";
-        const data = await jsonpFetch(`https://itunes.apple.com/search?term=${encodeURIComponent(title)}&media=${media}&limit=10`);
+        const data = await jsonpFetch(`https://itunes.apple.com/search?term=${encodeURIComponent(cleanTitle)}&media=${media}&limit=10`);
         if (data && Array.isArray(data.results) && data.results.length) {
-          const matched = data.results.filter((r) => isTitleMatch(r.trackName || r.collectionName, allCandidates));
-          if (!matched.length) return "";
-
           let hit = null;
           if (year) {
-            hit = matched.find((r) => (r.releaseDate || "").startsWith(year));
+            hit = data.results.find((r) => (r.releaseDate || "").startsWith(year));
             if (!hit) {
               const yNum = parseInt(year, 10);
-              hit = matched.find((r) => {
+              hit = data.results.find((r) => {
                 const ry = parseInt((r.releaseDate || "").slice(0, 4), 10);
                 return ry && Math.abs(ry - yNum) <= 1;
               });
             }
           }
-          if (!hit) hit = matched[0];
+          if (!hit) hit = data.results[0];
           if (hit && hit.artworkUrl100) {
             return hit.artworkUrl100.replace(/100x100/i, "600x600");
           }
@@ -328,12 +253,12 @@
       return "";
     }
 
-    async function fetchFromTvMaze(title, allCandidates) {
+    async function fetchFromTvMaze(cleanTitle) {
       try {
-        const res = await fetch(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(title)}`);
+        const res = await fetch(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(cleanTitle)}`);
         if (res.ok) {
           const data = await res.json();
-          if (data && isTitleMatch(data.name, allCandidates) && data.image && (data.image.medium || data.image.original)) {
+          if (data && data.image && (data.image.medium || data.image.original)) {
             return data.image.medium || data.image.original;
           }
         }
@@ -341,39 +266,34 @@
       return "";
     }
 
-    async function fetchPosterOnline(searchTitles, year, isMovie) {
-      for (const title of searchTitles) {
-        // 1. Optional TMDB Key
-        if (TMDB_API_KEY) {
-          try {
-            const type = isMovie ? "movie" : "tv";
-            const yParam = year ? (isMovie ? `&year=${year}` : `&first_air_date_year=${year}`) : "";
-            const res = await fetch(`https://api.themoviedb.org/3/search/${type}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(title)}${yParam}`);
-            if (res.ok) {
-              const data = await res.json();
-              const hit = (data.results || []).find((r) => r.poster_path && isTitleMatch(r.title || r.name || r.original_title, searchTitles));
-              if (hit) return `https://image.tmdb.org/t/p/w342${hit.poster_path}`;
-            }
-          } catch (_) {}
-        }
-
-        // 2. Web Series: TVMaze -> Wikipedia -> iTunes
-        if (!isMovie) {
-          const tv = await fetchFromTvMaze(title, searchTitles);
-          if (tv) return tv;
-          const wiki = await fetchFromWikipedia(title, searchTitles, year, false);
-          if (wiki) return wiki;
-          const itunes = await fetchFromItunes(title, searchTitles, year, false);
-          if (itunes) return itunes;
-        } else {
-          // 3. Movies: iTunes -> Wikipedia
-          const itunes = await fetchFromItunes(title, searchTitles, year, true);
-          if (itunes) return itunes;
-          const wiki = await fetchFromWikipedia(title, searchTitles, year, true);
-          if (wiki) return wiki;
-        }
+    async function fetchPosterOnline(cleanTitle, year, isMovie) {
+      // 1. Optional TMDB Key
+      if (TMDB_API_KEY) {
+        try {
+          const type = isMovie ? "movie" : "tv";
+          const yParam = year ? (isMovie ? `&year=${year}` : `&first_air_date_year=${year}`) : "";
+          const res = await fetch(`https://api.themoviedb.org/3/search/${type}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(cleanTitle)}${yParam}`);
+          if (res.ok) {
+            const data = await res.json();
+            const hit = (data.results || []).find((r) => r.poster_path);
+            if (hit) return `https://image.tmdb.org/t/p/w342${hit.poster_path}`;
+          }
+        } catch (_) {}
       }
-      return "";
+
+      // 2. Web Series: TVMaze -> Wikipedia -> iTunes
+      if (!isMovie) {
+        const tv = await fetchFromTvMaze(cleanTitle);
+        if (tv) return tv;
+        const wiki = await fetchFromWikipedia(cleanTitle, year, false);
+        if (wiki) return wiki;
+        return await fetchFromItunes(cleanTitle, year, false);
+      }
+
+      // 3. Movies: iTunes (HD poster) -> Wikipedia (pilicense=any)
+      const itunes = await fetchFromItunes(cleanTitle, year, true);
+      if (itunes) return itunes;
+      return await fetchFromWikipedia(cleanTitle, year, true);
     }
 
     function applyPosterToImg(imgEl, url) {
@@ -391,12 +311,12 @@
         (async () => {
           try {
             if (!task.imgEl.isConnected) return;
-            const cacheKey = `${task.isMovie ? "m" : "s"}:${task.searchTitles.join("|").toLowerCase()}:${task.year}`;
+            const cacheKey = `${task.isMovie ? "m" : "s"}:${task.cleanTitle.toLowerCase()}:${task.year}`;
             if (posterCache[cacheKey]) {
               applyPosterToImg(task.imgEl, posterCache[cacheKey]);
               return;
             }
-            const url = await fetchPosterOnline(task.searchTitles, task.year, task.isMovie);
+            const url = await fetchPosterOnline(task.cleanTitle, task.year, task.isMovie);
             if (url) {
               posterCache[cacheKey] = url;
               savePosterCache();
@@ -429,20 +349,17 @@
             return;
           }
 
-          let searchTitles = [];
-          try { searchTitles = JSON.parse(img.dataset.titles || "[]"); } catch (_) {}
-          if (!searchTitles.length && img.dataset.title) searchTitles = [img.dataset.title];
-
+          const cleanTitle = img.dataset.title || "";
           const year = img.dataset.year || "";
           const isMovie = img.dataset.movie === "1";
-          const cacheKey = `${isMovie ? "m" : "s"}:${searchTitles.join("|").toLowerCase()}:${year}`;
+          const cacheKey = `${isMovie ? "m" : "s"}:${cleanTitle.toLowerCase()}:${year}`;
 
           if (posterCache[cacheKey]) {
             applyPosterToImg(img, posterCache[cacheKey]);
             return;
           }
 
-          fetchQueue.push({ imgEl: img, searchTitles, year, isMovie });
+          fetchQueue.push({ imgEl: img, cleanTitle, year, isMovie });
           runPosterWorkers();
         });
       }, { rootMargin: "250px" });
@@ -516,19 +433,17 @@
             : rawName;
           const folderPath = parts.join("/");
           const folderLabel = parts.join(" › ");
-          const { cleanTitle, searchTitles, year } = parseTitleAndYear(name);
+          const { cleanTitle, year } = parseTitleAndYear(name);
 
           const exactKey = clean.replace(/\.html?$/i, "").toLowerCase();
           const folderPosterKey = `${folderPath}/poster`.toLowerCase();
           const folderCoverKey = `${folderPath}/cover`.toLowerCase();
-          const customThumb = getCustomPoster(name, cleanTitle);
-          const localThumb = customThumb || imgMap[exactKey] || imgMap[folderPosterKey] || imgMap[folderCoverKey] || "";
+          const localThumb = imgMap[exactKey] || imgMap[folderPosterKey] || imgMap[folderCoverKey] || "";
 
           items.push({
             path: clean,
             name,
             cleanTitle,
-            searchTitles,
             year,
             folderLabel,
             localThumb,
@@ -659,7 +574,6 @@
                  referrerpolicy="no-referrer"
                  data-local="${esc(m.localThumb)}"
                  data-title="${esc(m.cleanTitle)}"
-                 data-titles="${esc(JSON.stringify(m.searchTitles))}"
                  data-year="${esc(m.year)}"
                  data-movie="${m.isMovie ? "1" : "0"}" />
             <div class="play-pill">▶</div>
@@ -837,3 +751,4 @@
   </script>
 </body>
 </html>
+<!-- CODE END -->
