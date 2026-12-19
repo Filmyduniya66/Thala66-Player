@@ -68,7 +68,10 @@
     const REPO = "Thala66-Player";
     const BRANCH = "main";
     const ROOT_FOLDERS = ["Movies", "Web Series"];
-    const WORKER_DOMAIN = "https://filmyduniya66.theironman.workers.dev";
+
+    // Thala66-Player repo jya host hoy teni link:
+    // Jo GitHub Pages par kholvu hoy to: "https://filmyduniya66.github.io/Thala66-Player"
+    const PLAYER_DOMAIN = "https://thala66-player.theironman.workers.dev".replace(/\/+$/, "");
 
     const listEl = document.getElementById("list");
     const subtitleEl = document.getElementById("subtitle");
@@ -87,7 +90,13 @@
 
     const encodePath = (p) => p.split("/").filter(Boolean).map(encodeURIComponent).join("/");
     const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    const isAllowed = (p) => ROOT_FOLDERS.some((r) => p === r || p.startsWith(r + "/"));
+    const isAllowed = (p) => {
+      const low = p.toLowerCase();
+      return ROOT_FOLDERS.some((r) => {
+        const rl = r.toLowerCase();
+        return low === rl || low.startsWith(rl + "/");
+      });
+    };
 
     function getInitialDir() {
       const d = new URLSearchParams(location.search).get("dir") || "";
@@ -96,11 +105,12 @@
     }
 
     function updateTabs() {
+      const curLow = currentDir.toLowerCase();
       tabBtns.forEach((btn) => {
-        const root = btn.dataset.root;
-        const active = root === ""
-          ? currentDir === ""
-          : currentDir === root || currentDir.startsWith(root + "/");
+        const rootLow = btn.dataset.root.toLowerCase();
+        const active = rootLow === ""
+          ? curLow === ""
+          : curLow === rootLow || curLow.startsWith(rootLow + "/");
         btn.classList.toggle("active", active);
       });
     }
@@ -135,6 +145,7 @@
       updateTabs();
       renderBreadcrumbs();
       const prefix = currentDir ? currentDir + "/" : "";
+      const prefixLow = prefix.toLowerCase();
 
       if (currentDir) {
         backBtn.style.display = "inline-flex";
@@ -146,7 +157,7 @@
 
       const folders = allFolders
         .filter((f) => {
-          if (!f.startsWith(prefix)) return false;
+          if (!f.toLowerCase().startsWith(prefixLow)) return false;
           const rel = f.slice(prefix.length);
           return rel && !rel.includes("/");
         })
@@ -154,7 +165,7 @@
 
       const files = allItems
         .filter((m) => {
-          if (!m.path.startsWith(prefix)) return false;
+          if (!m.path.toLowerCase().startsWith(prefixLow)) return false;
           const rel = m.path.slice(prefix.length);
           return rel && !rel.includes("/");
         })
@@ -173,9 +184,10 @@
 
       const fHtml = folders.map((fPath) => {
         const name = fPath.split("/").pop();
-        const isSeriesDir = fPath === "Web Series" || fPath.startsWith("Web Series/");
-        const count = allItems.filter((m) => m.path.startsWith(fPath + "/")).length;
-        const icon = fPath === "Movies" ? "🎬" : fPath === "Web Series" ? "📺" : "📁";
+        const lowPath = fPath.toLowerCase();
+        const isSeriesDir = lowPath === "web series" || lowPath.startsWith("web series/");
+        const count = allItems.filter((m) => m.path.toLowerCase().startsWith(lowPath + "/")).length;
+        const icon = lowPath === "movies" ? "🎬" : lowPath === "web series" ? "📺" : "📁";
         const unit = isSeriesDir ? "Series" : "Movies";
         return `
           <div class="card folder-card" data-dir="${esc(fPath)}">
@@ -188,7 +200,7 @@
       }).join("");
 
       const mHtml = files.map((m) => {
-        const url = `${WORKER_DOMAIN}/${encodePath(m.path)}`;
+        const url = `${PLAYER_DOMAIN}/${encodePath(m.path)}`;
         return `
           <a class="card" href="${esc(url)}">
             <span class="icon">${m.isMovie ? "🎬" : "📺"}</span>
@@ -222,7 +234,7 @@
       }
 
       listEl.innerHTML = matches.map((m) => {
-        const url = `${WORKER_DOMAIN}/${encodePath(m.path)}`;
+        const url = `${PLAYER_DOMAIN}/${encodePath(m.path)}`;
         return `
           <a class="card" href="${esc(url)}">
             <span class="icon">${m.isMovie ? "🎬" : "📺"}</span>
@@ -259,7 +271,7 @@
             const fileName = parts.pop();
             const name = fileName.replace(/\.html?$/i, "");
             const folderLabel = parts.join(" › ");
-            const isMovie = item.path.startsWith("Movies/");
+            const isMovie = item.path.toLowerCase().startsWith("movies/");
             return {
               path: item.path,
               name,
@@ -268,6 +280,13 @@
               searchText: `${name} ${folderLabel}`.toLowerCase()
             };
           });
+
+        if (!allFolders.length && !allItems.length) {
+          const roots = [...new Set(data.tree.map((i) => i.path.split("/")[0]))];
+          subtitleEl.textContent = "Folder Match Nathi Thayu";
+          listEl.innerHTML = `<div class="status">${esc(REPO)} repo ma aa folders malya:<br>${esc(roots.join(", "))}</div>`;
+          return;
+        }
 
         renderCurrentFolder();
       } catch (err) {
