@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,10 +20,13 @@ button,input,a{font:inherit;color:inherit}
 .topbar{position:sticky;top:0;z-index:200;background:rgba(9,13,22,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(34,44,66,.55)}
 .topbar-inner{max-width:1180px;margin:auto;padding:10px 12px}
 .nav-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.nav-left{display:flex;align-items:center;gap:12px;min-width:0}
+.nav-left,.nav-right{display:flex;align-items:center;gap:10px;min-width:0}
 .icon-btn{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;cursor:pointer;position:relative}
 .icon-btn svg{width:21px;height:21px;stroke:#e2e8f0;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .header-wl-btn svg{stroke:#38bdf8}
+.refresh-btn{font-size:18px;color:var(--amber)}
+.refresh-btn.spinning{animation:spin .8s linear infinite;pointer-events:none;opacity:.7}
+@keyframes spin{to{transform:rotate(360deg)}}
 .wl-dot{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--amber);color:#0b0d14;font-size:10px;font-weight:800;display:none;place-items:center}
 .wl-dot.show{display:grid}
 .brand{display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;position:relative;padding:3px 7px}
@@ -100,7 +102,7 @@ button,input,a{font:inherit;color:inherit}
 .poster-fallback{text-align:center;padding:8px;color:#b8c4dc}
 .poster-fallback span{display:block;font-size:24px;margin-bottom:6px}
 .poster-fallback b{font-size:10.5px;line-height:1.3;display:block;overflow-wrap:anywhere}
-.poster-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s;z-index:2}
+.poster-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .22s;z-index:2}
 .poster-img.loaded{opacity:1}
 .tag-type,.tag-year,.latest-label{position:absolute;top:6px;z-index:4;padding:3px 6px;border-radius:4px;font-size:9px;font-weight:800}
 .tag-type{left:6px;background:rgba(11,15,25,.86);color:var(--yellow)}
@@ -192,10 +194,13 @@ button,input,a{font:inherit;color:inherit}
 <div class="topbar-inner">
 <div class="nav-row">
 <div class="nav-left">
-<button class="icon-btn" id="menuBtn">☰</button>
+<button class="icon-btn" id="menuBtn" title="Menu">☰</button>
 <div class="brand" id="brandHome"><span class="brand-text"><span class="b1">FILMY</span><span class="b2">DUNIYA</span><span class="b3">66</span></span></div>
 </div>
-<button class="icon-btn header-wl-btn" id="headerWatchlistBtn">▤<span class="wl-dot" id="headerWatchlistBadge">0</span></button>
+<div class="nav-right">
+<button class="icon-btn refresh-btn" id="refreshBtn" title="Sync new movies">↻</button>
+<button class="icon-btn header-wl-btn" id="headerWatchlistBtn" title="Watchlist">▤<span class="wl-dot" id="headerWatchlistBadge">0</span></button>
+</div>
 </div>
 <div class="search-wrap">
 <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
@@ -262,20 +267,20 @@ const API_BASES=[
 "https://streamx-api.pages.dev"
 ];
 
-const ROOT_FOLDERS=["Movies","Web Series"];
-const INDEX_KEY="fd66_index_v5";
+const ROOT_FOLDERS=["Movies","Web Series","Movie","Series","WebSeries"];
+const INDEX_KEY="fd66_index_v6";
 const POSTER_KEY="fd66_streamx_v1";
-
-/* NEW LATEST CACHE VERSION */
-const LATEST_KEY="fd66_latest_v3";
-
+const LATEST_KEY="fd66_latest_v4";
+const COMMIT_CACHE_KEY="fd66_commit_cache_v1";
 const WATCHLIST_KEY="fd66_watchlist_v1";
-const TTL=5*60*1000;
-const LATEST_TTL=10*60*1000;
 
-const LATEST_COMMIT_LIMIT=30;
+const BG_SYNC_TTL=60*1000;
+const LATEST_TTL=2*60*1000;
+const LATEST_COMMIT_LIMIT=25;
+const MAX_UNCACHED_COMMIT_FETCH=12;
 const LATEST_SLIDER_LIMIT=15;
 const PAGE_SIZE=30;
+const POSTER_CONCURRENCY=6;
 
 const KNOWN_LANGUAGES=[
 "Hindi","English","Tamil","Telugu","Malayalam","Kannada",
@@ -285,11 +290,14 @@ const KNOWN_LANGUAGES=[
 const $=id=>document.getElementById(id);
 
 let allFolders=[],allItems=[],itemMap=new Map();
-let latestItems=[],latestDates={},posterCache={},watchlist=[];
+let latestItems=[],latestDates={},posterCache={},commitCache={},watchlist=[];
 let viewMode="home",filterValue="",currentPage=1;
 let posterObserver=null,queue=[],active=0,currentMovie=null;
+let preferredApiIdx=0;
+const failedLookups=new Set();
 
 try{posterCache=JSON.parse(localStorage.getItem(POSTER_KEY)||"{}");}catch(e){posterCache={};}
+try{commitCache=JSON.parse(localStorage.getItem(COMMIT_CACHE_KEY)||"{}");}catch(e){commitCache={};}
 try{const s=JSON.parse(localStorage.getItem(LATEST_KEY)||"null");if(s?.dates)latestDates=s.dates;}catch(e){}
 try{watchlist=JSON.parse(localStorage.getItem(WATCHLIST_KEY)||"[]");if(!Array.isArray(watchlist))watchlist=[];}catch(e){watchlist=[];}
 
@@ -297,17 +305,42 @@ function esc(s){
 return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function encodePath(p){return p.split("/").map(encodeURIComponent).join("/");}
-function allowed(p){return ROOT_FOLDERS.some(r=>p.toLowerCase()===r.toLowerCase()||p.toLowerCase().startsWith(r.toLowerCase()+"/"));}
+function allowed(p){
+const low=String(p||"").toLowerCase();
+return ROOT_FOLDERS.some(r=>{const rl=r.toLowerCase();return low===rl||low.startsWith(rl+"/");});
+}
 function normalize(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");}
 
+/* FIXED TITLE PARSER (removes empty brackets & extra tags cleanly) */
 function parseTitle(name){
-const match=name.match(/\b(19\d{2}|20\d{2})\b/);
-const year=match?match[1]:"";
-let title=name.replace(/\b(19\d{2}|20\d{2})\b/g," ")
-.replace(/\b(480p|720p|1080p|2160p|4k|hd|hdr|web-?dl|webrip|bluray|brrip|hindi|english|tamil|telugu|malayalam|kannada|gujarati|dual audio|esub)\b/gi," ")
-.replace(/[:._]+/g," ").replace(/\s+/g," ").trim();
+let year="";
+let s=String(name||"");
+const parenYear=s.match(/[\(\[]\s*(19\d{2}|20\d{2})\s*[\)\]]/);
+if(parenYear){
+year=parenYear[1];
+s=s.replace(parenYear[0]," ");
+}else{
+const allYears=[...s.matchAll(/\b(19\d{2}|20\d{2})\b/g)];
+if(allYears.length){
+const last=allYears[allYears.length-1];
+const without=(s.slice(0,last.index)+" "+s.slice(last.index+4)).trim();
+if(without.replace(/[^a-z0-9]/gi,"").length>=2){
+year=last[1];
+s=without;
+}
+}
+}
+let title=s
+.replace(/[\(\[\{]\s*[\)\]\}]/g," ")
+.replace(/\b(480p|720p|1080p|2160p|4k|hd|hdr|uhd|web-?dl|webrip|bluray|brrip|hdrip|dvdrip|hdcam|camrip|predvd|hq|x264|x265|hevc|10bit|aac|dd5\.?1|hindi|english|tamil|telugu|malayalam|kannada|gujarati|punjabi|marathi|bengali|korean|japanese|dual\s*audio|multi\s*audio|dubbed|uncut|full\s*movie|esub|msub|s\d{1,2}(?:e\d{1,2})?|season\s*\d+)\b/gi," ")
+.replace(/[\(\[\{][^\)\]\}]*[\)\]\}]/g," ")
+.replace(/[:._|]+/g," ")
+.replace(/\s*-\s*$/g,"")
+.replace(/\s+/g," ")
+.trim();
 return {title:title||name,year};
 }
+
 function detectLanguages(text){
 const low=String(text||"").toLowerCase(),found=[];
 KNOWN_LANGUAGES.forEach(lang=>{
@@ -321,7 +354,18 @@ function getCacheKey(item){return getType(item)+":"+normalize(item.cleanTitle)+"
 function getItemGenres(item){const c=posterCache[getCacheKey(item)];return c&&Array.isArray(c.genres)?c.genres:[];}
 
 function saveCache(){
-try{const keys=Object.keys(posterCache);if(keys.length>700)keys.slice(0,100).forEach(k=>delete posterCache[k]);localStorage.setItem(POSTER_KEY,JSON.stringify(posterCache));}catch(e){}
+try{
+const keys=Object.keys(posterCache);
+if(keys.length>800)keys.slice(0,120).forEach(k=>delete posterCache[k]);
+localStorage.setItem(POSTER_KEY,JSON.stringify(posterCache));
+}catch(e){}
+}
+function saveCommitCache(){
+try{
+const keys=Object.keys(commitCache);
+if(keys.length>90)keys.slice(0,keys.length-70).forEach(k=>delete commitCache[k]);
+localStorage.setItem(COMMIT_CACHE_KEY,JSON.stringify(commitCache));
+}catch(e){}
 }
 function saveWatchlist(){try{localStorage.setItem(WATCHLIST_KEY,JSON.stringify(watchlist));}catch(e){}updateWatchlistUI();}
 function isInWatchlist(path){return watchlist.includes(path);}
@@ -354,21 +398,30 @@ $("drawerOverlay").onclick=closeDrawer;
 document.querySelectorAll(".acc-header").forEach(h=>h.onclick=()=>h.closest(".acc-group").classList.toggle("open"));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();closeModal();}});
 
-/* STREAMX API */
-async function api(path){
+/* STREAMX API WITH TIMEOUT + FAST HOST MEMORY */
+async function api(path,timeoutMs=5500){
 let error;
-for(const base of API_BASES){
+const order=[preferredApiIdx,...API_BASES.map((_,i)=>i).filter(i=>i!==preferredApiIdx)];
+for(const i of order){
+const base=API_BASES[i];
+const ctrl=new AbortController();
+const timer=setTimeout(()=>ctrl.abort(),timeoutMs);
 try{
-const response=await fetch(base+path);
+const response=await fetch(base+path,{signal:ctrl.signal});
+clearTimeout(timer);
 if(!response.ok)throw new Error("HTTP "+response.status);
 const data=await response.json();
 if(data.ok===false)throw new Error(data.error||"API error");
+preferredApiIdx=i;
 return data;
-}catch(e){error=e;}
+}catch(e){
+clearTimeout(timer);
+error=e;
+}
 }
 throw error||new Error("API unavailable");
 }
-function apiImage(id,kind,size){return API_BASES[0]+"/img/"+kind+"/"+size+"/"+encodeURIComponent(id)+"/img";}
+function apiImage(id,kind,size){return API_BASES[preferredApiIdx]+"/img/"+kind+"/"+size+"/"+encodeURIComponent(id)+"/img";}
 function chooseResult(results,item){
 if(!results.length)return null;
 const target=normalize(item.cleanTitle);
@@ -382,14 +435,14 @@ return partial||results[0];
 /* GITHUB INDEX */
 async function fetchGitHubTree(force){
 const url="https://api.github.com/repos/"+OWNER+"/"+REPO+"/git/trees/"+BRANCH+"?recursive=1"+(force?"&t="+Date.now():"");
-const res=await fetch(url,{headers:{"Accept":"application/vnd.github+json"}});
+const res=await fetch(url,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
 if(!res.ok)throw new Error("GitHub HTTP "+res.status);
 const data=await res.json();
 if(!Array.isArray(data.tree))throw new Error("Invalid GitHub tree");
 return data.tree.filter(x=>x.type==="blob").map(x=>x.path);
 }
 async function fetchJsDelivr(){
-const res=await fetch("https://data.jsdelivr.com/v1/packages/gh/"+OWNER+"/"+REPO+"@"+BRANCH+"?structure=flat");
+const res=await fetch("https://data.jsdelivr.com/v1/packages/gh/"+OWNER+"/"+REPO+"@"+BRANCH+"?structure=flat",{cache:"no-store"});
 if(!res.ok)throw new Error("CDN HTTP "+res.status);
 const data=await res.json();
 return data.files.map(x=>x.name);
@@ -414,119 +467,162 @@ const raw=file.replace(/\.html?$/i,"").trim();
 const name=raw.toLowerCase()==="index"?(parts[parts.length-1]||raw):raw;
 const {title,year}=parseTitle(name),folder=parts.join("/");
 const key=path.replace(/\.html?$/i,"").toLowerCase();
+const low=path.toLowerCase();
+const isMovie=low.startsWith("movies/")||low.startsWith("movie/");
 items.push({
 path,name,cleanTitle:title,year,folder,
 folderLabel:folder.replace(/\//g," › "),
 folderSegments:parts.slice(1),
-isMovie:path.toLowerCase().startsWith("movies/"),
+isMovie,
 languages:detectLanguages(name+" "+folder),
 localThumb:images[key]||images[(folder+"/poster").toLowerCase()]||images[(folder+"/cover").toLowerCase()]||"",
-searchText:(name+" "+folder+" "+year).toLowerCase()
+searchText:(name+" "+title+" "+folder+" "+year).toLowerCase()
 });
 });
 allFolders=[...folderSet].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
 allItems=items.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
 itemMap=new Map(allItems.map(x=>[x.path,x]));
 }
+
+async function fetchLivePaths(force=false){
+let paths;
+try{paths=await fetchGitHubTree(force);}
+catch(e){paths=await fetchJsDelivr();}
+if(!paths||!paths.length)throw new Error("No GitHub files found");
+return paths;
+}
+
+/* STALE-WHILE-REVALIDATE INDEX LOADER */
 async function loadIndex(force=false){
 let cached=null;
 try{cached=JSON.parse(localStorage.getItem(INDEX_KEY)||"null");}catch(e){}
-if(!force&&cached?.paths?.length&&Date.now()-cached.time<TTL){buildIndex(cached.paths);return;}
-let paths;
-try{paths=await fetchGitHubTree(force);}catch(e){paths=await fetchJsDelivr();}
-if(!paths.length)throw new Error("No GitHub files found");
+if(!force&&cached?.paths?.length){
+buildIndex(cached.paths);
+return {fromCache:true,stale:Date.now()-(cached.time||0)>BG_SYNC_TTL,cachedPaths:cached.paths};
+}
+const paths=await fetchLivePaths(true);
 buildIndex(paths);
 try{localStorage.setItem(INDEX_KEY,JSON.stringify({time:Date.now(),paths}));}catch(e){}
+return {fromCache:false,stale:false,cachedPaths:paths};
 }
 
-/* LATEST UPDATES */
-async function fetchCommitDetails(commit){
-const url="https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits/"+encodeURIComponent(commit.sha);
+async function syncIndexInBackground(prevPaths=[]){
+try{
+const freshPaths=await fetchLivePaths(true);
+const prevSet=new Set(prevPaths.map(p=>String(p).replace(/^\/+/,"")));
+const freshClean=freshPaths.map(p=>String(p).replace(/^\/+/,""));
+const changed=freshClean.length!==prevSet.size||freshClean.some(p=>!prevSet.has(p));
+
+try{localStorage.setItem(INDEX_KEY,JSON.stringify({time:Date.now(),paths:freshPaths}));}catch(e){}
+
+if(changed){
+const nowIso=new Date().toISOString();
+freshClean.forEach(p=>{
+if(!prevSet.has(p)&&allowed(p)&&/\.html?$/i.test(p)){
+if(!latestDates[p])latestDates[p]=nowIso;
+}
+});
+buildIndex(freshPaths);
+buildLatestItems();
+return true;
+}
+}catch(e){
+console.warn("Background sync skipped:",e);
+}
+return false;
+}
+
+/* RATE-LIMIT-SAFE LATEST UPDATES */
+async function fetchCommitDetails(sha){
+if(commitCache[sha])return commitCache[sha];
+const url="https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits/"+encodeURIComponent(sha);
 const res=await fetch(url,{headers:{"Accept":"application/vnd.github+json"}});
-if(!res.ok)throw new Error("Commit details unavailable");
-return await res.json();
+if(!res.ok)throw new Error("Commit HTTP "+res.status);
+const details=await res.json();
+if(details.files_truncated||!Array.isArray(details.files)){
+const entry={date:details.commit?.committer?.date||"",files:[],skip:true};
+commitCache[sha]=entry;
+return entry;
+}
+const htmlFiles=details.files
+.map(f=>({p:String(f.filename||"").replace(/^\/+/,""),s:f.status||"modified"}))
+.filter(f=>allowed(f.p)&&/\.html?$/i.test(f.p));
+
+const addedHtml=htmlFiles.filter(f=>f.s==="added");
+/* Skip only bulk modify-only commits (>20 modified files & 0 newly added) */
+const skipBulk=htmlFiles.length>20&&addedHtml.length===0;
+const targetFiles=skipBulk?[]:(addedHtml.length?addedHtml:htmlFiles);
+const date=details.commit?.committer?.date||details.commit?.author?.date||"";
+
+const entry={date,files:targetFiles.map(f=>f.p),skip:skipBulk};
+commitCache[sha]=entry;
+return entry;
 }
 
-/*
-IMPORTANT:
-Bulk commits changing more than 20 HTML files are ignored.
-This prevents the 69-file domain replacement from appearing as
-69 new Latest Updates.
-*/
 async function loadLatestUpdates(force=false){
 const now=Date.now();
 let saved=null;
-
 try{saved=JSON.parse(localStorage.getItem(LATEST_KEY)||"null");}catch(e){}
 
 if(!force&&saved?.dates&&saved.time&&now-saved.time<LATEST_TTL){
-latestDates=saved.dates;
+latestDates={...saved.dates,...latestDates};
 buildLatestItems();
-return;
+return false;
 }
 
 try{
-const url="https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits?sha="+BRANCH+"&per_page=100";
-const response=await fetch(url,{headers:{"Accept":"application/vnd.github+json"}});
+const url="https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits?sha="+BRANCH+"&per_page="+LATEST_COMMIT_LIMIT+(force?"&t="+now:"");
+const response=await fetch(url,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
 if(!response.ok)throw new Error("GitHub Commit API HTTP "+response.status);
 
 const commits=await response.json();
-if(!Array.isArray(commits))throw new Error("Invalid commit list");
+if(!Array.isArray(commits)||!commits.length)throw new Error("Invalid commit list");
 
-const selected=commits.slice(0,LATEST_COMMIT_LIMIT);
-const dates={};
-let idx=0;
-
-async function worker(){
-while(idx<selected.length){
-const commit=selected[idx++];
-try{
-const details=await fetchCommitDetails(commit);
-if(details.files_truncated)continue;
-if(!Array.isArray(details.files))continue;
-
-const htmlFiles=details.files.filter(file=>{
-const path=String(file.filename||"").replace(/^\/+/,"");
-return allowed(path)&&/\.html?$/i.test(path);
-});
-
-/* Ignore bulk replacement commits */
-if(htmlFiles.length>20)continue;
-
-const date=details.commit?.committer?.date||
-details.commit?.author?.date||
-commit.commit?.committer?.date;
-
-if(!date)continue;
-
-htmlFiles.forEach(file=>{
-const path=String(file.filename||"").replace(/^\/+/,"");
-if(!dates[path]||Date.parse(date)>Date.parse(dates[path])){
-dates[path]=date;
-}
-});
-}catch(e){}
-}
-}
-
-await Promise.all([worker(),worker(),worker()]);
-
-latestDates=dates;
-try{
-localStorage.setItem(LATEST_KEY,JSON.stringify({time:Date.now(),dates:latestDates}));
-}catch(e){}
-
+const topSha=commits[0].sha;
+if(!force&&saved?.topSha===topSha&&saved?.dates&&Object.keys(saved.dates).length){
+latestDates={...saved.dates,...latestDates};
+try{localStorage.setItem(LATEST_KEY,JSON.stringify({time:now,topSha,dates:latestDates}));}catch(e){}
 buildLatestItems();
+return false;
+}
+
+const dates={};
+let uncachedFetches=0;
+
+for(const commit of commits){
+const sha=commit.sha;
+let entry=commitCache[sha];
+if(!entry){
+if(uncachedFetches>=MAX_UNCACHED_COMMIT_FETCH)break;
+uncachedFetches++;
+try{entry=await fetchCommitDetails(sha);}
+catch(e){break;}
+}
+if(!entry||entry.skip||!entry.date||!Array.isArray(entry.files))continue;
+entry.files.forEach(path=>{
+if(!dates[path]||Date.parse(entry.date)>Date.parse(dates[path])){
+dates[path]=entry.date;
+}
+});
+}
+
+saveCommitCache();
+if(Object.keys(dates).length){
+latestDates=dates;
+try{localStorage.setItem(LATEST_KEY,JSON.stringify({time:Date.now(),topSha,dates:latestDates}));}catch(e){}
+}
+buildLatestItems();
+return true;
 
 }catch(e){
 if(saved?.dates){
-latestDates=saved.dates;
+latestDates={...saved.dates,...latestDates};
 buildLatestItems();
 }else{
-latestItems=[];
-$("navLatestCount").textContent="0";
+buildLatestItems();
 }
 console.warn("Latest updates:",e);
+return false;
 }
 }
 
@@ -598,16 +694,33 @@ $("chipBar").innerHTML=chips.map(c=>`<button class="chip ${(viewMode===c.mode&&(
 $("chipBar").querySelectorAll(".chip").forEach(btn=>btn.onclick=()=>navigate(btn.dataset.chipMode,btn.dataset.chipVal||""));
 }
 
-/* POSTERS */
+/* FAST POSTERS WITH FALLBACK SEARCH */
 async function findMovie(item){
 const key=getCacheKey(item);
 if(posterCache[key])return posterCache[key];
+if(failedLookups.has(key))throw new Error("Movie not found");
+
 const type=getType(item);
-const result=await api("/search?q="+encodeURIComponent(item.cleanTitle)+"&type="+type);
-const movie=chooseResult(result.metas||[],item);
-if(!movie)throw new Error("Movie not found");
+let result=await api("/search?q="+encodeURIComponent(item.cleanTitle)+"&type="+type);
+let movie=chooseResult(result.metas||[],item);
+let resolvedType=type;
+
+if(!movie){
+const altType=type==="movie"?"series":"movie";
+try{
+const altRes=await api("/search?q="+encodeURIComponent(item.cleanTitle)+"&type="+altType);
+movie=chooseResult(altRes.metas||[],item);
+if(movie)resolvedType=altType;
+}catch(e){}
+}
+
+if(!movie){
+failedLookups.add(key);
+throw new Error("Movie not found");
+}
+
 const data={
-id:movie.id,type,name:movie.name||item.cleanTitle,
+id:movie.id,type:resolvedType,name:movie.name||item.cleanTitle,
 poster:movie.poster||apiImage(movie.id,"poster","large"),
 background:movie.background||apiImage(movie.id,"background","large"),
 year:movie.releaseInfo||item.year||"",
@@ -616,54 +729,62 @@ genres:Array.isArray(movie.genres)?movie.genres:[]
 };
 posterCache[key]=data;saveCache();return data;
 }
+
 function setImage(img,url){
 if(!img||!url)return;
 img.onload=()=>img.classList.add("loaded");
 img.onerror=()=>img.classList.remove("loaded");
 img.src=url;
 }
+function applyCardMeta(img,item,data){
+setImage(img,data.poster);
+const card=img.closest(".movie-card");
+if(!card)return;
+const rating=card.querySelector(".rating");
+if(rating&&data.rating)rating.textContent="⭐ "+data.rating;
+const sub=card.querySelector(".movie-sub");
+if(sub&&!sub.dataset.keepFolder){
+sub.textContent=[data.year,data.rating?"IMDb "+data.rating:""].filter(Boolean).join(" • ")||item.folderLabel;
+}
+}
 function runQueue(){
-while(active<3&&queue.length){
+while(active<POSTER_CONCURRENCY&&queue.length){
 const task=queue.shift();active++;
 (async()=>{
 try{
 if(!task.img.isConnected)return;
 const data=await findMovie(task.item);
-setImage(task.img,data.poster);
-const card=task.img.closest(".movie-card");
-if(card){
-const rating=card.querySelector(".rating");
-if(rating&&data.rating)rating.textContent="⭐ "+data.rating;
-const sub=card.querySelector(".movie-sub");
-if(sub&&!sub.dataset.keepFolder)sub.textContent=[data.year,data.rating?"IMDb "+data.rating:""].filter(Boolean).join(" • ")||task.item.folderLabel;
-}
+if(!task.img.isConnected)return;
+applyCardMeta(task.img,task.item,data);
 }catch(e){}finally{active--;runQueue();}
 })();
 }
+}
+function handlePosterImg(img){
+const item=itemMap.get(img.dataset.path);
+if(!item)return;
+if(item.localThumb){setImage(img,item.localThumb);return;}
+const cached=posterCache[getCacheKey(item)];
+if(cached){applyCardMeta(img,item,cached);return;}
+queue.push({img,item});
+runQueue();
 }
 function setupPosters(){
 if(posterObserver)posterObserver.disconnect();
 queue=[];
 const imgs=document.querySelectorAll("img.poster-img");
 if(!("IntersectionObserver" in window)){
-imgs.forEach(img=>{
-const item=itemMap.get(img.dataset.path);
-if(!item)return;
-if(item.localThumb)setImage(img,item.localThumb);
-else queue.push({img,item});
-});
-runQueue();return;
+imgs.forEach(handlePosterImg);
+return;
 }
 posterObserver=new IntersectionObserver(entries=>{
 entries.forEach(entry=>{
 if(!entry.isIntersecting)return;
-const img=entry.target;posterObserver.unobserve(img);
-const item=itemMap.get(img.dataset.path);
-if(!item)return;
-if(item.localThumb){setImage(img,item.localThumb);return;}
-queue.push({img,item});runQueue();
+const img=entry.target;
+posterObserver.unobserve(img);
+handlePosterImg(img);
 });
-},{rootMargin:"260px"});
+},{rootMargin:"320px"});
 imgs.forEach(img=>posterObserver.observe(img));
 }
 
@@ -755,7 +876,7 @@ $("sectionCount").textContent="Help";$("pagination").innerHTML="";
 $("content").innerHTML=`<div class="faq-list">
 <div class="faq-card"><div class="faq-q">How do I play a movie or web series?</div><div class="faq-a">Tap any poster card to open its details and tap WATCH NOW to launch the player.</div></div>
 <div class="faq-card"><div class="faq-q">How do I save items to Watchlist?</div><div class="faq-a">Inside any movie or series popup, tap ＋ Watchlist.</div></div>
-<div class="faq-card"><div class="faq-q">How does the collection update?</div><div class="faq-a">New movies, web series and GitHub updates load automatically when the cache refreshes.</div></div>
+<div class="faq-card"><div class="faq-q">How does the collection update?</div><div class="faq-a">New movies and web series sync automatically in the background, or tap the ↻ button in the top bar for instant refresh.</div></div>
 <div class="faq-card"><div class="faq-q">Why are some genres missing?</div><div class="faq-a">Genres populate automatically as poster metadata loads.</div></div>
 </div>`;
 return;
@@ -811,6 +932,23 @@ $("clearFilterBtn").onclick=()=>navigate("home");
 $("search").addEventListener("input",()=>{currentPage=1;render();});
 $("searchClear").onclick=()=>{$("search").value="";currentPage=1;render();};
 
+/* MANUAL FORCE SYNC */
+$("refreshBtn").onclick=async()=>{
+const btn=$("refreshBtn");
+btn.classList.add("spinning");
+failedLookups.clear();
+try{
+await loadIndex(true);
+await loadLatestUpdates(true);
+renderLatestSlider();
+render();
+}catch(e){
+console.warn("Refresh failed:",e);
+}finally{
+btn.classList.remove("spinning");
+}
+};
+
 /* PLAYER */
 async function openWebView(path){
 if(!path||path.includes("..")||!allowed(path))return;
@@ -818,12 +956,12 @@ $("latestSection").classList.add("hidden");
 $("mainHead").classList.add("hidden");$("pagination").innerHTML="";
 $("content").innerHTML='<div class="status">Player loading...</div>';
 const urls=[
-"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/"+encodePath(path),
+"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/"+encodePath(path)+"?t="+Date.now(),
 "https://cdn.jsdelivr.net/gh/"+OWNER+"/"+REPO+"@"+BRANCH+"/"+encodePath(path)
 ];
 for(const url of urls){
 try{
-const res=await fetch(url);if(!res.ok)continue;
+const res=await fetch(url,{cache:"no-store"});if(!res.ok)continue;
 const html=await res.text();
 document.open();document.write(html);document.close();return;
 }catch(e){}
@@ -932,20 +1070,26 @@ applyRouteFromURL();render();
 /* INIT */
 async function init(){
 try{
-await loadIndex(false);
+const idxInfo=await loadIndex(false);
 const play=new URLSearchParams(location.search).get("play");
 if(play){openWebView(play);return;}
 
+buildLatestItems();
 applyRouteFromURL();
 renderLatestSlider();
 render();
 
-/* Load latest commits in background */
-await loadLatestUpdates(false);
-renderLatestSlider();
+/* Background live sync + latest commits */
+const [treeChanged,latestChanged]=await Promise.all([
+idxInfo.fromCache&&idxInfo.stale?syncIndexInBackground(idxInfo.cachedPaths):Promise.resolve(false),
+loadLatestUpdates(false)
+]);
 
-if(viewMode==="home"||viewMode==="latest")render();
+if(treeChanged||latestChanged){
+renderLatestSlider();
+if(treeChanged||viewMode==="home"||viewMode==="latest")render();
 else buildDrawerFilters();
+}
 
 }catch(e){
 $("sectionCount").textContent="Error";
