@@ -6,144 +6,382 @@
 <meta name="referrer" content="no-referrer">
 <title>FILMYDUNIYA66</title>
 <style>
-:root{--bg:#080b12;--card:#151b28;--gold:#f5c451;--muted:#9ba6b8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
-header{padding:20px 15px;background:linear-gradient(120deg,#171c2a,#080b12);border-bottom:1px solid #303746}
-header a{text-decoration:none}
-.logo{font-size:24px;font-weight:900;color:var(--gold)}
-.sub{font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:2px}
-main{padding:15px;max-width:1100px;margin:auto}
-.search{width:100%;padding:14px;background:#151b28;border:1px solid #303746;border-radius:12px;color:white;font-size:15px;outline:none;margin-bottom:18px}
-h2{font-size:19px;margin:20px 0 12px}
-.folders{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.folder{background:linear-gradient(140deg,#202b40,#111722);padding:17px 12px;border-radius:13px;border:1px solid #303b50;cursor:pointer;min-height:95px}
-.folder b{display:block;font-size:15px;margin-top:9px}
-.folder small{color:var(--muted);font-size:11px}
-.folder .ico{font-size:25px}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.back{background:#252e40;color:white;border:0;padding:9px 13px;border-radius:8px;text-decoration:none;font-size:13px;cursor:pointer;display:inline-block}
-.movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.movie{display:block;text-decoration:none;color:white;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid #273044;transition:transform .15s,border-color .15s}
-.movie:active,.movie:hover{border-color:var(--gold);transform:translateY(-2px)}
-.poster{height:210px;background:linear-gradient(145deg,#29354b,#101622);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
-.poster img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.poster span{font-size:38px;opacity:.5}
-.movieinfo{padding:11px}
-.movieinfo b{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.movieinfo small{color:var(--muted);font-size:11px;display:block;margin-top:5px}
+:root{
+ --bg:#111111;
+ --bar:#181818;
+ --strip:#222222;
+ --card:#1b1b1b;
+ --gold:#f6b817;
+ --gold2:#ff9800;
+ --red:#d93025;
+ --teal:#19877a;
+ --text:#ffffff;
+ --muted:#aaaaaa;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
 
-/* Alag Download Page Styles */
-.detail-box{background:var(--card);border:1px solid #273044;border-radius:14px;padding:18px;max-width:650px;margin:14px auto 0}
-.detail-poster{width:100%;max-width:250px;aspect-ratio:2/3;margin:0 auto 16px;border-radius:12px;background:linear-gradient(145deg,#29354b,#101622);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid #303b50}
+/* Top Navbar */
+header{
+ position:sticky;top:0;z-index:100;
+ background:var(--bar);
+ height:58px;padding:0 14px;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #262626;
+}
+.brand{
+ font-size:24px;font-weight:900;letter-spacing:.5px;
+ background:linear-gradient(180deg,#ffd54f 0%,#f5a600 100%);
+ -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+ display:flex;align-items:center;gap:6px;
+}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.icon-btn{
+ background:none;border:0;color:#fff;font-size:22px;
+ width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+ cursor:pointer;border-radius:8px;
+}
+.icon-btn:active{background:#2a2a2a}
+
+/* Search Bar */
+.search-wrap{
+ background:#161616;padding:10px 14px;border-bottom:1px solid #262626;
+}
+.search-input{
+ width:100%;padding:11px 14px;border-radius:8px;
+ background:#242424;border:1px solid #383838;color:#fff;
+ font-size:14px;outline:none;
+}
+.search-input:focus{border-color:var(--gold)}
+
+/* Side Menu Drawer */
+.drawer-bg{
+ position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;
+}
+.drawer{
+ position:fixed;top:0;right:0;bottom:0;width:255px;
+ background:#181818;z-index:201;padding:16px;
+ border-left:1px solid #2b2b2b;overflow-y:auto;
+}
+.drawer-head{
+ display:flex;justify-content:space-between;align-items:center;
+ padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #2c2c2c;
+ font-weight:bold;color:var(--gold);
+}
+.drawer-item{
+ display:flex;justify-content:space-between;align-items:center;
+ width:100%;text-align:left;background:#222;color:#fff;
+ border:1px solid #2f2f2f;border-radius:8px;
+ padding:11px 12px;margin-bottom:8px;font-size:14px;cursor:pointer;
+}
+.drawer-item.active{border-color:var(--gold);color:var(--gold)}
+.drawer-item small{color:var(--muted);font-size:11px}
+
+/* Section Strip Headers */
+.strip{
+ background:var(--strip);
+ padding:11px 14px;
+ display:flex;align-items:center;justify-content:space-between;
+ border-top:1px solid #2c2c2c;border-bottom:1px solid #2c2c2c;
+ cursor:pointer;user-select:none;
+}
+.strip-title{
+ font-size:15px;font-weight:800;letter-spacing:.4px;
+ text-transform:uppercase;display:flex;align-items:center;gap:6px;
+}
+.strip-arrow{color:#bbb;font-size:12px;transition:transform .2s}
+.strip-arrow.rot{transform:rotate(180deg)}
+
+/* Category Quick Pills */
+.cat-dropdown{
+ background:#191919;padding:10px 12px;
+ display:flex;flex-wrap:wrap;gap:8px;
+ border-bottom:1px solid #2a2a2a;
+}
+.cat-pill{
+ background:#262626;color:#ddd;border:1px solid #383838;
+ padding:7px 12px;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer;
+}
+.cat-pill.active{background:var(--gold);color:#111;border-color:var(--gold)}
+
+/* TRENDING NOW Horizontal Slider */
+.trending-row{
+ display:flex;gap:10px;overflow-x:auto;padding:12px 12px 16px;
+ scroll-snap-type:x mandatory;scrollbar-width:none;
+}
+.trending-row::-webkit-scrollbar{display:none}
+.trend-card{
+ flex:0 0 38%;max-width:165px;min-width:125px;
+ aspect-ratio:2/3;border-radius:8px;overflow:hidden;
+ position:relative;background:linear-gradient(145deg,#2a2a2a,#161616);
+ scroll-snap-align:start;border:1px solid #2e2e2e;
+ display:flex;align-items:center;justify-content:center;
+}
+.trend-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.trend-fallback{
+ position:relative;z-index:1;text-align:center;padding:8px;
+ font-size:12px;font-weight:bold;color:#ccc;
+}
+.trend-fallback span{display:block;font-size:28px;margin-bottom:6px;opacity:.6}
+
+/* LATEST MOVIES 2-Column White-Border Poster Grid */
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;padding:12px 10px 26px;
+ max-width:1200px;margin:auto;
+}
+.card{
+ position:relative;display:block;
+ aspect-ratio:2/3.05;
+ border-radius:9px;overflow:hidden;
+ border:2px solid #ffffff;
+ background:linear-gradient(150deg,#2b2f3a,#14161c);
+}
+.card:active{transform:scale(.98)}
+.card-poster{
+ position:absolute;inset:0;
+ display:flex;align-items:center;justify-content:center;
+}
+.card-poster img{
+ width:100%;height:100%;object-fit:cover;position:absolute;inset:0;
+}
+.card-poster .ico{font-size:38px;opacity:.4}
+
+.card-overlay{
+ position:absolute;left:0;right:0;bottom:0;z-index:2;
+ padding:38px 8px 9px;
+ background:linear-gradient(180deg,
+  rgba(0,0,0,0) 0%,
+  rgba(0,0,0,.65) 35%,
+  rgba(0,0,0,.92) 72%,
+  rgba(0,0,0,.98) 100%);
+}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.b-q{
+ background:var(--red);color:#fff;
+ font-size:10px;font-weight:800;padding:2px 6px;border-radius:3px;
+ text-transform:uppercase;
+}
+.b-lang{
+ background:var(--teal);color:#fff;
+ font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;
+ max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.card-title{
+ font-size:12.5px;line-height:1.32;font-weight:700;color:#fff;
+ text-decoration:underline;text-underline-offset:2px;
+ display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+
+/* Alag Download Detail Page */
+.detail-wrap{max-width:640px;margin:14px auto;padding:0 12px 30px}
+.back-btn{
+ display:inline-block;background:#262626;color:#fff;
+ padding:9px 14px;border-radius:8px;font-size:13px;font-weight:bold;
+ margin-bottom:14px;border:1px solid #3a3a3a;
+}
+.detail-card{
+ background:#191919;border:1px solid #2e2e2e;border-radius:12px;padding:16px;
+}
+.detail-poster{
+ width:100%;max-width:230px;aspect-ratio:2/3;margin:0 auto 14px;
+ border-radius:10px;border:2px solid #fff;overflow:hidden;position:relative;
+ background:#252525;display:flex;align-items:center;justify-content:center;
+}
 .detail-poster img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.detail-poster span{font-size:50px;opacity:.5}
-.detail-title{font-size:19px;line-height:1.4;text-align:center;margin:0 0 8px}
-.detail-meta{text-align:center;color:var(--muted);font-size:12px;margin-bottom:18px}
-.dl-heading{font-size:14px;color:var(--gold);margin:0 0 10px;text-transform:uppercase;letter-spacing:1px}
-.quality-list{display:flex;flex-direction:column;gap:10px}
-.quality-list a{display:block;text-align:center;background:var(--gold);color:#151515;text-decoration:none;padding:13px 14px;border-radius:10px;font-size:14px;font-weight:bold}
-.quality-list a:active{opacity:.85}
+.detail-poster .ico{font-size:48px;opacity:.45}
+.detail-title{font-size:18px;line-height:1.4;text-align:center;margin-bottom:8px}
+.detail-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.dl-label{
+ font-size:13px;font-weight:800;color:var(--gold);
+ text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;text-align:center;
+}
+.dl-list{display:flex;flex-direction:column;gap:10px}
+.dl-btn{
+ display:block;text-align:center;
+ background:linear-gradient(180deg,#ffd24c 0%,#f0a800 100%);
+ color:#111;font-weight:800;font-size:14px;
+ padding:13px 14px;border-radius:9px;
+}
+.dl-btn:active{opacity:.85}
 
-.empty{text-align:center;color:var(--muted);padding:35px 10px}
+/* Floating Telegram Button (Optional) */
+.tg-fab{
+ position:fixed;left:14px;bottom:16px;z-index:90;
+ width:48px;height:48px;border-radius:50%;
+ background:#24a1de;color:#fff;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 4px 14px rgba(0,0,0,.5);
+}
+
+.status{text-align:center;color:var(--muted);padding:34px 14px;font-size:14px}
 .hidden{display:none!important}
-footer{text-align:center;color:#677386;padding:25px;font-size:11px}
-@media(min-width:650px){.folders{grid-template-columns:repeat(3,1fr)}.movies{grid-template-columns:repeat(4,1fr)}.poster{height:250px}}
+footer{text-align:center;color:#666;padding:18px;font-size:11px;border-top:1px solid #202020}
+
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ .trend-card{flex:0 0 175px}
+}
+@media(min-width:1000px){
+ .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
+
 <header>
- <a href="?" id="brandLink">
-  <div class="logo">🔥 FILMYDUNIYA66</div>
-  <div class="sub">MOVIES • SERIES • ENTERTAINMENT</div>
- </a>
+ <a href="?" class="brand">FILMYDUNIYA66</a>
+ <div class="nav-actions">
+  <button class="icon-btn" onclick="toggleSearch()" aria-label="Search">
+   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+  </button>
+  <button class="icon-btn" onclick="toggleDrawer(true)" aria-label="Menu">
+   <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+ </div>
 </header>
-<main>
- <input class="search" id="search" placeholder="🔍 Search movies or series..." oninput="handleSearch()">
 
- <section id="home">
-  <h2>📁 Browse Collections</h2>
-  <div class="folders" id="folders"></div>
- </section>
+<div id="searchWrap" class="search-wrap hidden">
+ <input id="searchInput" class="search-input" placeholder="Search movies, south, bollywood, web series..." oninput="renderGrid()">
+</div>
 
- <section id="listing" class="hidden">
-  <div class="sectionhead">
-   <h2 id="heading">Movies</h2>
-   <button class="back" onclick="goHome()">← Folders</button>
+<!-- Side Menu Drawer -->
+<div id="drawerBg" class="drawer-bg hidden" onclick="toggleDrawer(false)"></div>
+<aside id="drawer" class="drawer hidden">
+ <div class="drawer-head">
+  <span>CATEGORIES</span>
+  <button class="icon-btn" style="font-size:18px;width:30px;height:30px" onclick="toggleDrawer(false)">✕</button>
+ </div>
+ <div id="drawerList"></div>
+</aside>
+
+<!-- HOME VIEW -->
+<main id="homeView">
+ <section id="trendingSection">
+  <div class="strip" onclick="toggleTrending()">
+   <div class="strip-title">TRENDING NOW</div>
+   <div id="trendArrow" class="strip-arrow">▼</div>
   </div>
-  <div class="movies" id="movies"></div>
+  <div id="trendingRow" class="trending-row"></div>
  </section>
 
- <section id="detail" class="hidden">
-  <div class="sectionhead">
-   <a id="detailBack" class="back" href="?">← Back</a>
+ <section>
+  <div class="strip" onclick="toggleCatBar()">
+   <div class="strip-title"><span id="latestHeading">LATEST MOVIES</span> <span id="catArrow" class="strip-arrow">▼</span></div>
+   <small id="totalCount" style="color:#999;font-size:11px"></small>
   </div>
-  <div id="detailContent"></div>
+  <div id="catBar" class="cat-dropdown hidden"></div>
+  <div id="movieGrid" class="grid"></div>
  </section>
 
- <div id="status" class="empty">Loading collection...</div>
+ <div id="status" class="status">Loading movies...</div>
 </main>
+
+<!-- SEPARATE DOWNLOAD PAGE VIEW -->
+<section id="detailView" class="detail-wrap hidden">
+ <a id="backBtn" class="back-btn" href="?">← Back to Movies</a>
+ <div id="detailContent"></div>
+</section>
+
+<!-- Optional Telegram Floating Button (TELEGRAM_URL khali hoy to hide rahese) -->
+<a id="tgFab" class="tg-fab hidden" target="_blank" rel="noopener" aria-label="Telegram">
+ <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9 15.6l-.4 4.1c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .5 1.7.3 1.9-.9l3.5-16.3c.3-1.4-.5-2-1.5-1.6L1.9 9.7c-1.4.5-1.4 1.3-.2 1.7l5.3 1.6L19.2 5.3c.6-.4 1.1-.2.7.2z"/></svg>
+</a>
+
 <footer>© FILMYDUNIYA66 • Powered by Thala66</footer>
 
 <script>
-const JSON_URL =
-"https://raw.githubusercontent.com/Filmyduniya66/Thala66-Player/main/pixeldrain/pixeldrain.json";
+const JSON_URL = "https://raw.githubusercontent.com/Filmyduniya66/Thala66-Player/main/pixeldrain/pixeldrain.json";
 
-// Optional: Jo JSON ma poster link na hoy to free TMDB API key ahiya mukvathi auto poster aavi jase
+// Free TMDB v3 API Key (themoviedb.org par thi lai ne ahiya muksho to 100% Indian movies posters aavse)
 const TMDB_API_KEY = "";
 
-const categories = [
- {id:"Bollywood",icon:"🎬",desc:"Hindi Movies"},
- {id:"South",icon:"🔥",desc:"Tamil • Telugu • Malayalam • Kannada"},
- {id:"Hollywood",icon:"🌎",desc:"English Movies"},
- {id:"Bollywood Series",icon:"📺",desc:"Hindi Web Series"},
- {id:"Hollywood Series",icon:"🍿",desc:"English Web Series"},
- {id:"MCU",icon:"🦸",desc:"Marvel Movies & Series"}
+// Jo Telegram channel button dekhadvu hoy to link muko (e.g. "https://t.me/yourchannel")
+const TELEGRAM_URL = "";
+
+const CATEGORIES = [
+ "All",
+ "Bollywood",
+ "South",
+ "Hollywood",
+ "Bollywood Series",
+ "Hollywood Series",
+ "MCU"
 ];
 
-let data={};
-let selected="";
+let data = {};
+let activeCat = "All";
 
-function classify(name,item){
- const s=(name+" "+(item?.category||"")).toLowerCase();
+if(TELEGRAM_URL){
+ const tg = document.getElementById("tgFab");
+ tg.href = TELEGRAM_URL;
+ tg.classList.remove("hidden");
+}
 
- if(item && typeof item==="object" && item.category){
-  const c=item.category.toLowerCase();
-  if(c.includes("mcu")||c.includes("marvel"))return "MCU";
-  if(c.includes("hollywood")&&c.includes("series"))return "Hollywood Series";
-  if(c.includes("bollywood")&&c.includes("series"))return "Bollywood Series";
-  if(c.includes("south"))return "South";
-  if(c.includes("hollywood"))return "Hollywood";
-  if(c.includes("bollywood"))return "Bollywood";
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function classify(name, item){
+ const s = (name + " " + (item?.title || "") + " " + (item?.category || "")).toLowerCase();
+ if(item && typeof item === "object" && item.category){
+  const c = item.category.toLowerCase();
+  if(c.includes("mcu") || c.includes("marvel")) return "MCU";
+  if(c.includes("hollywood") && c.includes("series")) return "Hollywood Series";
+  if(c.includes("bollywood") && c.includes("series")) return "Bollywood Series";
+  if(c.includes("south")) return "South";
+  if(c.includes("hollywood")) return "Hollywood";
+  if(c.includes("bollywood")) return "Bollywood";
  }
-
- if(/\b(mcu|marvel|avengers|iron man|spider.man|thor|deadpool|captain america|guardians of the galaxy)\b/.test(s))return "MCU";
-
- if(/\b(web series|season|episode|s0[1-9]|season [0-9]|stranger things|breaking bad|money heist|game of thrones|the boys|wednesday|dark series)\b/.test(s)){
-  if(/\b(hindi|indian|panchayat|mirzapur|sacred games|family man|farzi|asur|scam|delhi crime)\b/.test(s))return "Bollywood Series";
+ if(/\b(mcu|marvel|avengers|iron man|spider.man|thor|deadpool|captain america|guardians of the galaxy|doomsday)\b/.test(s)) return "MCU";
+ if(/\b(web series|season|episode|s0[1-9]|season [0-9]|stranger things|breaking bad|money heist|game of thrones|the boys|wednesday)\b/.test(s)){
+  if(/\b(hindi|indian|panchayat|mirzapur|sacred games|family man|farzi|asur|scam|delhi crime)\b/.test(s)) return "Bollywood Series";
   return "Hollywood Series";
  }
-
- if(/\b(tamil|telugu|malayalam|kannada|south|kollywood|tollywood|mollywood|sandalwood)\b/.test(s))return "South";
-
- if(/\b(hindi|bollywood|india|indian)\b/.test(s))return "Bollywood";
-
+ if(/\b(tamil|telugu|malayalam|kannada|south|kollywood|tollywood|mollywood|sandalwood)\b/.test(s)) return "South";
+ if(/\b(hindi|bollywood|india|indian)\b/.test(s)) return "Bollywood";
  return "Hollywood";
 }
 
 function getEntries(){
- return Object.entries(data).filter(([k,v])=>
-  k!=="_updated" && k!=="updated" && v && typeof v==="object"
+ return Object.entries(data).filter(([k, v]) =>
+  k !== "_updated" && k !== "updated" && v && typeof v === "object"
  );
 }
 
 function getQualities(item){
- let obj=item;
- if(item.downloads && typeof item.downloads==="object")obj=item.downloads;
- return Object.entries(obj).filter(([k,v])=>
-  typeof v==="string" && /^https?:\/\//i.test(v) &&
+ let obj = item;
+ if(item.downloads && typeof item.downloads === "object") obj = item.downloads;
+ return Object.entries(obj).filter(([k, v]) =>
+  typeof v === "string" && /^https?:\/\//i.test(v) &&
   !["poster","poster_url","image","img","thumb","thumbnail","category","year","title"].includes(k.toLowerCase())
  );
+}
+
+function detectQualityBadge(title, qualities){
+ const joined = (title + " " + qualities.map(q => q[0]).join(" ")).toUpperCase();
+ if(/4K|UHD|DS4K|2160P/.test(joined)) return "UHD";
+ if(/1080P/.test(joined)) return "1080p";
+ if(/720P/.test(joined)) return "720p";
+ return "HD";
+}
+
+function detectLangBadge(title, cat){
+ const t = title.toLowerCase();
+ const langs = [];
+ if(/\bhindi\b/.test(t)) langs.push("Hindi");
+ if(/\btelugu\b/.test(t)) langs.push("Telugu");
+ if(/\btamil\b/.test(t)) langs.push("Tamil");
+ if(/\bkannada\b/.test(t)) langs.push("Kannada");
+ if(/\bmalayalam\b/.test(t)) langs.push("Malayalam");
+ if(/\benglish\b/.test(t)) langs.push("English");
+ if(langs.length >= 2) return langs.slice(0,2).join(" + ");
+ if(langs.length === 1) return langs[0];
+ if(/dual audio/.test(t)) return "Dual Audio";
+ return cat;
 }
 
 function rawPosterUrl(item){
@@ -155,32 +393,54 @@ function rawPosterUrl(item){
 }
 
 function proxiedPoster(raw){
- return "https://wsrv.nl/?url=" + encodeURIComponent(raw) + "&w=500&output=webp";
+ return "https://wsrv.nl/?url=" + encodeURIComponent(raw) + "&w=450&output=webp";
 }
 
 function cleanTitle(raw){
  return String(raw)
-  .split(/(?:\b(?:19|20)\d{2}\b|dual\s*audio|hindi|tamil|telugu|malayalam|kannada|english|web[- ]?dl|hdrip|ds4k|esub|movie|filmycab|season|s0?\d)/i)[0]
-  .replace(/[-_().]/g," ")
+  .split(/(?:\b(?:19|20)\d{2}\b|dual\s*audio|hindi|tamil|telugu|malayalam|kannada|english|web[- ]?dl|hdrip|ds4k|480p|720p|1080p|4k|hevc|esub|movie|filmycab|season|s0?\d)/i)[0]
+  .replace(/[-_().|[\]]/g," ")
   .replace(/\s+/g," ")
   .trim();
 }
 
-async function fetchTmdbPoster(title, box){
- if(!TMDB_API_KEY || !box) return;
+async function fetchAutoPoster(title, box){
+ if(!box) return;
  const q = cleanTitle(title);
  if(!q) return;
- const cacheKey = "fd66_poster_" + q.toLowerCase();
+ const cacheKey = "fd66_p3_" + q.toLowerCase();
  let url = localStorage.getItem(cacheKey);
+
  if(url === null){
-  try{
-   const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`);
-   const j = await res.json();
-   const hit = (j.results || []).find(r => r.poster_path);
-   url = hit ? `https://image.tmdb.org/t/p/w500${hit.poster_path}` : "";
-   localStorage.setItem(cacheKey, url);
-  }catch(e){ url = ""; }
+  url = "";
+  if(TMDB_API_KEY){
+   try{
+    const r = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`);
+    const j = await r.json();
+    const hit = (j.results || []).find(x => x.poster_path);
+    if(hit) url = `https://image.tmdb.org/t/p/w500${hit.poster_path}`;
+   }catch(e){}
+  }
+  if(!url){
+   try{
+    const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=movie&limit=3`);
+    const j = await r.json();
+    const hit = (j.results || []).find(x => x.artworkUrl100);
+    if(hit) url = hit.artworkUrl100.replace(/100x100bb/i,"600x900bb");
+   }catch(e){}
+  }
+  if(!url){
+   try{
+    const r = await fetch(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(q)}`);
+    if(r.ok){
+     const j = await r.json();
+     if(j.image) url = j.image.medium || j.image.original || "";
+    }
+   }catch(e){}
+  }
+  localStorage.setItem(cacheKey, url);
  }
+
  if(url && !box.querySelector("img")){
   const img = document.createElement("img");
   img.src = url;
@@ -200,179 +460,202 @@ function imgFallback(img){
  }
  const title = img.dataset.title || "";
  img.remove();
- if(TMDB_API_KEY && title) fetchTmdbPoster(title, box);
+ if(title) fetchAutoPoster(title, box);
 }
 
-function buildPosterHtml(item, title){
+function posterImgHtml(item, title){
  const raw = rawPosterUrl(item);
- if(!raw){
-  return `<span>🎬</span>`;
- }
- return `<span>🎬</span>
-  <img src="${safe(proxiedPoster(raw))}"
-       data-raw="${safe(raw)}"
-       data-title="${safe(title)}"
-       loading="lazy"
-       referrerpolicy="no-referrer"
-       onerror="imgFallback(this)">`;
+ if(!raw) return "";
+ return `<img src="${safe(proxiedPoster(raw))}" data-raw="${safe(raw)}" data-title="${safe(title)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)">`;
 }
 
 function fillMissingPosters(){
- if(!TMDB_API_KEY) return;
- document.querySelectorAll("[data-auto-poster]").forEach(box=>{
+ document.querySelectorAll("[data-auto-poster]").forEach(box => {
   if(!box.querySelector("img")){
-   fetchTmdbPoster(box.dataset.autoPoster, box);
+   fetchAutoPoster(box.dataset.autoPoster, box);
   }
  });
 }
 
-function renderFolders(){
- const el=document.getElementById("folders");
- el.innerHTML=categories.map(c=>{
-  const count=getEntries().filter(([n,v])=>classify(n,v)===c.id).length;
-  return `<div class="folder" onclick="openFolder('${c.id}')">
-   <div class="ico">${c.icon}</div>
-   <b>${c.id}</b><small>${c.desc} • ${count} titles</small>
-  </div>`;
- }).join("");
-}
-
-function openFolder(id){
- selected=id;
- document.getElementById("home").classList.add("hidden");
- document.getElementById("detail").classList.add("hidden");
- document.getElementById("listing").classList.remove("hidden");
- document.getElementById("search").classList.remove("hidden");
- document.getElementById("heading").textContent=id;
- document.getElementById("search").value="";
- history.replaceState(null,"","?cat="+encodeURIComponent(id));
- render();
-}
-
-function goHome(){
- selected="";
- document.getElementById("home").classList.remove("hidden");
- document.getElementById("listing").classList.add("hidden");
- document.getElementById("detail").classList.add("hidden");
- document.getElementById("search").classList.remove("hidden");
- document.getElementById("search").value="";
- history.replaceState(null,"",location.pathname);
- renderFolders();
- document.getElementById("status").textContent="";
-}
-
-function handleSearch(){
- const q = document.getElementById("search").value.trim();
- if(!selected && q){
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("listing").classList.remove("hidden");
-  document.getElementById("heading").textContent = "Search Results";
-  render(true);
- } else if(!selected && !q){
-  goHome();
+/* UI Toggles */
+function toggleSearch(){
+ const wrap = document.getElementById("searchWrap");
+ wrap.classList.toggle("hidden");
+ if(!wrap.classList.contains("hidden")){
+  document.getElementById("searchInput").focus();
  } else {
-  render(false);
+  document.getElementById("searchInput").value = "";
+  renderGrid();
  }
 }
 
-function render(searchAll=false){
- const q=document.getElementById("search").value.toLowerCase();
- const list=getEntries().filter(([name,item])=>{
-  const catOk = searchAll ? true : classify(name,item)===selected;
-  const title=(item.title||name).toLowerCase();
-  return catOk && (name.toLowerCase().includes(q) || title.includes(q));
+function toggleDrawer(show){
+ document.getElementById("drawerBg").classList.toggle("hidden", !show);
+ document.getElementById("drawer").classList.toggle("hidden", !show);
+}
+
+function toggleTrending(){
+ document.getElementById("trendingRow").classList.toggle("hidden");
+ document.getElementById("trendArrow").classList.toggle("rot");
+}
+
+function toggleCatBar(){
+ document.getElementById("catBar").classList.toggle("hidden");
+ document.getElementById("catArrow").classList.toggle("rot");
+}
+
+function selectCategory(cat){
+ activeCat = cat;
+ document.getElementById("latestHeading").textContent = cat === "All" ? "LATEST MOVIES" : cat.toUpperCase();
+ document.getElementById("catBar").classList.add("hidden");
+ document.getElementById("catArrow").classList.remove("rot");
+ toggleDrawer(false);
+ history.replaceState(null, "", cat === "All" ? location.pathname : "?cat=" + encodeURIComponent(cat));
+ renderCategoryControls();
+ renderGrid();
+}
+
+function renderCategoryControls(){
+ const entries = getEntries();
+ const counts = {};
+ CATEGORIES.forEach(c => {
+  counts[c] = c === "All" ? entries.length : entries.filter(([n, v]) => classify(n, v) === c).length;
  });
 
- document.getElementById("movies").innerHTML=list.map(([name,item])=>{
-  const title=item.title||name;
-  const cat=selected || classify(name,item);
-  const movieLink=`?movie=${encodeURIComponent(name)}&cat=${encodeURIComponent(cat)}`;
-  return `<a class="movie" href="${safe(movieLink)}">
-   <div class="poster" data-auto-poster="${safe(title)}">
-    ${buildPosterHtml(item, title)}
+ document.getElementById("catBar").innerHTML = CATEGORIES.map(c =>
+  `<button class="cat-pill ${activeCat===c?"active":""}" onclick="selectCategory('${c}')">${c} (${counts[c]})</button>`
+ ).join("");
+
+ document.getElementById("drawerList").innerHTML = CATEGORIES.map(c =>
+  `<button class="drawer-item ${activeCat===c?"active":""}" onclick="selectCategory('${c}')">
+   <span>${c === "All" ? "Latest Movies (All)" : c}</span>
+   <small>${counts[c]}</small>
+  </button>`
+ ).join("");
+}
+
+function renderTrending(){
+ const entries = getEntries().slice(0, 10);
+ document.getElementById("trendingRow").innerHTML = entries.map(([name, item]) => {
+  const title = item.title || name;
+  const link = `?movie=${encodeURIComponent(name)}&cat=${encodeURIComponent(activeCat)}`;
+  return `<a class="trend-card" href="${safe(link)}" data-auto-poster="${safe(title)}">
+   <div class="trend-fallback"><span>🎬</span>${safe(cleanTitle(title) || title)}</div>
+   ${posterImgHtml(item, title)}
+  </a>`;
+ }).join("");
+}
+
+function renderGrid(){
+ const q = document.getElementById("searchInput").value.trim().toLowerCase();
+ const list = getEntries().filter(([name, item]) => {
+  const catMatch = activeCat === "All" ? true : classify(name, item) === activeCat;
+  const title = (item.title || name).toLowerCase();
+  const qMatch = !q || name.toLowerCase().includes(q) || title.includes(q);
+  return catMatch && qMatch;
+ });
+
+ document.getElementById("totalCount").textContent = list.length + " titles";
+ document.getElementById("trendingSection").classList.toggle("hidden", Boolean(q));
+
+ document.getElementById("movieGrid").innerHTML = list.map(([name, item]) => {
+  const title = item.title || name;
+  const cat = classify(name, item);
+  const qualities = getQualities(item);
+  const qBadge = detectQualityBadge(title, qualities);
+  const lBadge = detectLangBadge(title, cat);
+  const link = `?movie=${encodeURIComponent(name)}&cat=${encodeURIComponent(activeCat)}`;
+
+  return `<a class="card" href="${safe(link)}">
+   <div class="card-poster" data-auto-poster="${safe(title)}">
+    <span class="ico">🎬</span>
+    ${posterImgHtml(item, title)}
    </div>
-   <div class="movieinfo">
-    <b>${safe(title)}</b>
-    <small>${safe(item.year||cat)}</small>
+   <div class="card-overlay">
+    <div class="badges">
+     <span class="b-q">${safe(qBadge)}</span>
+     <span class="b-lang">${safe(lBadge)}</span>
+    </div>
+    <div class="card-title">${safe(title)}</div>
    </div>
   </a>`;
  }).join("");
 
- document.getElementById("status").textContent=list.length?"":"No movies found.";
+ document.getElementById("status").textContent = list.length ? "" : "No movies found.";
  fillMissingPosters();
 }
 
 function renderDetail(movieKey, cat){
+ document.getElementById("homeView").classList.add("hidden");
+ document.getElementById("detailView").classList.remove("hidden");
+
+ const backHref = (cat && cat !== "All") ? `?cat=${encodeURIComponent(cat)}` : location.pathname;
+ document.getElementById("backBtn").href = backHref;
+
  const item = data[movieKey];
- document.getElementById("home").classList.add("hidden");
- document.getElementById("listing").classList.add("hidden");
- document.getElementById("search").classList.add("hidden");
- document.getElementById("detail").classList.remove("hidden");
- document.getElementById("status").textContent="";
-
- const backUrl = cat ? `?cat=${encodeURIComponent(cat)}` : location.pathname;
- document.getElementById("detailBack").href = backUrl;
-
  if(!item){
-  document.getElementById("detailContent").innerHTML = `<div class="empty">Movie not found.</div>`;
+  document.getElementById("detailContent").innerHTML = `<div class="status">Movie not found.</div>`;
   return;
  }
 
  const title = item.title || movieKey;
- const category = cat || classify(movieKey, item);
+ const realCat = classify(movieKey, item);
  const qualities = getQualities(item);
- document.title = `${title} - FILMYDUNIYA66`;
+ const qBadge = detectQualityBadge(title, qualities);
+ const lBadge = detectLangBadge(title, realCat);
+ document.title = title + " - FILMYDUNIYA66";
 
- const linksHtml = qualities.length
-  ? qualities.map(([quality, url])=>
-     `<a href="${safe(url)}" target="_blank" rel="noopener">⬇ ${safe(quality)}</a>`
+ const dlHtml = qualities.length
+  ? qualities.map(([label, url]) =>
+     `<a class="dl-btn" href="${safe(url)}" target="_blank" rel="noopener">⬇ ${safe(label)}</a>`
     ).join("")
-  : `<div class="empty">No download links available.</div>`;
+  : `<div class="status">No download links available.</div>`;
 
  document.getElementById("detailContent").innerHTML = `
-  <div class="detail-box">
+  <div class="detail-card">
    <div class="detail-poster" data-auto-poster="${safe(title)}">
-    ${buildPosterHtml(item, title)}
+    <span class="ico">🎬</span>
+    ${posterImgHtml(item, title)}
    </div>
    <h1 class="detail-title">${safe(title)}</h1>
-   <div class="detail-meta">${safe(category)}${item.year ? " • " + safe(item.year) : ""} • FILMYDUNIYA66</div>
-   <div class="dl-heading">Download Links</div>
-   <div class="quality-list">${linksHtml}</div>
+   <div class="detail-badges">
+    <span class="b-q">${safe(qBadge)}</span>
+    <span class="b-lang">${safe(lBadge)}</span>
+    <span class="b-lang" style="background:#333">${safe(realCat)}</span>
+   </div>
+   <div class="dl-label">Download Links</div>
+   <div class="dl-list">${dlHtml}</div>
   </div>
  `;
  fillMissingPosters();
 }
 
-function safe(s){
- return String(s).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-async function load(){
+async function init(){
  try{
-  const r=await fetch(JSON_URL+"?t="+Date.now());
-  if(!r.ok)throw new Error("JSON HTTP "+r.status);
-  data=await r.json();
+  const r = await fetch(JSON_URL + "?t=" + Date.now());
+  if(!r.ok) throw new Error("HTTP " + r.status);
+  data = await r.json();
 
   const params = new URLSearchParams(location.search);
   const movieKey = params.get("movie");
   const cat = params.get("cat");
 
-  document.getElementById("status").textContent="";
+  document.getElementById("status").textContent = "";
 
   if(movieKey){
    renderDetail(movieKey, cat);
-  } else if(cat && categories.some(c=>c.id===cat)){
-   openFolder(cat);
   } else {
-   renderFolders();
+   if(cat && CATEGORIES.includes(cat)) activeCat = cat;
+   document.getElementById("latestHeading").textContent = activeCat === "All" ? "LATEST MOVIES" : activeCat.toUpperCase();
+   renderCategoryControls();
+   renderTrending();
+   renderGrid();
   }
  }catch(e){
-  document.getElementById("status").textContent="JSON load error. Check GitHub JSON file.";
+  document.getElementById("status").textContent = "JSON load error. Check GitHub JSON file.";
  }
 }
-load();
+init();
 </script>
 </body>
 </html>
