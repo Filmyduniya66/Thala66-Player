@@ -129,6 +129,7 @@ button,input,a{font:inherit;color:inherit}
 .movie-meta{padding:7px 7px 8px}
 .movie-title{font-size:11.5px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px}
 .movie-sub{font-size:9.5px;color:#8996b2;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.latest-date{font-size:9.5px;color:var(--amber);margin-top:3px;font-weight:600}
 
 .pagination{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px 0 8px}
 .page-btn{padding:8px 14px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);color:#d6deee;font-size:12.5px;font-weight:700;cursor:pointer}
@@ -303,9 +304,9 @@ const API_BASES=[
 "https://streamx-api.pages.dev"
 ];
 
-const CACHE_KEY="fd66_thala66_json_v5";
-const COMMIT_CACHE_KEY="fd66_commits_v5";
-const SEEN_KEY="fd66_seen_items_v5";
+const CACHE_KEY="fd66_thala66_json_v4";
+const COMMIT_CACHE_KEY="fd66_commits_v3";
+const SEEN_KEY="fd66_seen_items_v4";
 const POSTER_KEY="fd66_streamx_v3";
 const WATCHLIST_KEY="fd66_watchlist_v1";
 
@@ -509,13 +510,7 @@ const partial=results.find(m=>{const n=normalize(m.name);return n.includes(targe
 return partial||results[0];
 }
 
-/* EXACT ITEM-LEVEL DIFF DETECTION FROM GITHUB COMMITS (IGNORES COMMA/FORMATTING CHANGES) */
-function normDiffLine(s){
-return String(s||"").trim().replace(/,\s*$/,"").replace(/\s+/g," ");
-}
-function isStructuralJsonLine(norm){
-return !norm||/^[\{\}\[\],]+$/.test(norm);
-}
+/* AUTO-DETECT LATEST UPDATES FROM GITHUB COMMITS (ADD + EDIT + ZERO-DELAY HEAD SHA) */
 function extractIdentifiersFromLine(rawLine){
 const ids=[];
 const tts=rawLine.match(/\btt\d{5,}\b/gi);
@@ -542,69 +537,16 @@ if(norm)ids.push("norm:"+norm);
 return ids;
 }
 
-function parsePatchForChangedItems(patch){
-const changedIds=[];
-if(typeof patch!=="string"||!patch)return changedIds;
-
-const hunks=patch.split(/^@@.*@@.*$/m).slice(1);
-hunks.forEach(hunk=>{
-const lines=hunk.split("\n");
-/* Collect all removed lines (normalized without trailing commas/spaces) so comma-only edits are ignored */
-const removedNorms=new Set();
-lines.forEach(line=>{
-if(line.startsWith("-")&&!line.startsWith("---")){
-const n=normDiffLine(line.slice(1));
-if(n)removedNorms.add(n);
-}
-});
-
-for(let i=0;i<lines.length;i++){
-const line=lines[i];
-if(!line.startsWith("+")||line.startsWith("+++"))continue;
-const added=line.slice(1);
-const normAdded=normDiffLine(added);
-
-/* Skip empty/bracket-only lines OR unchanged lines that only had a trailing comma added */
-if(isStructuralJsonLine(normAdded)||removedNorms.has(normAdded))continue;
-
-let foundIds=extractIdentifiersFromLine(added);
-
-/* If a sub-field inside an existing object changed (e.g. playUrl/poster/rating), scan strictly within that same { ... } object */
-if(!foundIds.length&&/^\s*"[^"]+"\s*:/.test(added)){
-for(let back=1;back<=8&&i-back>=0;back++){
-const prev=lines[i-back].replace(/^[+\- ]/,"");
-const pn=normDiffLine(prev);
-if(pn==="{"||pn==="}"||pn==="["||pn==="]")break;
-const ids=extractIdentifiersFromLine(prev);
-if(ids.length){foundIds=ids;break;}
-}
-if(!foundIds.length){
-for(let fwd=1;fwd<=8&&i+fwd<lines.length;fwd++){
-const next=lines[i+fwd].replace(/^[+\- ]/,"");
-const nn=normDiffLine(next);
-if(nn==="{"||nn==="}"||nn==="["||nn==="]")break;
-const ids=extractIdentifiersFromLine(next);
-if(ids.length){foundIds=ids;break;}
-}
-}
-}
-
-foundIds.forEach(id=>changedIds.push(id));
-}
-});
-return changedIds;
-}
-
 async function fetchHeadAndCommitUpdates(force=false){
 let cached=null;
 try{cached=JSON.parse(localStorage.getItem(COMMIT_CACHE_KEY)||"null");}catch(e){}
 const fallbackResult={
 headSha:cached?.headSha||"",
-updates:cached?.updates||{itemDates:{}}
+updates:cached?.updates||{itemDates:{},fileDates:{}}
 };
 
 try{
-const listRes=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits?sha="+BRANCH+"&per_page=15&t="+Date.now(),{
+const listRes=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits?sha="+BRANCH+"&per_page=10&t="+Date.now(),{
 headers:{"Accept":"application/vnd.github+json"},
 cache:"no-store"
 });
@@ -614,21 +556,21 @@ if(!Array.isArray(commits)||!commits.length)return fallbackResult;
 
 const headSha=commits[0].sha;
 const prevItemDates=Object.assign({},cached?.updates?.itemDates||{});
+const prevFileDates=Object.assign({},cached?.updates?.fileDates||{});
 const processedShas=new Set(Array.isArray(cached?.processedShas)?cached.processedShas:[]);
 
 if(!force&&cached&&cached.headSha===headSha&&cached.updates){
 return {headSha,updates:cached.updates};
 }
 
-const markStamp=(key,ms)=>{
-if(!key||!ms)return;
+const markDate=(key,dt)=>{
+if(!key||!dt)return;
 const k=String(key).toLowerCase().trim();
 if(!k)return;
-if(!prevItemDates[k]||ms>prevItemDates[k])prevItemDates[k]=ms;
+if(!prevItemDates[k]||Date.parse(dt)>Date.parse(prevItemDates[k]))prevItemDates[k]=dt;
 };
 
-/* Only fetch commit details for commits we haven't processed yet */
-const toFetch=commits.slice(0,12).filter(c=>!processedShas.has(c.sha)).slice(0,8);
+const toFetch=commits.slice(0,8).filter(c=>force||!processedShas.has(c.sha)).slice(0,6);
 const details=await Promise.all(toFetch.map(async c=>{
 try{
 const r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits/"+c.sha,{
@@ -643,38 +585,58 @@ details.forEach(c=>{
 if(!c||!Array.isArray(c.files))return;
 processedShas.add(c.sha);
 const dt=c.commit?.committer?.date||c.commit?.author?.date||"";
-const baseMs=Date.parse(dt)||0;
-if(!baseMs)return;
-
-let lineOrder=0;
+if(!dt)return;
 c.files.forEach(f=>{
 const fname=String(f.filename||"").replace(/^\/+/,"");
 if(!isTrackedRepoFile(fname))return;
-
-/* Direct HTML file added/edited */
+const fLow=fname.toLowerCase();
+if(!prevFileDates[fLow]||Date.parse(dt)>Date.parse(prevFileDates[fLow])){
+prevFileDates[fLow]=dt;
+}
 if(/\.html?$/i.test(fname)){
 const base=fname.split("/").pop().replace(/\.html?$/i,"");
-const stamp=baseMs+(++lineOrder);
-markStamp(fname,stamp);
-markStamp(fname.replace(/\.html?$/i,""),stamp);
-markStamp(base,stamp);
+markDate(fname,dt);
+markDate(fname.replace(/\.html?$/i,""),dt);
+markDate(base,dt);
 const normBase=normalize(parseTitle(stripSeriesPartSuffix(base)).title);
-if(normBase)markStamp("norm:"+normBase,stamp);
-return;
+if(normBase)markDate("norm:"+normBase,dt);
 }
+if(typeof f.patch==="string"&&f.patch){
+const lines=f.patch.split("\n");
+for(let i=0;i<lines.length;i++){
+const line=lines[i];
+if(!line.startsWith("+")||line.startsWith("+++"))continue;
+const added=line.slice(1);
+let foundIds=extractIdentifiersFromLine(added);
 
-/* JSON file edited -> mark ONLY the exact added/modified entries inside the patch */
-if(/\.json$/i.test(fname)&&typeof f.patch==="string"&&f.patch){
-const changedIds=parsePatchForChangedItems(f.patch);
-changedIds.forEach(id=>{
-markStamp(id,baseMs+(++lineOrder));
-});
+if(!foundIds.length){
+for(let back=1;back<=8&&i-back>=0;back++){
+const prevLine=lines[i-back];
+if(prevLine.startsWith("@@"))break;
+const cleanPrev=prevLine.replace(/^[+\- ]/,"");
+const ids=extractIdentifiersFromLine(cleanPrev);
+if(ids.length){foundIds=ids;break;}
+if(/^\s*\{\s*$/.test(cleanPrev))break;
+}
+if(!foundIds.length){
+for(let fwd=1;fwd<=8&&i+fwd<lines.length;fwd++){
+const nextLine=lines[i+fwd];
+if(nextLine.startsWith("@@"))break;
+const cleanNext=nextLine.replace(/^[+\- ]/,"");
+const ids=extractIdentifiersFromLine(cleanNext);
+if(ids.length){foundIds=ids;break;}
+if(/^\s*\}\s*,?\s*$/.test(cleanNext))break;
+}
+}
+}
+foundIds.forEach(id=>markDate(id,dt));
+}
 }
 });
 });
 
-const recentShas=[...processedShas].slice(-40);
-const updates={itemDates:prevItemDates};
+const recentShas=[...processedShas].slice(-30);
+const updates={itemDates:prevItemDates,fileDates:prevFileDates};
 try{localStorage.setItem(COMMIT_CACHE_KEY,JSON.stringify({headSha,time:Date.now(),processedShas:recentShas,updates}));}catch(e){}
 return {headSha,updates};
 }catch(e){
@@ -696,7 +658,7 @@ return data.tree.filter(x=>x.type==="blob").map(x=>String(x.path||"").replace(/^
 }
 }catch(e){}
 
-const res=await fetch("https://data.jsdelivr.net/v1/packages/gh/"+OWNER+"/"+REPO+"@"+ref+"?structure=flat",{cache:"no-store"});
+const res=await fetch("https://data.jsdelivr.com/v1/packages/gh/"+OWNER+"/"+REPO+"@"+ref+"?structure=flat",{cache:"no-store"});
 if(!res.ok)throw new Error("Repo file list unavailable (HTTP "+res.status+")");
 const data=await res.json();
 return (data.files||[]).map(x=>String(x.name||"").replace(/^\/+/,""));
@@ -741,34 +703,30 @@ return {headSha,jsonPayloads,htmlPaths,imgPaths,commitUpdates};
 
 /* BUILD INDEX FROM Movies/*.json AND Web Series/*.json */
 function buildIndexFromRepoData(repoData){
-const {jsonPayloads=[],htmlPaths=[],imgPaths=[],commitUpdates={itemDates:{}}}=repoData||{};
+const {jsonPayloads=[],htmlPaths=[],imgPaths=[],commitUpdates={itemDates:{},fileDates:{}}}=repoData||{};
 const commitItemDates=commitUpdates?.itemDates||{};
+const commitFileDates=commitUpdates?.fileDates||{};
 
 const mergedMap=new Map();
 const seriesTitleKeyMap=new Map();
 const folderSet=new Set();
-const latestStamps={};
+const latestDates={};
 const latestOrder=[];
 const images={};
 let autoId=0;
+let seqCounter=0;
 
 imgPaths.forEach(p=>{
 images[p.replace(/\.(jpg|jpeg|png|webp)$/i,"").toLowerCase()]="https://cdn.jsdelivr.net/gh/"+OWNER+"/"+REPO+"@"+BRANCH+"/"+encodePath(p);
 });
 
-function parseStamp(val){
-if(typeof val==="number"&&Number.isFinite(val))return val;
-const ms=Date.parse(String(val||""));
-return Number.isNaN(ms)?0:ms;
-}
-function registerLatestKey(key,dateVal){
+function registerLatestKey(key,dateStr){
 if(!key)return;
 const k=String(key).toLowerCase().trim();
 if(!k)return;
 if(!latestOrder.includes(k))latestOrder.push(k);
-const ms=parseStamp(dateVal);
-if(ms&&(!latestStamps[k]||ms>latestStamps[k])){
-latestStamps[k]=ms;
+if(dateStr&&(!latestDates[k]||Date.parse(dateStr)>Date.parse(latestDates[k]))){
+latestDates[k]=dateStr;
 }
 }
 
@@ -841,9 +799,11 @@ if(cleanedSeriesName&&!isTTOnly(cleanedSeriesName)){
 displayName=cleanedSeriesName;
 }
 }
+/* All Web Series go directly inside the unified "Web Series" category */
 folderParts=["Web Series"];
 folderRaw="Web Series";
 }else{
+/* Normalize Movie categories so Bollywood, South, Hollywood always group cleanly by their own name */
 const subSegs=folderParts.slice(1).map(normalizeMovieCategory).filter(Boolean);
 folderParts=subSegs.length?["Movies",subSegs[0]]:["Movies"];
 folderRaw=folderParts.join("/");
@@ -861,20 +821,23 @@ const detectedLangs=detectLanguages(rawDisplayName+" "+displayName+" "+origFolde
 const languages=[...new Set([...extraLangs,...detectedLangs])];
 const genres=toList(obj.genres||obj.genre);
 
-/* Only check item-level explicit dates & exact commit diff matches (NEVER whole-file dates) */
-const stampCandidates=[
-parseStamp(obj.updatedAt),parseStamp(obj.updated_at),parseStamp(obj.date),parseStamp(obj.addedAt),parseStamp(obj.createdAt),
-ttId?parseStamp(commitItemDates[ttId.toLowerCase()]):0,
-parseStamp(commitItemDates[rawPath.toLowerCase()]),
-parseStamp(commitItemDates[rawPath.replace(/\.html?$/i,"").toLowerCase()]),
-parseStamp(commitItemDates[path.toLowerCase()]),
-parseStamp(commitItemDates[path.replace(/\.html?$/i,"").toLowerCase()]),
-parseStamp(commitItemDates[rawDisplayName.toLowerCase()]),
-parseStamp(commitItemDates[displayName.toLowerCase()]),
-parseStamp(commitItemDates["norm:"+normalize(cleanTitle)])
+/* Resolve Updated Date from JSON OR GitHub Commits */
+const commitDateCandidates=[
+obj.updatedAt,obj.updated_at,obj.date,obj.addedAt,obj.createdAt,
+ttId?commitItemDates[ttId.toLowerCase()]:"",
+commitItemDates[rawPath.toLowerCase()],
+commitItemDates[rawPath.replace(/\.html?$/i,"").toLowerCase()],
+commitItemDates[path.toLowerCase()],
+commitItemDates[path.replace(/\.html?$/i,"").toLowerCase()],
+commitItemDates[rawDisplayName.toLowerCase()],
+commitItemDates[displayName.toLowerCase()],
+commitItemDates["norm:"+normalize(cleanTitle)]
 ].filter(Boolean);
 
-const updatedMs=stampCandidates.length?Math.max(...stampCandidates):0;
+let updatedAt="";
+commitDateCandidates.forEach(d=>{
+if(d&&(!updatedAt||Date.parse(d)>Date.parse(updatedAt)))updatedAt=String(d).trim();
+});
 
 /* Determine merge key */
 let key;
@@ -898,7 +861,8 @@ const imgKey=rawPath.replace(/\.html?$/i,"").toLowerCase();
 const seriesImgKey=path.replace(/\.html?$/i,"").toLowerCase();
 const repoThumb=images[seriesImgKey]||images[imgKey]||images[(origFolderForSearch+"/poster").toLowerCase()]||images[(origFolderForSearch+"/cover").toLowerCase()]||"";
 
-const bestUpdatedMs=Math.max(existing?.updatedMs||0,updatedMs);
+let bestUpdatedAt=existing?.updatedAt||"";
+if(updatedAt&&(!bestUpdatedAt||Date.parse(updatedAt)>Date.parse(bestUpdatedAt)))bestUpdatedAt=updatedAt;
 
 const finalTT=ttId||existing?.ttId||"";
 let finalPlaySlug=existing?.ttPlaySlug||ttPlaySlug||finalTT||"";
@@ -932,8 +896,10 @@ description:String(existing?.description||obj.description||obj.desc||obj.overvie
 cast:existing?.cast||toList(obj.cast).join(", ")||"",
 director:existing?.director||toList(obj.director||obj.directors).join(", ")||"",
 runtime:String(existing?.runtime||obj.runtime||"").trim(),
-updatedMs:bestUpdatedMs,
-isLatest:Boolean(existing?.isLatest||obj.isLatest||ctx.isLatestList||bestUpdatedMs>0),
+updatedAt:bestUpdatedAt,
+sourceFileDate:ctx.sourceFileDate||existing?.sourceFileDate||"",
+seqIndex:++seqCounter,
+isLatest:Boolean(existing?.isLatest||obj.isLatest||ctx.isLatestList||Boolean(updatedAt)),
 parts:existing?.parts?[...existing.parts]:[]
 };
 
@@ -966,9 +932,9 @@ playUrl:playUrl
 nextItem.searchText=(nextItem.name+" "+nextItem.ttId+" "+nextItem.folder+" "+origFolderForSearch+" "+nextItem.year+" "+nextItem.genres.join(" ")+" "+nextItem.languages.join(" ")).toLowerCase();
 mergedMap.set(key,nextItem);
 
-if(ctx.isLatestList||obj.isLatest||bestUpdatedMs>0){
-registerLatestKey(key,bestUpdatedMs);
-if(finalTT)registerLatestKey(finalTT,bestUpdatedMs);
+if(ctx.isLatestList||obj.isLatest||updatedAt){
+registerLatestKey(key,updatedAt);
+if(finalTT)registerLatestKey(finalTT,updatedAt);
 }
 }
 
@@ -991,10 +957,11 @@ else rootHasJson.movies=true;
 const isLatestFile=isRootLatest||/latest|recent|update/i.test(lowFile);
 const fileHintType=isSeriesRoot?"series":"movie";
 const fileHintFolder=isRootLatest?"":(isSeriesRoot?"Web Series":(GENERIC_JSON_NAMES.includes(lowFile)?dirPath:(dirPath+"/"+normalizeMovieCategory(fileName))));
+const sourceFileDate=commitFileDates[filePath.toLowerCase()]||"";
 const d=file.data;
 
 if(Array.isArray(d)){
-d.forEach(entry=>addEntry(entry,{hintType:fileHintType,hintFolder:fileHintFolder,isLatestList:isLatestFile}));
+d.forEach(entry=>addEntry(entry,{hintType:fileHintType,hintFolder:fileHintFolder,isLatestList:isLatestFile,sourceFileDate}));
 return;
 }
 
@@ -1020,7 +987,7 @@ arrayKeys.forEach(group=>{
 group.keys.forEach(k=>{
 if(Array.isArray(d[k])){
 matchedKnownKey=true;
-d[k].forEach(entry=>addEntry(entry,{hintType:group.hintType,hintFolder:fileHintFolder,isLatestList:group.isLatest}));
+d[k].forEach(entry=>addEntry(entry,{hintType:group.hintType,hintFolder:fileHintFolder,isLatestList:group.isLatest,sourceFileDate}));
 }
 });
 });
@@ -1034,11 +1001,11 @@ if(Array.isArray(v)){
 const kLow=k.toLowerCase();
 const hType=/series|show|tv/i.test(kLow)?"series":(/movie/i.test(kLow)?"movie":fileHintType);
 const subFolder=hType==="series"?"Web Series":(GENERIC_JSON_NAMES.includes(kLow)?fileHintFolder:(dirPath?(dirPath+"/"+normalizeMovieCategory(k)):normalizeMovieCategory(k)));
-v.forEach(entry=>addEntry(entry,{hintType:hType,hintFolder:subFolder,isLatestList:isLatestFile||/latest|recent/i.test(kLow)}));
+v.forEach(entry=>addEntry(entry,{hintType:hType,hintFolder:subFolder,isLatestList:isLatestFile||/latest|recent/i.test(kLow),sourceFileDate}));
 }
 });
 }else if(extractTT(d.tt||d.ttId||d.imdb||d.id||d.url)||d.title||d.name){
-addEntry(d,{hintType:fileHintType,hintFolder:isSeriesRoot?"Web Series":dirPath,isLatestList:isLatestFile});
+addEntry(d,{hintType:fileHintType,hintFolder:isSeriesRoot?"Web Series":dirPath,isLatestList:isLatestFile,sourceFileDate});
 }else{
 entries.forEach(([k,v])=>{
 if(typeof v==="string"&&(k.includes("/")||/\.html?$/i.test(k)||extractTT(k))){
@@ -1055,12 +1022,12 @@ htmlPaths.forEach(p=>{
 const isSeries=/^web\s*series/i.test(p);
 if(isSeries&&rootHasJson.series)return;
 if(!isSeries&&rootHasJson.movies)return;
-addEntry({path:p},{hintType:isSeries?"series":"movie",hintFolder:"",isLatestList:false});
+addEntry({path:p},{hintType:isSeries?"series":"movie",hintFolder:"",isLatestList:false,sourceFileDate:commitFileDates[p.toLowerCase()]||""});
 });
 
-/* Exact item-level NEW + EDITED detection (only changed item enters Latest, NEVER the whole JSON) */
+/* Client-side NEW + UPDATED item detection */
 const hadPriorSeen=Object.keys(seenMap).length>0;
-const nowMs=Date.now();
+const nowIso=new Date().toISOString();
 let seenChanged=false;
 
 mergedMap.forEach((item,k)=>{
@@ -1075,9 +1042,9 @@ item.name.toLowerCase(),
 ].filter(Boolean);
 
 lookupKeys.forEach(lk=>{
-const ms=Math.max(latestStamps[lk]||0,parseStamp(commitItemDates[lk]));
-if(ms>item.updatedMs){
-item.updatedMs=ms;
+const dt=latestDates[lk]||commitItemDates[lk];
+if(dt&&(!item.updatedAt||Date.parse(dt)>Date.parse(item.updatedAt))){
+item.updatedAt=dt;
 item.isLatest=true;
 }
 if(latestOrder.includes(lk))item.isLatest=true;
@@ -1094,26 +1061,30 @@ item.name,item.ttId,item.ttPlaySlug,item.playUrl,item.folder,item.year,
 
 const prevSeen=seenMap[k];
 if(!prevSeen){
-const detectedMs=item.updatedMs||(hadPriorSeen?nowMs:0);
-seenMap[k]={sig:itemSig,ms:detectedMs};
+const detectedAt=item.updatedAt||(hadPriorSeen?nowIso:"");
+seenMap[k]={sig:itemSig,at:detectedAt};
 seenChanged=true;
-if(hadPriorSeen&&!item.updatedMs){
-item.updatedMs=nowMs;
+if(hadPriorSeen&&!item.updatedAt){
+item.updatedAt=nowIso;
 item.isLatest=true;
 }
+}else if(typeof prevSeen==="string"){
+const detectedAt=item.updatedAt||prevSeen;
+seenMap[k]={sig:itemSig,at:detectedAt};
+seenChanged=true;
+if(!item.updatedAt&&prevSeen){item.updatedAt=prevSeen;item.isLatest=true;}
 }else if(prevSeen.sig!==itemSig){
-/* Only this exact modified item gets promoted to Latest */
-const detectedMs=item.updatedMs>(prevSeen.ms||0)?item.updatedMs:nowMs;
-item.updatedMs=detectedMs;
+const detectedAt=(item.updatedAt&&Date.parse(item.updatedAt)>Date.parse(prevSeen.at||0))?item.updatedAt:nowIso;
+item.updatedAt=detectedAt;
 item.isLatest=true;
-seenMap[k]={sig:itemSig,ms:detectedMs};
+seenMap[k]={sig:itemSig,at:detectedAt};
 seenChanged=true;
 }else{
-if(item.updatedMs>(prevSeen.ms||0)){
-seenMap[k]={sig:itemSig,ms:item.updatedMs};
+if(item.updatedAt&&(!prevSeen.at||Date.parse(item.updatedAt)>Date.parse(prevSeen.at))){
+seenMap[k]={sig:itemSig,at:item.updatedAt};
 seenChanged=true;
-}else if(!item.updatedMs&&prevSeen.ms){
-item.updatedMs=prevSeen.ms;
+}else if(!item.updatedAt&&prevSeen.at){
+item.updatedAt=prevSeen.at;
 item.isLatest=true;
 }
 }
@@ -1165,17 +1136,36 @@ partPlayMap.set(pt.path.replace(/\.html?$/i,"").toLowerCase(),{item:x,part:pt});
 }
 });
 
-/* STRICT Latest Updates: ONLY items genuinely added/updated (never unrelated items from edited JSON) */
+/* Build Latest Updates list (newest real updates ALWAYS at #1) */
 const latestSet=new Map();
 mergedMap.forEach((item,k)=>{
-if(item.updatedMs>0||item.isLatest)latestSet.set(k,item);
+if(item.updatedAt||item.isLatest)latestSet.set(k,item);
 });
 
-latestItems=[...latestSet.values()].sort((a,b)=>{
-if((b.updatedMs||0)!==(a.updatedMs||0))return (b.updatedMs||0)-(a.updatedMs||0);
-return a.name.localeCompare(b.name,undefined,{numeric:true});
+let sortedLatest=[...latestSet.values()].sort((a,b)=>{
+const da=Date.parse(a.updatedAt||0)||0;
+const db=Date.parse(b.updatedAt||0)||0;
+if(da!==db)return db-da;
+const fa=Date.parse(a.sourceFileDate||0)||0;
+const fb=Date.parse(b.sourceFileDate||0)||0;
+if(fa!==fb)return fb-fa;
+return (b.seqIndex||0)-(a.seqIndex||0);
 });
 
+if(sortedLatest.length<LATEST_SLIDER_LIMIT){
+const existingPaths=new Set(sortedLatest.map(x=>x.path));
+const fallback=[...allItems]
+.filter(x=>!existingPaths.has(x.path))
+.sort((a,b)=>{
+const da=Date.parse(a.sourceFileDate||0)||0;
+const db=Date.parse(b.sourceFileDate||0)||0;
+if(da!==db)return db-da;
+return (b.seqIndex||0)-(a.seqIndex||0);
+});
+sortedLatest=[...sortedLatest,...fallback.slice(0,LATEST_SLIDER_LIMIT-sortedLatest.length)];
+}
+
+latestItems=sortedLatest;
 $("navLatestCount").textContent=latestItems.length;
 }
 
@@ -1453,8 +1443,21 @@ if(img.dataset.bound!=="1")posterObserver.observe(img);
 });
 }
 
+function formatDate(date){
+if(!date)return "";
+const d=new Date(date);
+if(Number.isNaN(d.getTime()))return "";
+const now=new Date();
+const diffMs=now.getTime()-d.getTime();
+if(diffMs>=0&&diffMs<5*60*1000)return "Just now";
+const sameDay=d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate();
+if(sameDay)return "Today, "+d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true});
+const yest=new Date(now);yest.setDate(now.getDate()-1);
+if(d.getFullYear()===yest.getFullYear()&&d.getMonth()===yest.getMonth()&&d.getDate()===yest.getDate())return "Yesterday";
+return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+}
 function cardHTML(item,opts={}){
-const isNew=Boolean(opts.isNew);
+const isNew=Boolean(opts.isNew),showDate=Boolean(opts.showDate&&item.updatedAt);
 return `<div class="movie-card" data-path="${esc(item.path)}">
 <div class="poster-wrap">
 ${isNew?'<span class="latest-label">NEW</span>':`<span class="tag-type">${item.isMovie?"MOVIE":"SERIES"}</span>`}
@@ -1466,6 +1469,7 @@ ${item.year?`<span class="tag-year">${esc(String(item.year).slice(0,4))}</span>`
 <div class="movie-meta">
 <div class="movie-title">${esc(item.name)}</div>
 <div class="movie-sub" ${opts.keepFolder?'data-keep-folder="1"':""}>${esc(item.folderLabel)}</div>
+${showDate?`<div class="latest-date">🕒 ${esc(formatDate(item.updatedAt))}</div>`:""}
 </div></div>`;
 }
 function bindCards(root=document){
@@ -1476,7 +1480,7 @@ const item=itemMap.get(card.dataset.path);if(item)showDetails(item);
 function renderLatestSlider(){
 const slider=$("latestSlider");
 if(!latestItems.length){slider.innerHTML='<div class="latest-empty">No recent updates found yet.</div>';return;}
-slider.innerHTML=latestItems.slice(0,LATEST_SLIDER_LIMIT).map(item=>cardHTML(item,{isNew:true,keepFolder:true})).join("");
+slider.innerHTML=latestItems.slice(0,LATEST_SLIDER_LIMIT).map(item=>cardHTML(item,{isNew:true,showDate:true,keepFolder:true})).join("");
 bindCards(slider);
 }
 
@@ -1515,7 +1519,9 @@ return;
 
 wrap.innerHTML=folders.map(([folder,items],idx)=>{
 const sorted=[...items].sort((a,b)=>{
-if((b.updatedMs||0)!==(a.updatedMs||0))return (b.updatedMs||0)-(a.updatedMs||0);
+const da=Date.parse(a.updatedAt||0)||0;
+const db=Date.parse(b.updatedAt||0)||0;
+if(da!==db)return db-da;
 return a.name.localeCompare(b.name,undefined,{numeric:true});
 });
 const sliderId="folderSlider_"+idx;
@@ -1625,7 +1631,7 @@ $("content").innerHTML=`<div class="status">${viewMode==="watchlist"?"Your watch
 setupPosters();return;
 }
 $("content").innerHTML='<div class="poster-grid">'+pageItems.map(item=>cardHTML(item,{
-isNew:viewMode==="latest",keepFolder:viewMode==="latest"
+isNew:viewMode==="latest",showDate:viewMode==="latest",keepFolder:viewMode==="latest"
 })).join("")+'</div>';
 bindCards($("content"));renderPagination(totalPages);setupPosters();
 }
