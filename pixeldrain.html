@@ -44,9 +44,7 @@ header{
 .icon-btn:active{background:#2a2a2a}
 
 /* Search Bar */
-.search-wrap{
- background:#161616;padding:10px 14px;border-bottom:1px solid #262626;
-}
+.search-wrap{background:#161616;padding:10px 14px;border-bottom:1px solid #262626}
 .search-input{
  width:100%;padding:11px 14px;border-radius:8px;
  background:#242424;border:1px solid #383838;color:#fff;
@@ -165,6 +163,10 @@ header{
  font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;
  max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
+.b-rate{
+ background:#f6b817;color:#111;
+ font-size:10px;font-weight:800;padding:2px 6px;border-radius:3px;
+}
 .card-title{
  font-size:12.5px;line-height:1.32;font-weight:700;color:#fff;
  text-decoration:underline;text-underline-offset:2px;
@@ -189,7 +191,11 @@ header{
 .detail-poster img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:2}
 .detail-poster .ico{font-size:48px;opacity:.4}
 .detail-title{font-size:18px;line-height:1.4;text-align:center;margin-bottom:8px}
-.detail-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.detail-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.detail-plot{
+ color:#ccc;font-size:13px;line-height:1.5;text-align:center;
+ margin:0 auto 18px;max-width:520px;
+}
 .dl-label{
  font-size:13px;font-weight:800;color:var(--gold);
  text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;text-align:center;
@@ -291,8 +297,12 @@ footer{text-align:center;color:#666;padding:18px;font-size:11px;border-top:1px s
 <script>
 const JSON_URL = "https://raw.githubusercontent.com/Filmyduniya66/Thala66-Player/main/pixeldrain/pixeldrain.json";
 
-// Optional (bina key pan IMDb + iTunes + TVMaze + Wikipedia thi thumbnails aavse)
-const TMDB_API_KEY = "";
+/* StreamX API Endpoints (Primary + Backup) */
+const API_BASES = [
+ "https://api.streamx.qzz.io",
+ "https://streamx-api.pages.dev"
+];
+let activeBase = 0;
 
 // Optional Telegram Channel URL
 const TELEGRAM_URL = "";
@@ -343,6 +353,11 @@ function classify(name, item){
  return "Hollywood";
 }
 
+function isSeriesCategory(cat, title){
+ if(/series/i.test(cat)) return true;
+ return /\b(web series|season|episode|s0[1-9]|s[1-9]\d?)\b/i.test(title);
+}
+
 function getEntries(){
  return Object.entries(data).filter(([k, v]) =>
   k !== "_updated" && k !== "updated" && v && typeof v === "object"
@@ -381,7 +396,30 @@ function detectLangBadge(title, cat){
  return cat;
 }
 
-/* ================= AUTO THUMBNAIL ENGINE ================= */
+/* ================= STREAMX API + FALLBACK THUMBNAIL ENGINE ================= */
+
+async function api(path){
+ for(let i = 0; i < API_BASES.length; i++){
+  const idx = (activeBase + i) % API_BASES.length;
+  const base = API_BASES[idx];
+  try{
+   const ctrl = new AbortController();
+   const timer = setTimeout(() => ctrl.abort(), 6500);
+   const r = await fetch(base + path, { signal: ctrl.signal });
+   clearTimeout(timer);
+   if(r.ok){
+    activeBase = idx;
+    return await r.json();
+   }
+  }catch(e){}
+ }
+ return null;
+}
+
+function apiImage(id, kind = "poster", size = "medium", baseIdx = activeBase){
+ if(!id) return "";
+ return `${API_BASES[baseIdx]}/img/${kind}/${size}/${encodeURIComponent(id)}/img`;
+}
 
 function rawPosterUrl(item){
  let u = item.poster || item.poster_url || item.image || item.img || item.thumb || item.thumbnail || "";
@@ -392,7 +430,7 @@ function rawPosterUrl(item){
 }
 
 function proxiedPoster(raw){
- if(/media-amazon\.com|tmdb\.org|mzstatic\.com|tvmaze\.com|wikimedia\.org/i.test(raw)) return raw;
+ if(/streamx\.qzz\.io|streamx-api\.pages\.dev|media-amazon\.com|tmdb\.org|mzstatic\.com|tvmaze\.com|wikimedia\.org/i.test(raw)) return raw;
  return "https://wsrv.nl/?url=" + encodeURIComponent(raw) + "&w=450&output=webp";
 }
 
@@ -408,31 +446,91 @@ function parseTitle(raw){
  return { title, year };
 }
 
-// 1) IMDb JSONP (CORS-free, direct browser ma chale, Bollywood + South + Hollywood mate best)
+function extractStreamxHits(res){
+ if(!res) return [];
+ if(Array.isArray(res)) return res;
+ return res.results || res.metas || res.data || res.items || [];
+}
+
+function pickBestHit(hits, year){
+ if(!hits.length) return null;
+ if(year){
+  const byYear = hits.find(h => String(h.year || h.releaseInfo || h.release_date || "").includes(year));
+  if(byYear) return byYear;
+ }
+ return hits.find(h => h.id || h.imdb_id || h.poster || h.poster_path) || hits[0];
+}
+
+async function findStreamx(rawTitle, isSeries){
+ const { title, year } = parseTitle(rawTitle);
+ if(!title) return null;
+
+ const words = title.split(" ").filter(Boolean);
+ const queries = [title];
+ if(words.length > 1 && /^\d+$/.test(words[words.length - 1])){
+  queries.push(words.slice(0, -1).join(" "));
+ }
+ if(words.length > 2){
+  queries.push(words.slice(0, 2).join(" "));
+ }
+
+ const types = isSeries ? ["series", "movie"] : ["movie", "series"];
+ const seenQ = new Set();
+
+ for(const q of queries){
+  const qLow = q.toLowerCase();
+  if(seenQ.has(qLow)) continue;
+  seenQ.add(qLow);
+
+  for(const type of types){
+   const res = await api(`/search?q=${encodeURIComponent(q)}&type=${type}`);
+   const hits = extractStreamxHits(res);
+   const hit = pickBestHit(hits, year);
+   if(hit){
+    const id = hit.id || hit.imdb_id || hit.imdbId || "";
+    const direct =
+     (typeof hit.poster === "string" && /^https?:\/\//i.test(hit.poster) ? hit.poster : "") ||
+     (hit.poster_path ? `https://image.tmdb.org/t/p/w500${hit.poster_path}` : "");
+    const sxPrimary = id ? apiImage(id, "poster", "medium", activeBase) : "";
+    const sxBackup = id ? apiImage(id, "poster", "medium", (activeBase + 1) % API_BASES.length) : "";
+    const poster = sxPrimary || direct;
+    const fallback = (direct && direct !== poster) ? direct : sxBackup;
+    if(poster || id){
+     return {
+      id,
+      type: hit.type || type,
+      poster,
+      fallback,
+      rating: hit.imdbRating || hit.rating || hit.vote_average || "",
+      year: hit.year || hit.releaseInfo || (hit.release_date ? String(hit.release_date).slice(0,4) : "")
+     };
+    }
+   }
+  }
+ }
+ return null;
+}
+
+/* Backup Fallbacks if StreamX doesn't have a regional movie */
 function fetchImdbJsonp(query){
  return new Promise(resolve => {
   const slug = query.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"").slice(0,30);
   if(!slug) return resolve("");
   const cbName = "imdb$" + slug;
-  const first = slug[0];
   let done = false;
-
-  const finish = (url, scriptEl) => {
+  const finish = (url, el) => {
    if(done) return;
    done = true;
    try{ delete window[cbName]; }catch(e){ window[cbName] = undefined; }
-   if(scriptEl && scriptEl.parentNode) scriptEl.parentNode.removeChild(scriptEl);
+   if(el && el.parentNode) el.parentNode.removeChild(el);
    resolve(url || "");
   };
-
   const script = document.createElement("script");
-  const timer = setTimeout(() => finish("", script), 5000);
-
+  const timer = setTimeout(() => finish("", script), 4500);
   window[cbName] = function(res){
    clearTimeout(timer);
    let found = "";
-   const list = (res && res.d) || [];
-   for(const item of list){
+   for(const item of ((res && res.d) || [])){
     const img = item && item.i && item.i[0];
     if(img && typeof img === "string"){
      found = img.replace(/\._V1_.*\.jpg$/i, "._V1_UX450_.jpg");
@@ -441,54 +539,26 @@ function fetchImdbJsonp(query){
    }
    finish(found, script);
   };
-
-  script.onerror = () => {
-   clearTimeout(timer);
-   finish("", script);
-  };
-  script.src = `https://sg.media-imdb.com/suggests/${first}/${slug}.json`;
+  script.onerror = () => { clearTimeout(timer); finish("", script); };
+  script.src = `https://sg.media-imdb.com/suggests/${slug[0]}/${slug}.json`;
   document.head.appendChild(script);
  });
 }
 
-// 2) TMDB (optional)
-async function fetchTmdb(q){
- if(!TMDB_API_KEY) return "";
- try{
-  const r = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`);
-  const j = await r.json();
-  const hit = (j.results || []).find(x => x.poster_path);
-  return hit ? `https://image.tmdb.org/t/p/w500${hit.poster_path}` : "";
- }catch(e){ return ""; }
-}
-
-// 3) iTunes Movies API
 async function fetchItunes(q){
  try{
-  const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=movie&limit=3`);
+  const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=movie&limit=2`);
   const j = await r.json();
   const hit = (j.results || []).find(x => x.artworkUrl100);
   return hit ? hit.artworkUrl100.replace(/100x100bb/i,"500x750bb") : "";
  }catch(e){ return ""; }
 }
 
-// 4) TVMaze API (Series)
-async function fetchTvmaze(q){
- try{
-  const r = await fetch(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(q)}`);
-  if(!r.ok) return "";
-  const j = await r.json();
-  return (j.image && (j.image.medium || j.image.original)) || "";
- }catch(e){ return ""; }
-}
-
-// 5) Wikipedia PageImages API (Indian/Regional movies mate strong fallback)
 async function fetchWiki(q, year){
- const queries = year ? [`${q} ${year} film`, `${q} film`] : [`${q} film`, q];
- for(const term of queries){
+ const terms = year ? [`${q} ${year} film`, `${q} film`] : [`${q} film`, q];
+ for(const term of terms){
   try{
-   const url = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(term)}&gsrlimit=3&prop=pageimages&pithumbsize=450&format=json&origin=*`;
-   const r = await fetch(url);
+   const r = await fetch(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(term)}&gsrlimit=2&prop=pageimages&pithumbsize=450&format=json&origin=*`);
    const j = await r.json();
    const pages = j && j.query && j.query.pages ? Object.values(j.query.pages) : [];
    for(const p of pages){
@@ -500,102 +570,86 @@ async function fetchWiki(q, year){
  return "";
 }
 
-// Deduplicated poster resolver with cache
 const inFlight = new Map();
 
-function resolvePoster(rawTitle){
+function resolveMedia(rawTitle, isSeries){
  const { title, year } = parseTitle(rawTitle);
- if(!title) return Promise.resolve("");
+ if(!title) return Promise.resolve(null);
 
- const normKey = (title + " " + year).trim().toLowerCase();
- const cacheKey = "fd66_thumb_v4_" + normKey;
+ const normKey = `${isSeries ? "s" : "m"}_${title}_${year}`.toLowerCase();
+ const cacheKey = "fd66_sx_v1_" + normKey;
 
  try{
   const cached = localStorage.getItem(cacheKey);
-  if(cached) return Promise.resolve(cached);
+  if(cached) return Promise.resolve(JSON.parse(cached));
  }catch(e){}
 
  if(inFlight.has(normKey)) return inFlight.get(normKey);
 
  const promise = (async () => {
-  let url = "";
-  const words = title.split(" ").filter(Boolean);
+  // 1) StreamX API (Primary)
+  let info = await findStreamx(rawTitle, isSeries);
 
-  // Clean tries for IMDb
-  const tries = [];
-  if(year) tries.push(`${title} ${year}`);
-  tries.push(title);
-  if(words.length > 1 && /^\d+$/.test(words[words.length - 1])){
-   tries.push(words.slice(0, -1).join(" "));
-  }
-  if(words.length > 2){
-   tries.push(words.slice(0, 2).join(" "));
-  }
-
-  // 1) TMDB if key provided
-  if(TMDB_API_KEY){
-   url = await fetchTmdb(title);
-  }
-
-  // 2) IMDb JSONP
-  if(!url){
-   const seen = new Set();
-   for(const q of tries){
-    const k = q.toLowerCase();
-    if(seen.has(k)) continue;
-    seen.add(k);
-    url = await fetchImdbJsonp(q);
-    if(url) break;
+  // 2) Fallbacks if StreamX has no match
+  if(!info || !info.poster){
+   let fbUrl = await fetchImdbJsonp(year ? `${title} ${year}` : title);
+   if(!fbUrl) fbUrl = await fetchImdbJsonp(title);
+   if(!fbUrl) fbUrl = await fetchItunes(title);
+   if(!fbUrl) fbUrl = await fetchWiki(title, year);
+   if(fbUrl){
+    info = Object.assign({ id:"", type: isSeries ? "series" : "movie", fallback:"" }, info || {}, { poster: fbUrl });
    }
   }
 
-  // 3) iTunes
-  if(!url) url = await fetchItunes(title);
-
-  // 4) TVMaze
-  if(!url) url = await fetchTvmaze(title);
-
-  // 5) Wikipedia
-  if(!url) url = await fetchWiki(title, year);
-
-  if(url){
-   try{ localStorage.setItem(cacheKey, url); }catch(e){}
+  if(info && (info.poster || info.id)){
+   try{ localStorage.setItem(cacheKey, JSON.stringify(info)); }catch(e){}
   }
   inFlight.delete(normKey);
-  return url;
+  return info;
  })();
 
  inFlight.set(normKey, promise);
  return promise;
 }
 
-function attachImgToBox(box, url){
- if(!box || !url || box.querySelector("img")) return;
+function attachImgToBox(box, primary, fallback){
+ if(!box || !primary || box.querySelector("img")) return;
  const img = document.createElement("img");
- img.src = url;
+ img.src = primary;
+ if(fallback && fallback !== primary) img.dataset.fb = fallback;
  img.loading = "lazy";
  img.referrerPolicy = "no-referrer";
- img.onerror = () => img.remove();
+ img.onerror = () => {
+  if(img.dataset.fb){
+   const next = img.dataset.fb;
+   delete img.dataset.fb;
+   img.src = next;
+  } else {
+   img.remove();
+  }
+ };
  box.appendChild(img);
 }
 
-// Concurrency queue (ek sathe 4 posters fetch thase jethi browser smooth chale)
+/* Concurrency Queue (ek sathe 5 requests jethi smooth load thay) */
 const fetchQueue = [];
 let activeFetches = 0;
 
-function queuePoster(box, title){
+function queuePoster(box, title, isSeries){
  if(!box || !title || box.dataset.posterQueued) return;
  box.dataset.posterQueued = "1";
- fetchQueue.push({ box, title });
+ fetchQueue.push({ box, title, isSeries });
  drainQueue();
 }
 
 function drainQueue(){
- while(activeFetches < 4 && fetchQueue.length){
+ while(activeFetches < 5 && fetchQueue.length){
   const job = fetchQueue.shift();
   activeFetches++;
-  resolvePoster(job.title).then(url => {
-   if(url) attachImgToBox(job.box, url);
+  resolveMedia(job.title, job.isSeries).then(info => {
+   if(info && info.poster){
+    attachImgToBox(job.box, info.poster, info.fallback);
+   }
   }).finally(() => {
    activeFetches--;
    drainQueue();
@@ -606,6 +660,7 @@ function drainQueue(){
 let posterObserver = null;
 function initPosterObserver(){
  if(posterObserver) posterObserver.disconnect();
+ const boxes = document.querySelectorAll("[data-auto-poster]");
  if("IntersectionObserver" in window){
   posterObserver = new IntersectionObserver(entries => {
    entries.forEach(entry => {
@@ -613,18 +668,18 @@ function initPosterObserver(){
      const box = entry.target;
      posterObserver.unobserve(box);
      if(!box.querySelector("img")){
-      queuePoster(box, box.dataset.autoPoster);
+      queuePoster(box, box.dataset.autoPoster, box.dataset.isSeries === "1");
      }
     }
    });
-  }, { rootMargin: "250px" });
+  }, { rootMargin: "300px" });
 
-  document.querySelectorAll("[data-auto-poster]").forEach(box => {
+  boxes.forEach(box => {
    if(!box.querySelector("img")) posterObserver.observe(box);
   });
  } else {
-  document.querySelectorAll("[data-auto-poster]").forEach(box => {
-   if(!box.querySelector("img")) queuePoster(box, box.dataset.autoPoster);
+  boxes.forEach(box => {
+   if(!box.querySelector("img")) queuePoster(box, box.dataset.autoPoster, box.dataset.isSeries === "1");
   });
  }
 }
@@ -637,17 +692,18 @@ function imgFallback(img){
   return;
  }
  const title = img.dataset.title || "";
+ const isSeries = img.dataset.series === "1";
  img.remove();
  if(title && box){
   delete box.dataset.posterQueued;
-  queuePoster(box, title);
+  queuePoster(box, title, isSeries);
  }
 }
 
-function posterImgHtml(item, title){
+function posterImgHtml(item, title, isSeries){
  const raw = rawPosterUrl(item);
  if(!raw) return "";
- return `<img src="${safe(proxiedPoster(raw))}" data-raw="${safe(raw)}" data-title="${safe(title)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)">`;
+ return `<img src="${safe(proxiedPoster(raw))}" data-raw="${safe(raw)}" data-title="${safe(title)}" data-series="${isSeries ? "1" : "0"}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)">`;
 }
 
 /* ================= UI LOGIC ================= */
@@ -712,11 +768,13 @@ function renderTrending(){
  const entries = getEntries().slice(0, 10);
  document.getElementById("trendingRow").innerHTML = entries.map(([name, item]) => {
   const title = item.title || name;
+  const cat = classify(name, item);
+  const isSeries = isSeriesCategory(cat, title);
   const parsed = parseTitle(title).title || title;
   const link = `?movie=${encodeURIComponent(name)}&cat=${encodeURIComponent(activeCat)}`;
-  return `<a class="trend-card" href="${safe(link)}" data-auto-poster="${safe(title)}">
+  return `<a class="trend-card" href="${safe(link)}" data-auto-poster="${safe(title)}" data-is-series="${isSeries ? "1" : "0"}">
    <div class="trend-fallback"><span>🎬</span>${safe(parsed)}</div>
-   ${posterImgHtml(item, title)}
+   ${posterImgHtml(item, title, isSeries)}
   </a>`;
  }).join("");
 }
@@ -736,15 +794,16 @@ function renderGrid(){
  document.getElementById("movieGrid").innerHTML = list.map(([name, item]) => {
   const title = item.title || name;
   const cat = classify(name, item);
+  const isSeries = isSeriesCategory(cat, title);
   const qualities = getQualities(item);
   const qBadge = detectQualityBadge(title, qualities);
   const lBadge = detectLangBadge(title, cat);
   const link = `?movie=${encodeURIComponent(name)}&cat=${encodeURIComponent(activeCat)}`;
 
   return `<a class="card" href="${safe(link)}">
-   <div class="card-poster" data-auto-poster="${safe(title)}">
+   <div class="card-poster" data-auto-poster="${safe(title)}" data-is-series="${isSeries ? "1" : "0"}">
     <span class="ico">🎬</span>
-    ${posterImgHtml(item, title)}
+    ${posterImgHtml(item, title, isSeries)}
    </div>
    <div class="card-overlay">
     <div class="badges">
@@ -760,7 +819,7 @@ function renderGrid(){
  initPosterObserver();
 }
 
-function renderDetail(movieKey, cat){
+async function renderDetail(movieKey, cat){
  document.getElementById("homeView").classList.add("hidden");
  document.getElementById("detailView").classList.remove("hidden");
 
@@ -775,6 +834,7 @@ function renderDetail(movieKey, cat){
 
  const title = item.title || movieKey;
  const realCat = classify(movieKey, item);
+ const isSeries = isSeriesCategory(realCat, title);
  const qualities = getQualities(item);
  const qBadge = detectQualityBadge(title, qualities);
  const lBadge = detectLangBadge(title, realCat);
@@ -788,24 +848,46 @@ function renderDetail(movieKey, cat){
 
  document.getElementById("detailContent").innerHTML = `
   <div class="detail-card">
-   <div class="detail-poster" data-auto-poster="${safe(title)}">
+   <div class="detail-poster" id="detailPosterBox">
     <span class="ico">🎬</span>
-    ${posterImgHtml(item, title)}
+    ${posterImgHtml(item, title, isSeries)}
    </div>
    <h1 class="detail-title">${safe(title)}</h1>
-   <div class="detail-badges">
+   <div class="detail-badges" id="detailBadges">
     <span class="b-q">${safe(qBadge)}</span>
     <span class="b-lang">${safe(lBadge)}</span>
     <span class="b-lang" style="background:#333">${safe(realCat)}</span>
    </div>
+   <p class="detail-plot hidden" id="detailPlot"></p>
    <div class="dl-label">Download Links</div>
    <div class="dl-list">${dlHtml}</div>
   </div>
  `;
 
- const detailBox = document.querySelector(".detail-poster");
- if(detailBox && !detailBox.querySelector("img")){
-  queuePoster(detailBox, title);
+ // StreamX API parthi Poster + Rating + Plot load karo
+ const info = await resolveMedia(title, isSeries);
+ const box = document.getElementById("detailPosterBox");
+ if(info && info.poster && box && !box.querySelector("img")){
+  attachImgToBox(box, info.poster, info.fallback);
+ }
+
+ if(info && info.id){
+  const metaRes = await api(`/meta/${info.type}/${encodeURIComponent(info.id)}`);
+  const meta = (metaRes && (metaRes.meta || metaRes)) || null;
+  const rating = (meta && (meta.imdbRating || meta.rating || meta.vote_average)) || info.rating;
+  const plot = meta && (meta.description || meta.overview || meta.plot);
+
+  if(rating){
+   const b = document.getElementById("detailBadges");
+   if(b) b.insertAdjacentHTML("beforeend", `<span class="b-rate">★ ${safe(String(rating).slice(0,3))}</span>`);
+  }
+  if(plot){
+   const p = document.getElementById("detailPlot");
+   if(p){
+    p.textContent = plot;
+    p.classList.remove("hidden");
+   }
+  }
  }
 }
 
