@@ -4,300 +4,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FILMYDUNIYA66 - Pixeldrain</title>
-
+<title>FILMYDUNIYA66</title>
 <style>
-:root {
-  --bg:#080d18;
-  --card:#121c2d;
-  --text:#fff;
-  --muted:#9baac0;
-  --blue:#1677ff;
-  --border:#26364d;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-header {
-  padding:22px 15px;
-  background:#101a2c;
-  border-bottom:1px solid var(--border);
-  text-align:center;
-}
-header h2 {margin:0;color:#42a5ff}
-header p {color:var(--muted);font-size:13px}
-.container {
-  max-width:850px;
-  margin:auto;
-  padding:15px;
-}
-.search {
-  display:flex;
-  gap:8px;
-  margin:15px 0;
-}
-input {
-  width:100%;
-  padding:14px;
-  border-radius:10px;
-  border:1px solid var(--border);
-  background:#111b2b;
-  color:white;
-  outline:none;
-}
-button {
-  border:0;
-  border-radius:9px;
-  padding:12px 16px;
-  background:var(--blue);
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-}
-.stats {
-  display:flex;
-  justify-content:space-between;
-  color:var(--muted);
-  font-size:13px;
-  padding:10px 2px;
-}
-.movie {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:12px;
-  margin:12px 0;
-  overflow:hidden;
-}
-.movie-head {
-  padding:16px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  cursor:pointer;
-}
-.movie-name {
-  font-weight:bold;
-  overflow-wrap:anywhere;
-}
-.count {
-  color:#65b5ff;
-  font-size:12px;
-  white-space:nowrap;
-}
-.qualities {
-  display:none;
-  border-top:1px solid var(--border);
-  padding:12px;
-}
-.movie.open .qualities {display:block}
-.quality {
-  background:#0b1423;
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:12px;
-  margin:9px 0;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-.quality-name {
-  font-weight:bold;
-  font-size:14px;
-  overflow-wrap:anywhere;
-}
-.download {
-  text-decoration:none;
-  background:#087d50;
-  color:white;
-  padding:10px 13px;
-  border-radius:8px;
-  font-size:13px;
-  font-weight:bold;
-  white-space:nowrap;
-}
-.empty {
-  text-align:center;
-  color:var(--muted);
-  padding:35px 10px;
-}
-.footer {
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:12px;
-}
+:root{--bg:#080b12;--card:#151b28;--gold:#f5c451;--muted:#9ba6b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+header{padding:20px 15px;background:linear-gradient(120deg,#171c2a,#080b12);border-bottom:1px solid #303746}
+.logo{font-size:24px;font-weight:900;color:var(--gold)}
+.sub{font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:2px}
+main{padding:15px;max-width:1100px;margin:auto}
+.search{width:100%;padding:14px;background:#151b28;border:1px solid #303746;border-radius:12px;color:white;font-size:15px;outline:none;margin-bottom:18px}
+h2{font-size:19px;margin:20px 0 12px}
+.folders{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.folder{background:linear-gradient(140deg,#202b40,#111722);padding:17px 12px;border-radius:13px;border:1px solid #303b50;cursor:pointer;min-height:95px}
+.folder b{display:block;font-size:15px;margin-top:9px}
+.folder small{color:var(--muted);font-size:11px}
+.folder .ico{font-size:25px}
+.folder.active{border-color:var(--gold);background:#29251b}
+.sectionhead{display:flex;justify-content:space-between;align-items:center}
+.back{background:#252e40;color:white;border:0;padding:9px 13px;border-radius:8px}
+.movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.movie{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid #273044}
+.poster{height:190px;background:linear-gradient(145deg,#29354b,#101622);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;position:relative}
+.poster img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.poster span{font-size:35px;opacity:.5}
+.movieinfo{padding:11px}
+.movieinfo b{font-size:13px;line-height:1.4;display:block}
+.movieinfo small{color:var(--muted);font-size:11px}
+.quality{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.quality a{background:var(--gold);color:#151515;text-decoration:none;padding:8px 9px;border-radius:7px;font-size:11px;font-weight:bold}
+.empty{text-align:center;color:var(--muted);padding:35px 10px}
+.hidden{display:none!important}
+footer{text-align:center;color:#677386;padding:25px;font-size:11px}
+@media(min-width:650px){.folders{grid-template-columns:repeat(3,1fr)}.movies{grid-template-columns:repeat(4,1fr)}.poster{height:230px}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <h2>🔥 FILMYDUNIYA66</h2>
-  <p>PIXELDRAIN MOVIES COLLECTION</p>
+ <div class="logo">🔥 FILMYDUNIYA66</div>
+ <div class="sub">MOVIES • SERIES • ENTERTAINMENT</div>
 </header>
-
-<div class="container">
-
-  <div class="search">
-    <input id="search" placeholder="🔍 Search Movies..." oninput="render()">
-    <button onclick="loadData()">↻</button>
+<main>
+ <input class="search" id="search" placeholder="🔍 Search movies or series..." oninput="render()">
+ <section id="home">
+  <h2>📁 Browse Collections</h2>
+  <div class="folders" id="folders"></div>
+ </section>
+ <section id="listing" class="hidden">
+  <div class="sectionhead">
+   <h2 id="heading">Movies</h2>
+   <button class="back" onclick="goHome()">← Folders</button>
   </div>
-
-  <div class="stats">
-    <span id="total">Loading...</span>
-    <span id="status">Connecting...</span>
-  </div>
-
-  <div id="movies">
-    <div class="empty">Loading Movies...</div>
-  </div>
-
-</div>
-
-<div class="footer">
-  FILMYDUNIYA66 • Powered by GitHub JSON
-</div>
+  <div class="movies" id="movies"></div>
+ </section>
+ <div id="status" class="empty">Loading collection...</div>
+</main>
+<footer>© FILMYDUNIYA66 • Powered by Thala66</footer>
 
 <script>
 const JSON_URL =
 "https://raw.githubusercontent.com/Filmyduniya66/Thala66-Player/main/pixeldrain/pixeldrain.json";
 
-let database = {};
+const categories = [
+ {id:"Bollywood",icon:"🎬",desc:"Hindi Movies"},
+ {id:"South",icon:"🔥",desc:"Tamil • Telugu • Malayalam • Kannada"},
+ {id:"Hollywood",icon:"🌎",desc:"English Movies"},
+ {id:"Bollywood Series",icon:"📺",desc:"Hindi Web Series"},
+ {id:"Hollywood Series",icon:"🍿",desc:"English Web Series"},
+ {id:"MCU",icon:"🦸",desc:"Marvel Movies & Series"}
+];
 
-async function loadData() {
-  const status = document.getElementById("status");
-  status.textContent = "Updating...";
+let data={};
+let selected="";
 
-  try {
-    const url = JSON_URL + "?t=" + Date.now();
+function classify(name,item){
+ const s=(name+" "+(item?.category||"")).toLowerCase();
 
-    const response = await fetch(url, {
-      cache: "no-store"
-    });
+ // Explicit category in JSON takes priority
+ if(item && typeof item==="object" && item.category){
+  const c=item.category.toLowerCase();
+  if(c.includes("mcu")||c.includes("marvel"))return "MCU";
+  if(c.includes("hollywood")&&c.includes("series"))return "Hollywood Series";
+  if(c.includes("bollywood")&&c.includes("series"))return "Bollywood Series";
+  if(c.includes("south"))return "South";
+  if(c.includes("hollywood"))return "Hollywood";
+  if(c.includes("bollywood"))return "Bollywood";
+ }
 
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
+ if(/\b(mcu|marvel|avengers|iron man|spider.man|thor|deadpool|captain america|guardians of the galaxy)\b/.test(s))return "MCU";
 
-    const data = await response.json();
+ if(/\b(web series|season|episode|s0[1-9]|season [0-9]|stranger things|breaking bad|money heist|game of thrones|the boys|wednesday|dark series)\b/.test(s)){
+  if(/\b(hindi|indian|panchayat|mirzapur|sacred games|family man|farzi|asur|scam|delhi crime)\b/.test(s))return "Bollywood Series";
+  return "Hollywood Series";
+ }
 
-    if (!data || typeof data !== "object" || Array.isArray(data)) {
-      throw new Error("Invalid JSON format");
-    }
+ if(/\b(tamil|telugu|malayalam|kannada|south|kollywood|tollywood|mollywood|sandalwood)\b/.test(s))return "South";
 
-    database = data;
+ if(/\b(hindi|bollywood|india|indian)\b/.test(s))return "Bollywood";
 
-    status.textContent = "● LIVE";
-    status.style.color = "#36d98b";
-
-    render();
-
-  } catch (error) {
-    status.textContent = "Connection Error";
-    status.style.color = "#ff5555";
-
-    document.getElementById("movies").innerHTML =
-      '<div class="empty">Unable to load JSON.<br>' +
-      'Please check your GitHub JSON URL.</div>';
-
-    console.error(error);
-  }
+ return "Hollywood";
 }
 
-function render() {
-  const container = document.getElementById("movies");
-  const query = document.getElementById("search").value
-    .toLowerCase().trim();
-
-  container.innerHTML = "";
-
-  const entries = Object.entries(database).filter(([name]) =>
-    name.toLowerCase().includes(query)
-  );
-
-  document.getElementById("total").textContent =
-    entries.length + " Movies";
-
-  if (!entries.length) {
-    container.innerHTML =
-      '<div class="empty">No Movies Found</div>';
-    return;
-  }
-
-  entries.sort((a,b) => a[0].localeCompare(b[0]));
-
-  entries.forEach(([name, qualities]) => {
-    if (!qualities || typeof qualities !== "object") return;
-
-    const links = Object.entries(qualities).filter(
-      ([quality, link]) =>
-        typeof link === "string" &&
-        /^https?:\/\/(?:www\.)?pixeldrain\.(?:com|dev)\/(?:u|l)\/[\w-]+/i.test(link)
-    );
-
-    if (!links.length) return;
-
-    const card = document.createElement("div");
-    card.className = "movie";
-
-    const head = document.createElement("div");
-    head.className = "movie-head";
-
-    const title = document.createElement("div");
-    title.className = "movie-name";
-    title.textContent = "📁 " + name;
-
-    const count = document.createElement("span");
-    count.className = "count";
-    count.textContent = links.length + " Downloads ▼";
-
-    head.append(title, count);
-
-    const qualityBox = document.createElement("div");
-    qualityBox.className = "qualities";
-
-    links.forEach(([quality, link]) => {
-      const row = document.createElement("div");
-      row.className = "quality";
-
-      const label = document.createElement("span");
-      label.className = "quality-name";
-      label.textContent = "🎬 " + quality;
-
-      const btn = document.createElement("a");
-      btn.className = "download";
-      btn.href = link;
-      btn.target = "_blank";
-      btn.rel = "noopener noreferrer";
-      btn.textContent = "⬇ Download";
-
-      row.append(label, btn);
-      qualityBox.appendChild(row);
-    });
-
-    head.onclick = () => {
-      card.classList.toggle("open");
-      count.textContent =
-        links.length + (card.classList.contains("open")
-          ? " Downloads ▲"
-          : " Downloads ▼");
-    };
-
-    card.append(head, qualityBox);
-    container.appendChild(card);
-  });
+function getEntries(){
+ return Object.entries(data).filter(([k,v])=>
+  k!=="_updated" && k!=="updated" && v && typeof v==="object"
+ );
 }
 
-// Auto refresh every 5 minutes
-loadData();
-setInterval(loadData, 5 * 60 * 1000);
+function getQualities(item){
+ let obj=item;
+ if(item.downloads && typeof item.downloads==="object")obj=item.downloads;
+ return Object.entries(obj).filter(([k,v])=>
+  typeof v==="string" && /^https?:\/\//i.test(v) &&
+  !["poster","category","year","title"].includes(k.toLowerCase())
+ );
+}
+
+function posterUrl(item){
+ return item.poster || item.poster_url || "";
+}
+
+function renderFolders(){
+ const el=document.getElementById("folders");
+ el.innerHTML=categories.map(c=>{
+  const count=getEntries().filter(([n,v])=>classify(n,v)===c.id).length;
+  return `<div class="folder" onclick="openFolder('${c.id}')">
+   <div class="ico">${c.icon}</div>
+   <b>${c.id}</b><small>${c.desc} • ${count} titles</small>
+  </div>`;
+ }).join("");
+}
+
+function openFolder(id){
+ selected=id;
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("listing").classList.remove("hidden");
+ document.getElementById("heading").textContent=id;
+ document.getElementById("search").value="";
+ render();
+}
+
+function goHome(){
+ selected="";
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("listing").classList.add("hidden");
+ document.getElementById("search").value="";
+ renderFolders();
+ document.getElementById("status").textContent="";
+}
+
+function render(){
+ if(!selected)return;
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=getEntries().filter(([name,item])=>
+  classify(name,item)===selected && name.toLowerCase().includes(q)
+ );
+ document.getElementById("movies").innerHTML=list.map(([name,item])=>{
+  const qualities=getQualities(item);
+  const poster=posterUrl(item);
+  const title=item.title||name;
+  const links=qualities.map(([quality,url])=>
+   `<a href="${safe(url)}" target="_blank" rel="noopener">⬇ ${safe(quality)}</a>`
+  ).join("");
+  return `<article class="movie">
+   <div class="poster">
+    <span>🎬</span>
+    ${poster?`<img src="${safe(poster)}" loading="lazy" onerror="this.remove()">`:""}
+   </div>
+   <div class="movieinfo">
+    <b>${safe(title)}</b>
+    <small>${safe(item.year||"FILMYDUNIYA66")}</small>
+    <div class="quality">${links||"<small>No download links</small>"}</div>
+   </div>
+  </article>`;
+ }).join("");
+ document.getElementById("status").textContent=list.length?"": "No movies found in this folder.";
+}
+
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+async function load(){
+ try{
+  const r=await fetch(JSON_URL+"?t="+Date.now());
+  if(!r.ok)throw new Error("JSON HTTP "+r.status);
+  data=await r.json();
+  renderFolders();
+  document.getElementById("status").textContent="";
+ }catch(e){
+  document.getElementById("status").textContent="JSON load error. Check GitHub JSON file.";
+ }
+}
+load();
 </script>
-
 </body>
 </html>
