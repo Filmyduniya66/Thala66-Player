@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FILMYDUNIYA66 - Pixeldrain</title>
+
+<style>
+:root {
+  --bg:#080d18;
+  --card:#121c2d;
+  --text:#fff;
+  --muted:#9baac0;
+  --blue:#1677ff;
+  --border:#26364d;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:22px 15px;
+  background:#101a2c;
+  border-bottom:1px solid var(--border);
+  text-align:center;
+}
+header h2 {margin:0;color:#42a5ff}
+header p {color:var(--muted);font-size:13px}
+.container {
+  max-width:850px;
+  margin:auto;
+  padding:15px;
+}
+.search {
+  display:flex;
+  gap:8px;
+  margin:15px 0;
+}
+input {
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#111b2b;
+  color:white;
+  outline:none;
+}
+button {
+  border:0;
+  border-radius:9px;
+  padding:12px 16px;
+  background:var(--blue);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+.stats {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:13px;
+  padding:10px 2px;
+}
+.movie {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin:12px 0;
+  overflow:hidden;
+}
+.movie-head {
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+}
+.movie-name {
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+.count {
+  color:#65b5ff;
+  font-size:12px;
+  white-space:nowrap;
+}
+.qualities {
+  display:none;
+  border-top:1px solid var(--border);
+  padding:12px;
+}
+.movie.open .qualities {display:block}
+.quality {
+  background:#0b1423;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:12px;
+  margin:9px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.quality-name {
+  font-weight:bold;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+.download {
+  text-decoration:none;
+  background:#087d50;
+  color:white;
+  padding:10px 13px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:bold;
+  white-space:nowrap;
+}
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:35px 10px;
+}
+.footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🔥 FILMYDUNIYA66</h2>
+  <p>PIXELDRAIN MOVIES COLLECTION</p>
+</header>
+
+<div class="container">
+
+  <div class="search">
+    <input id="search" placeholder="🔍 Search Movies..." oninput="render()">
+    <button onclick="loadData()">↻</button>
+  </div>
+
+  <div class="stats">
+    <span id="total">Loading...</span>
+    <span id="status">Connecting...</span>
+  </div>
+
+  <div id="movies">
+    <div class="empty">Loading Movies...</div>
+  </div>
+
+</div>
+
+<div class="footer">
+  FILMYDUNIYA66 • Powered by GitHub JSON
+</div>
+
+<script>
+const JSON_URL =
+"https://raw.githubusercontent.com/Filmyduniya66/Thala66-Player/main/pixeldrain/pixeldrain.json";
+
+let database = {};
+
+async function loadData() {
+  const status = document.getElementById("status");
+  status.textContent = "Updating...";
+
+  try {
+    const url = JSON_URL + "?t=" + Date.now();
+
+    const response = await fetch(url, {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      throw new Error("Invalid JSON format");
+    }
+
+    database = data;
+
+    status.textContent = "● LIVE";
+    status.style.color = "#36d98b";
+
+    render();
+
+  } catch (error) {
+    status.textContent = "Connection Error";
+    status.style.color = "#ff5555";
+
+    document.getElementById("movies").innerHTML =
+      '<div class="empty">Unable to load JSON.<br>' +
+      'Please check your GitHub JSON URL.</div>';
+
+    console.error(error);
+  }
+}
+
+function render() {
+  const container = document.getElementById("movies");
+  const query = document.getElementById("search").value
+    .toLowerCase().trim();
+
+  container.innerHTML = "";
+
+  const entries = Object.entries(database).filter(([name]) =>
+    name.toLowerCase().includes(query)
+  );
+
+  document.getElementById("total").textContent =
+    entries.length + " Movies";
+
+  if (!entries.length) {
+    container.innerHTML =
+      '<div class="empty">No Movies Found</div>';
+    return;
+  }
+
+  entries.sort((a,b) => a[0].localeCompare(b[0]));
+
+  entries.forEach(([name, qualities]) => {
+    if (!qualities || typeof qualities !== "object") return;
+
+    const links = Object.entries(qualities).filter(
+      ([quality, link]) =>
+        typeof link === "string" &&
+        /^https?:\/\/(?:www\.)?pixeldrain\.(?:com|dev)\/(?:u|l)\/[\w-]+/i.test(link)
+    );
+
+    if (!links.length) return;
+
+    const card = document.createElement("div");
+    card.className = "movie";
+
+    const head = document.createElement("div");
+    head.className = "movie-head";
+
+    const title = document.createElement("div");
+    title.className = "movie-name";
+    title.textContent = "📁 " + name;
+
+    const count = document.createElement("span");
+    count.className = "count";
+    count.textContent = links.length + " Downloads ▼";
+
+    head.append(title, count);
+
+    const qualityBox = document.createElement("div");
+    qualityBox.className = "qualities";
+
+    links.forEach(([quality, link]) => {
+      const row = document.createElement("div");
+      row.className = "quality";
+
+      const label = document.createElement("span");
+      label.className = "quality-name";
+      label.textContent = "🎬 " + quality;
+
+      const btn = document.createElement("a");
+      btn.className = "download";
+      btn.href = link;
+      btn.target = "_blank";
+      btn.rel = "noopener noreferrer";
+      btn.textContent = "⬇ Download";
+
+      row.append(label, btn);
+      qualityBox.appendChild(row);
+    });
+
+    head.onclick = () => {
+      card.classList.toggle("open");
+      count.textContent =
+        links.length + (card.classList.contains("open")
+          ? " Downloads ▲"
+          : " Downloads ▼");
+    };
+
+    card.append(head, qualityBox);
+    container.appendChild(card);
+  });
+}
+
+// Auto refresh every 5 minutes
+loadData();
+setInterval(loadData, 5 * 60 * 1000);
+</script>
+
+</body>
+</html>
