@@ -662,22 +662,6 @@
     "industry": "Hollywood"
   },
   {
-    "id": "tt47656914",
-    "title": "Killer",
-    "year": null,
-    "type": "movie",
-    "genres": [],
-    "languages": [
-      "Hindi",
-      "Tamil",
-      "Telugu",
-      "Malayalam",
-      "Kannada"
-    ],
-    "poster": "",
-    "industry": "Hollywood"
-  },
-  {
     "id": "tt32338669",
     "title": "Mutiny",
     "year": 2026,
@@ -4355,6 +4339,142 @@
       "Hindi"
     ],
     "poster": "https://image.tmdb.org/t/p/w342/hwRdDFIhaEmpRgoki805YvyyjZf.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0241527",
+    "title": "Harry Potter and the Sorcerer's Stone",
+    "year": 2001,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0295297",
+    "title": "Harry Potter and the Chamber of Secrets",
+    "year": 2002,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0304141",
+    "title": "Harry Potter and the Prisoner of Azkaban",
+    "year": 2004,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0330373",
+    "title": "Harry Potter and the Goblet of Fire",
+    "year": 2005,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0373889",
+    "title": "Harry Potter and the Order of the Phoenix",
+    "year": 2007,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0417741",
+    "title": "Harry Potter and the Half-Blood Prince",
+    "year": 2009,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0926084",
+    "title": "Harry Potter and the Deathly Hallows: Part 1",
+    "year": 2010,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1201607",
+    "title": "Harry Potter and the Deathly Hallows: Part 2",
+    "year": 2011,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "",
     "industry": "Hollywood"
   }
 ]
