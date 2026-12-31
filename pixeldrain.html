@@ -12,7 +12,6 @@
  --strip:#222222;
  --card:#1b1b1b;
  --gold:#f6b817;
- --gold2:#ff9800;
  --red:#d93025;
  --teal:#19877a;
  --text:#ffffff;
@@ -56,9 +55,7 @@ header{
 .search-input:focus{border-color:var(--gold)}
 
 /* Side Menu Drawer */
-.drawer-bg{
- position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;
-}
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200}
 .drawer{
  position:fixed;top:0;right:0;bottom:0;width:255px;
  background:#181818;z-index:201;padding:16px;
@@ -118,7 +115,7 @@ header{
  scroll-snap-align:start;border:1px solid #2e2e2e;
  display:flex;align-items:center;justify-content:center;
 }
-.trend-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.trend-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:2}
 .trend-fallback{
  position:relative;z-index:1;text-align:center;padding:8px;
  font-size:12px;font-weight:bold;color:#ccc;
@@ -144,12 +141,12 @@ header{
  display:flex;align-items:center;justify-content:center;
 }
 .card-poster img{
- width:100%;height:100%;object-fit:cover;position:absolute;inset:0;
+ width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:1;
 }
-.card-poster .ico{font-size:38px;opacity:.4}
+.card-poster .ico{font-size:38px;opacity:.35}
 
 .card-overlay{
- position:absolute;left:0;right:0;bottom:0;z-index:2;
+ position:absolute;left:0;right:0;bottom:0;z-index:3;
  padding:38px 8px 9px;
  background:linear-gradient(180deg,
   rgba(0,0,0,0) 0%,
@@ -189,8 +186,8 @@ header{
  border-radius:10px;border:2px solid #fff;overflow:hidden;position:relative;
  background:#252525;display:flex;align-items:center;justify-content:center;
 }
-.detail-poster img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.detail-poster .ico{font-size:48px;opacity:.45}
+.detail-poster img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:2}
+.detail-poster .ico{font-size:48px;opacity:.4}
 .detail-title{font-size:18px;line-height:1.4;text-align:center;margin-bottom:8px}
 .detail-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 .dl-label{
@@ -206,7 +203,7 @@ header{
 }
 .dl-btn:active{opacity:.85}
 
-/* Floating Telegram Button (Optional) */
+/* Optional Telegram Button */
 .tg-fab{
  position:fixed;left:14px;bottom:16px;z-index:90;
  width:48px;height:48px;border-radius:50%;
@@ -284,7 +281,7 @@ footer{text-align:center;color:#666;padding:18px;font-size:11px;border-top:1px s
  <div id="detailContent"></div>
 </section>
 
-<!-- Optional Telegram Floating Button (TELEGRAM_URL khali hoy to hide rahese) -->
+<!-- Optional Telegram Floating Button -->
 <a id="tgFab" class="tg-fab hidden" target="_blank" rel="noopener" aria-label="Telegram">
  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9.9 15.6l-.4 4.1c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .5 1.7.3 1.9-.9l3.5-16.3c.3-1.4-.5-2-1.5-1.6L1.9 9.7c-1.4.5-1.4 1.3-.2 1.7l5.3 1.6L19.2 5.3c.6-.4 1.1-.2.7.2z"/></svg>
 </a>
@@ -294,10 +291,10 @@ footer{text-align:center;color:#666;padding:18px;font-size:11px;border-top:1px s
 <script>
 const JSON_URL = "https://raw.githubusercontent.com/Filmyduniya66/Thala66-Player/main/pixeldrain/pixeldrain.json";
 
-// Free TMDB v3 API Key (themoviedb.org par thi lai ne ahiya muksho to 100% Indian movies posters aavse)
+// Optional (bina key pan IMDb + iTunes + TVMaze + Wikipedia thi thumbnails aavse)
 const TMDB_API_KEY = "";
 
-// Jo Telegram channel button dekhadvu hoy to link muko (e.g. "https://t.me/yourchannel")
+// Optional Telegram Channel URL
 const TELEGRAM_URL = "";
 
 const CATEGORIES = [
@@ -384,6 +381,8 @@ function detectLangBadge(title, cat){
  return cat;
 }
 
+/* ================= AUTO THUMBNAIL ENGINE ================= */
+
 function rawPosterUrl(item){
  let u = item.poster || item.poster_url || item.image || item.img || item.thumb || item.thumbnail || "";
  u = String(u).trim();
@@ -393,61 +392,240 @@ function rawPosterUrl(item){
 }
 
 function proxiedPoster(raw){
+ if(/media-amazon\.com|tmdb\.org|mzstatic\.com|tvmaze\.com|wikimedia\.org/i.test(raw)) return raw;
  return "https://wsrv.nl/?url=" + encodeURIComponent(raw) + "&w=450&output=webp";
 }
 
-function cleanTitle(raw){
- return String(raw)
-  .split(/(?:\b(?:19|20)\d{2}\b|dual\s*audio|hindi|tamil|telugu|malayalam|kannada|english|web[- ]?dl|hdrip|ds4k|480p|720p|1080p|4k|hevc|esub|movie|filmycab|season|s0?\d)/i)[0]
-  .replace(/[-_().|[\]]/g," ")
+function parseTitle(raw){
+ const s = String(raw || "");
+ const ym = s.match(/\b(19|20)\d{2}\b/);
+ const year = ym ? ym[0] : "";
+ let title = s
+  .split(/(?:\b(?:19|20)\d{2}\b|dual\s*audio|multi\s*audio|hindi|tamil|telugu|malayalam|kannada|english|web[- ]?dl|hdrip|bluray|ds4k|480p|720p|1080p|4k|hevc|esub|hc[- ]?esub|movie|full\s*movie|filmycab|season|s0?\d)/i)[0]
+  .replace(/[-_().|[\]:]/g," ")
   .replace(/\s+/g," ")
   .trim();
+ return { title, year };
 }
 
-async function fetchAutoPoster(title, box){
- if(!box) return;
- const q = cleanTitle(title);
- if(!q) return;
- const cacheKey = "fd66_p3_" + q.toLowerCase();
- let url = localStorage.getItem(cacheKey);
+// 1) IMDb JSONP (CORS-free, direct browser ma chale, Bollywood + South + Hollywood mate best)
+function fetchImdbJsonp(query){
+ return new Promise(resolve => {
+  const slug = query.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"").slice(0,30);
+  if(!slug) return resolve("");
+  const cbName = "imdb$" + slug;
+  const first = slug[0];
+  let done = false;
 
- if(url === null){
-  url = "";
-  if(TMDB_API_KEY){
-   try{
-    const r = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`);
-    const j = await r.json();
-    const hit = (j.results || []).find(x => x.poster_path);
-    if(hit) url = `https://image.tmdb.org/t/p/w500${hit.poster_path}`;
-   }catch(e){}
-  }
-  if(!url){
-   try{
-    const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=movie&limit=3`);
-    const j = await r.json();
-    const hit = (j.results || []).find(x => x.artworkUrl100);
-    if(hit) url = hit.artworkUrl100.replace(/100x100bb/i,"600x900bb");
-   }catch(e){}
-  }
-  if(!url){
-   try{
-    const r = await fetch(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(q)}`);
-    if(r.ok){
-     const j = await r.json();
-     if(j.image) url = j.image.medium || j.image.original || "";
+  const finish = (url, scriptEl) => {
+   if(done) return;
+   done = true;
+   try{ delete window[cbName]; }catch(e){ window[cbName] = undefined; }
+   if(scriptEl && scriptEl.parentNode) scriptEl.parentNode.removeChild(scriptEl);
+   resolve(url || "");
+  };
+
+  const script = document.createElement("script");
+  const timer = setTimeout(() => finish("", script), 5000);
+
+  window[cbName] = function(res){
+   clearTimeout(timer);
+   let found = "";
+   const list = (res && res.d) || [];
+   for(const item of list){
+    const img = item && item.i && item.i[0];
+    if(img && typeof img === "string"){
+     found = img.replace(/\._V1_.*\.jpg$/i, "._V1_UX450_.jpg");
+     break;
     }
-   }catch(e){}
-  }
-  localStorage.setItem(cacheKey, url);
- }
+   }
+   finish(found, script);
+  };
 
- if(url && !box.querySelector("img")){
-  const img = document.createElement("img");
-  img.src = url;
-  img.loading = "lazy";
-  img.referrerPolicy = "no-referrer";
-  img.onerror = () => img.remove();
-  box.appendChild(img);
+  script.onerror = () => {
+   clearTimeout(timer);
+   finish("", script);
+  };
+  script.src = `https://sg.media-imdb.com/suggests/${first}/${slug}.json`;
+  document.head.appendChild(script);
+ });
+}
+
+// 2) TMDB (optional)
+async function fetchTmdb(q){
+ if(!TMDB_API_KEY) return "";
+ try{
+  const r = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`);
+  const j = await r.json();
+  const hit = (j.results || []).find(x => x.poster_path);
+  return hit ? `https://image.tmdb.org/t/p/w500${hit.poster_path}` : "";
+ }catch(e){ return ""; }
+}
+
+// 3) iTunes Movies API
+async function fetchItunes(q){
+ try{
+  const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=movie&limit=3`);
+  const j = await r.json();
+  const hit = (j.results || []).find(x => x.artworkUrl100);
+  return hit ? hit.artworkUrl100.replace(/100x100bb/i,"500x750bb") : "";
+ }catch(e){ return ""; }
+}
+
+// 4) TVMaze API (Series)
+async function fetchTvmaze(q){
+ try{
+  const r = await fetch(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(q)}`);
+  if(!r.ok) return "";
+  const j = await r.json();
+  return (j.image && (j.image.medium || j.image.original)) || "";
+ }catch(e){ return ""; }
+}
+
+// 5) Wikipedia PageImages API (Indian/Regional movies mate strong fallback)
+async function fetchWiki(q, year){
+ const queries = year ? [`${q} ${year} film`, `${q} film`] : [`${q} film`, q];
+ for(const term of queries){
+  try{
+   const url = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(term)}&gsrlimit=3&prop=pageimages&pithumbsize=450&format=json&origin=*`;
+   const r = await fetch(url);
+   const j = await r.json();
+   const pages = j && j.query && j.query.pages ? Object.values(j.query.pages) : [];
+   for(const p of pages){
+    const src = p.thumbnail && p.thumbnail.source;
+    if(src && !/\.svg/i.test(src)) return src;
+   }
+  }catch(e){}
+ }
+ return "";
+}
+
+// Deduplicated poster resolver with cache
+const inFlight = new Map();
+
+function resolvePoster(rawTitle){
+ const { title, year } = parseTitle(rawTitle);
+ if(!title) return Promise.resolve("");
+
+ const normKey = (title + " " + year).trim().toLowerCase();
+ const cacheKey = "fd66_thumb_v4_" + normKey;
+
+ try{
+  const cached = localStorage.getItem(cacheKey);
+  if(cached) return Promise.resolve(cached);
+ }catch(e){}
+
+ if(inFlight.has(normKey)) return inFlight.get(normKey);
+
+ const promise = (async () => {
+  let url = "";
+  const words = title.split(" ").filter(Boolean);
+
+  // Clean tries for IMDb
+  const tries = [];
+  if(year) tries.push(`${title} ${year}`);
+  tries.push(title);
+  if(words.length > 1 && /^\d+$/.test(words[words.length - 1])){
+   tries.push(words.slice(0, -1).join(" "));
+  }
+  if(words.length > 2){
+   tries.push(words.slice(0, 2).join(" "));
+  }
+
+  // 1) TMDB if key provided
+  if(TMDB_API_KEY){
+   url = await fetchTmdb(title);
+  }
+
+  // 2) IMDb JSONP
+  if(!url){
+   const seen = new Set();
+   for(const q of tries){
+    const k = q.toLowerCase();
+    if(seen.has(k)) continue;
+    seen.add(k);
+    url = await fetchImdbJsonp(q);
+    if(url) break;
+   }
+  }
+
+  // 3) iTunes
+  if(!url) url = await fetchItunes(title);
+
+  // 4) TVMaze
+  if(!url) url = await fetchTvmaze(title);
+
+  // 5) Wikipedia
+  if(!url) url = await fetchWiki(title, year);
+
+  if(url){
+   try{ localStorage.setItem(cacheKey, url); }catch(e){}
+  }
+  inFlight.delete(normKey);
+  return url;
+ })();
+
+ inFlight.set(normKey, promise);
+ return promise;
+}
+
+function attachImgToBox(box, url){
+ if(!box || !url || box.querySelector("img")) return;
+ const img = document.createElement("img");
+ img.src = url;
+ img.loading = "lazy";
+ img.referrerPolicy = "no-referrer";
+ img.onerror = () => img.remove();
+ box.appendChild(img);
+}
+
+// Concurrency queue (ek sathe 4 posters fetch thase jethi browser smooth chale)
+const fetchQueue = [];
+let activeFetches = 0;
+
+function queuePoster(box, title){
+ if(!box || !title || box.dataset.posterQueued) return;
+ box.dataset.posterQueued = "1";
+ fetchQueue.push({ box, title });
+ drainQueue();
+}
+
+function drainQueue(){
+ while(activeFetches < 4 && fetchQueue.length){
+  const job = fetchQueue.shift();
+  activeFetches++;
+  resolvePoster(job.title).then(url => {
+   if(url) attachImgToBox(job.box, url);
+  }).finally(() => {
+   activeFetches--;
+   drainQueue();
+  });
+ }
+}
+
+let posterObserver = null;
+function initPosterObserver(){
+ if(posterObserver) posterObserver.disconnect();
+ if("IntersectionObserver" in window){
+  posterObserver = new IntersectionObserver(entries => {
+   entries.forEach(entry => {
+    if(entry.isIntersecting){
+     const box = entry.target;
+     posterObserver.unobserve(box);
+     if(!box.querySelector("img")){
+      queuePoster(box, box.dataset.autoPoster);
+     }
+    }
+   });
+  }, { rootMargin: "250px" });
+
+  document.querySelectorAll("[data-auto-poster]").forEach(box => {
+   if(!box.querySelector("img")) posterObserver.observe(box);
+  });
+ } else {
+  document.querySelectorAll("[data-auto-poster]").forEach(box => {
+   if(!box.querySelector("img")) queuePoster(box, box.dataset.autoPoster);
+  });
  }
 }
 
@@ -460,7 +638,10 @@ function imgFallback(img){
  }
  const title = img.dataset.title || "";
  img.remove();
- if(title) fetchAutoPoster(title, box);
+ if(title && box){
+  delete box.dataset.posterQueued;
+  queuePoster(box, title);
+ }
 }
 
 function posterImgHtml(item, title){
@@ -469,15 +650,8 @@ function posterImgHtml(item, title){
  return `<img src="${safe(proxiedPoster(raw))}" data-raw="${safe(raw)}" data-title="${safe(title)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)">`;
 }
 
-function fillMissingPosters(){
- document.querySelectorAll("[data-auto-poster]").forEach(box => {
-  if(!box.querySelector("img")){
-   fetchAutoPoster(box.dataset.autoPoster, box);
-  }
- });
-}
+/* ================= UI LOGIC ================= */
 
-/* UI Toggles */
 function toggleSearch(){
  const wrap = document.getElementById("searchWrap");
  wrap.classList.toggle("hidden");
@@ -538,9 +712,10 @@ function renderTrending(){
  const entries = getEntries().slice(0, 10);
  document.getElementById("trendingRow").innerHTML = entries.map(([name, item]) => {
   const title = item.title || name;
+  const parsed = parseTitle(title).title || title;
   const link = `?movie=${encodeURIComponent(name)}&cat=${encodeURIComponent(activeCat)}`;
   return `<a class="trend-card" href="${safe(link)}" data-auto-poster="${safe(title)}">
-   <div class="trend-fallback"><span>🎬</span>${safe(cleanTitle(title) || title)}</div>
+   <div class="trend-fallback"><span>🎬</span>${safe(parsed)}</div>
    ${posterImgHtml(item, title)}
   </a>`;
  }).join("");
@@ -582,7 +757,7 @@ function renderGrid(){
  }).join("");
 
  document.getElementById("status").textContent = list.length ? "" : "No movies found.";
- fillMissingPosters();
+ initPosterObserver();
 }
 
 function renderDetail(movieKey, cat){
@@ -627,7 +802,11 @@ function renderDetail(movieKey, cat){
    <div class="dl-list">${dlHtml}</div>
   </div>
  `;
- fillMissingPosters();
+
+ const detailBox = document.querySelector(".detail-poster");
+ if(detailBox && !detailBox.querySelector("img")){
+  queuePoster(detailBox, title);
+ }
 }
 
 async function init(){
