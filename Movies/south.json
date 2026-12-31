@@ -16,6 +16,27 @@
     "industry": "South"
   },
   {
+    "id": "tt40919730",
+    "title": "Mayan - Chapter 1",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Fantasy",
+      "Horror",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/fuJCtKp5eoNNJR00mzrxKXVAOFZ.jpg",
+    "industry": "South"
+  },
+  {
     "id": "tt43731538",
     "title": "Alias Rukmini",
     "year": 2026,

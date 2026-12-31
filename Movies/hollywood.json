@@ -1,5 +1,22 @@
 [
   {
+    "id": "tt2012616",
+    "title": "Motor City",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ca1kEKtTgMeCPipkcneVSPzj0NC.jpg",
+    "industry": "Hollywood"
+  },
+  {
     "id": "tt37971717",
     "title": "One Last Shot",
     "year": 2026,
