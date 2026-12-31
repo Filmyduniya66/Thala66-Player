@@ -1,5 +1,24 @@
 [
   {
+    "id": "tt37971717",
+    "title": "One Last Shot",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/wL1RU5mdM3P0wwXLPdVAqwhdJpm.jpg",
+    "industry": "Hollywood"
+  },
+  {
     "id": "tt2557490",
     "title": "A Million Ways to Die in the West",
     "year": 2014,
