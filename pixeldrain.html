@@ -337,13 +337,9 @@ function formatDisplayTitle(raw){
  let t = String(raw || "").trim();
  if(!t) return "";
 
- // 1) FilmyCab ni jagya ae Filmyduniya66
  t = t.replace(/\bfilmycab(?:\.[a-z0-9]+)?\b/gi, "Filmyduniya66");
-
- // 2) Year ne () bracket ma muko
  t = t.replace(/(^|[^\(\[\d])((?:19|20)\d{2})(?=$|[^\)\]\d])/, "$1($2)");
 
- // 3) Languages ne [] bracket ma muko
  const LANG_WORD = "(?:Hindi|English|Eng|Tamil|Telugu|Kannada|Malayalam|Punjabi|Gujarati|Marathi|Bengali|Korean|Japanese|Spanish|French|Chinese)";
  const LANG_TOKEN = `${LANG_WORD}(?:\\s+\\d\\.\\d)?`;
  const langRe = new RegExp(`\\[?\\b(${LANG_TOKEN}(?:(?:\\s*[+&,-]\\s*|\\s+)${LANG_TOKEN})*)\\b\\]?`, "gi");
@@ -398,10 +394,21 @@ function isSeriesCategory(cat, title){
  return /\b(web series|season|episode|s0[1-9]|s[1-9]\d?)\b/i.test(title);
 }
 
+/* Latest / Newly Added Items Always First (Top of List & Trending) */
 function getEntries(){
- return Object.entries(data).filter(([k, v]) =>
-  k !== "_updated" && k !== "updated" && v && typeof v === "object"
- );
+ const list = Object.entries(data)
+  .filter(([k, v]) => k !== "_updated" && k !== "updated" && v && typeof v === "object")
+  .reverse();
+
+ const hasTs = list.some(([, v]) => v.updated_at || v.added_at || v.timestamp || v.updated);
+ if(hasTs){
+  list.sort((a, b) => {
+   const ta = Date.parse(a[1].updated_at || a[1].added_at || a[1].updated || 0) || Number(a[1].timestamp || 0) || 0;
+   const tb = Date.parse(b[1].updated_at || b[1].added_at || b[1].updated || 0) || Number(b[1].timestamp || 0) || 0;
+   return tb - ta;
+  });
+ }
+ return list;
 }
 
 function getQualities(item){
@@ -409,7 +416,7 @@ function getQualities(item){
  if(item.downloads && typeof item.downloads === "object") obj = item.downloads;
  return Object.entries(obj).filter(([k, v]) =>
   typeof v === "string" && /^https?:\/\//i.test(v) &&
-  !["poster","poster_url","image","img","thumb","thumbnail","category","year","title"].includes(k.toLowerCase())
+  !["poster","poster_url","image","img","thumb","thumbnail","category","year","title","updated","updated_at","added_at","timestamp"].includes(k.toLowerCase())
  );
 }
 
@@ -551,7 +558,6 @@ async function findStreamx(rawTitle, isSeries){
  return null;
 }
 
-/* Backup Fallbacks if StreamX doesn't have a regional movie */
 function fetchImdbJsonp(query){
  return new Promise(resolve => {
   const slug = query.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"").slice(0,30);
