@@ -173,7 +173,7 @@ header{
  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
 }
 
-/* Alag Download Detail Page */
+/* Alag Download & Watch Detail Page */
 .detail-wrap{max-width:640px;margin:14px auto;padding:0 12px 30px}
 .back-btn{
  display:inline-block;background:#262626;color:#fff;
@@ -196,6 +196,47 @@ header{
  color:#ccc;font-size:13px;line-height:1.5;text-align:center;
  margin:0 auto 18px;max-width:520px;
 }
+
+/* Watch Online Box (Above Download Links) */
+.watch-box{
+ background:#121212;border:1px solid #333;border-radius:11px;
+ padding:12px;margin-bottom:18px;
+}
+.watch-label{
+ font-size:13px;font-weight:800;color:#ff4b4b;
+ text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;text-align:center;
+}
+.watch-loading{
+ text-align:center;color:var(--muted);font-size:12px;padding:14px 6px;
+}
+.watch-player{
+ width:100%;aspect-ratio:16/9;background:#000;
+ border-radius:9px;overflow:hidden;border:1px solid #2c2c2c;
+ position:relative;margin-bottom:10px;
+}
+.watch-player iframe{
+ width:100%;height:100%;border:0;display:block;
+}
+.play-overlay{
+ width:100%;height:100%;border:0;cursor:pointer;
+ background:radial-gradient(circle at center,#2a1616 0%,#0b0b0b 80%);
+ color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+ font-size:13px;font-weight:bold;
+}
+.play-circle{
+ width:58px;height:58px;border-radius:50%;
+ background:var(--red);color:#fff;font-size:24px;
+ display:flex;align-items:center;justify-content:center;padding-left:4px;
+ box-shadow:0 0 20px rgba(217,48,37,.6);
+}
+.watch-open-btn{
+ display:block;text-align:center;
+ background:linear-gradient(180deg,#ef4444 0%,#c62828 100%);
+ color:#fff;font-weight:800;font-size:14px;
+ padding:12px 14px;border-radius:9px;
+}
+.watch-open-btn:active{opacity:.85}
+
 .dl-label{
  font-size:13px;font-weight:800;color:var(--gold);
  text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;text-align:center;
@@ -246,7 +287,7 @@ footer{text-align:center;color:#666;padding:18px;font-size:11px;border-top:1px s
 </header>
 
 <div id="searchWrap" class="search-wrap hidden">
- <input id="searchInput" class="search-input" placeholder="Search movies, south, bollywood, web series..." oninput="renderGrid()">
+ <input id="searchInput" class="search-input" placeholder="Search Bollywood, Hollywood, South, Web Series..." oninput="renderGrid()">
 </div>
 
 <!-- Side Menu Drawer -->
@@ -281,7 +322,7 @@ footer{text-align:center;color:#666;padding:18px;font-size:11px;border-top:1px s
  <div id="status" class="status">Loading movies...</div>
 </main>
 
-<!-- SEPARATE DOWNLOAD PAGE VIEW -->
+<!-- SEPARATE DOWNLOAD & WATCH PAGE VIEW -->
 <section id="detailView" class="detail-wrap hidden">
  <a id="backBtn" class="back-btn" href="?">← Back to Movies</a>
  <div id="detailContent"></div>
@@ -296,6 +337,7 @@ footer{text-align:center;color:#666;padding:18px;font-size:11px;border-top:1px s
 
 <script>
 const JSON_URL = "https://raw.githubusercontent.com/Filmyduniya66/Thala66-Player/main/pixeldrain/pixeldrain.json";
+const WATCH_BASE = "https://filmy4u.theironman.workers.dev/";
 
 /* StreamX API Endpoints (Primary + Backup) */
 const API_BASES = [
@@ -307,14 +349,13 @@ let activeBase = 0;
 // Optional Telegram Channel URL
 const TELEGRAM_URL = "";
 
+/* Only 4 Main Categories (+ All for Home) */
 const CATEGORIES = [
  "All",
  "Bollywood",
- "South",
  "Hollywood",
- "Bollywood Series",
- "Hollywood Series",
- "MCU"
+ "South",
+ "Web Series"
 ];
 
 let data = {};
@@ -330,6 +371,15 @@ function safe(s){
  return String(s).replace(/[&<>"']/g,c=>({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
+}
+
+function extractTtId(...vals){
+ for(const v of vals){
+  if(!v) continue;
+  const m = String(v).match(/tt\d{5,10}/i);
+  if(m) return m[0].toLowerCase();
+ }
+ return "";
 }
 
 /* Title Formatter: Year (2026), Languages [Hindi + Kannada], FilmyCab -> Filmyduniya66 */
@@ -368,33 +418,56 @@ function formatDisplayTitle(raw){
  return t.replace(/\s+/g, " ").trim();
 }
 
+/* Strict 4-Category Classifier: Bollywood, Hollywood, South, Web Series */
 function classify(name, item){
- const s = (name + " " + (item?.title || "") + " " + (item?.category || "")).toLowerCase();
- if(item && typeof item === "object" && item.category){
-  const c = item.category.toLowerCase();
-  if(c.includes("mcu") || c.includes("marvel")) return "MCU";
-  if(c.includes("hollywood") && c.includes("series")) return "Hollywood Series";
-  if(c.includes("bollywood") && c.includes("series")) return "Bollywood Series";
-  if(c.includes("south")) return "South";
-  if(c.includes("hollywood")) return "Hollywood";
-  if(c.includes("bollywood")) return "Bollywood";
+ const titleText = (name + " " + (item?.title || "")).toLowerCase();
+ const explicitCat = (item && typeof item === "object" && item.category ? String(item.category) : "").toLowerCase();
+ const s = titleText + " " + explicitCat;
+
+ // 1) Web Series (Priority #1)
+ if(
+  explicitCat.includes("series") ||
+  explicitCat.includes("web") ||
+  /\b(web\s*series|tv\s*series|season\s*\d+|complete\s*season|all\s*episodes?|episode\s*\d+|ep\s*\d+|s0?\d+(?:\s*[-–]\s*s?0?\d+)?|s0?\d+e0?\d+|stranger things|breaking bad|money heist|game of thrones|the boys|wednesday|squid game|loki|panchayat|mirzapur|sacred games|family man|farzi|asur|scam|delhi crime|maharani|taarak mehta)\b/i.test(s)
+ ){
+  return "Web Series";
  }
- if(/\b(mcu|marvel|avengers|iron man|spider.man|thor|deadpool|captain america|guardians of the galaxy|doomsday)\b/.test(s)) return "MCU";
- if(/\b(web series|season|episode|s0[1-9]|season [0-9]|stranger things|breaking bad|money heist|game of thrones|the boys|wednesday)\b/.test(s)){
-  if(/\b(hindi|indian|panchayat|mirzapur|sacred games|family man|farzi|asur|scam|delhi crime)\b/.test(s)) return "Bollywood Series";
-  return "Hollywood Series";
+
+ // 2) South (Tamil, Telugu, Kannada, Malayalam — even if Dual Audio with Hindi)
+ if(
+  explicitCat.includes("south") ||
+  /\b(tamil|telugu|malayalam|kannada|south|kollywood|tollywood|mollywood|sandalwood)\b/i.test(s)
+ ){
+  return "South";
  }
- if(/\b(tamil|telugu|malayalam|kannada|south|kollywood|tollywood|mollywood|sandalwood)\b/.test(s)) return "South";
- if(/\b(hindi|bollywood|india|indian)\b/.test(s)) return "Bollywood";
+
+ // 3) Hollywood (English, MCU, Marvel, Foreign dubbed)
+ if(
+  explicitCat.includes("hollywood") ||
+  explicitCat.includes("mcu") ||
+  explicitCat.includes("marvel") ||
+  /\b(english|eng|hollywood|mcu|marvel|avengers|iron man|spider.?man|thor|deadpool|captain america|guardians of the galaxy|doomsday|batman|superman|korean|japanese|chinese|spanish|french)\b/i.test(s)
+ ){
+  return "Hollywood";
+ }
+
+ // 4) Bollywood (Hindi & Indian non-South movies)
+ if(
+  explicitCat.includes("bollywood") ||
+  /\b(hindi|bollywood|gujarati|punjabi|marathi|bengali|indian|india)\b/i.test(s)
+ ){
+  return "Bollywood";
+ }
+
+ // Default fallback
  return "Hollywood";
 }
 
 function isSeriesCategory(cat, title){
- if(/series/i.test(cat)) return true;
- return /\b(web series|season|episode|s0[1-9]|s[1-9]\d?)\b/i.test(title);
+ return cat === "Web Series" || /\b(web\s*series|season|episode|s0?\d+)\b/i.test(title);
 }
 
-/* Latest / Newly Added Items Always First (Top of List & Trending) */
+/* Latest / Newly Added Items Always First */
 function getEntries(){
  const list = Object.entries(data)
   .filter(([k, v]) => k !== "_updated" && k !== "updated" && v && typeof v === "object")
@@ -416,7 +489,7 @@ function getQualities(item){
  if(item.downloads && typeof item.downloads === "object") obj = item.downloads;
  return Object.entries(obj).filter(([k, v]) =>
   typeof v === "string" && /^https?:\/\//i.test(v) &&
-  !["poster","poster_url","image","img","thumb","thumbnail","category","year","title","updated","updated_at","added_at","timestamp"].includes(k.toLowerCase())
+  !["poster","poster_url","image","img","thumb","thumbnail","category","year","title","updated","updated_at","added_at","timestamp","imdb","imdb_id","tt","tt_id","watch"].includes(k.toLowerCase())
  );
 }
 
@@ -436,14 +509,14 @@ function detectLangBadge(title, cat){
  if(/\btamil\b/.test(t)) langs.push("Tamil");
  if(/\bkannada\b/.test(t)) langs.push("Kannada");
  if(/\bmalayalam\b/.test(t)) langs.push("Malayalam");
- if(/\benglish\b/.test(t)) langs.push("English");
+ if(/\benglish\b|\beng\b/.test(t)) langs.push("English");
  if(langs.length >= 2) return langs.slice(0,2).join(" + ");
  if(langs.length === 1) return langs[0];
  if(/dual audio/.test(t)) return "Dual Audio";
  return cat;
 }
 
-/* ================= STREAMX API + FALLBACK THUMBNAIL ENGINE ================= */
+/* ================= STREAMX API + IMDb TT ID & POSTER ENGINE ================= */
 
 async function api(path){
  for(let i = 0; i < API_BASES.length; i++){
@@ -535,6 +608,7 @@ async function findStreamx(rawTitle, isSeries){
    const hit = pickBestHit(hits, year);
    if(hit){
     const id = hit.id || hit.imdb_id || hit.imdbId || "";
+    const ttId = extractTtId(hit.imdb_id, hit.imdbId, hit.id);
     const direct =
      (typeof hit.poster === "string" && /^https?:\/\//i.test(hit.poster) ? hit.poster : "") ||
      (hit.poster_path ? `https://image.tmdb.org/t/p/w500${hit.poster_path}` : "");
@@ -542,9 +616,10 @@ async function findStreamx(rawTitle, isSeries){
     const sxBackup = id ? apiImage(id, "poster", "medium", (activeBase + 1) % API_BASES.length) : "";
     const poster = sxPrimary || direct;
     const fallback = (direct && direct !== poster) ? direct : sxBackup;
-    if(poster || id){
+    if(poster || id || ttId){
      return {
       id,
+      ttId,
       type: hit.type || type,
       poster,
       fallback,
@@ -558,34 +633,40 @@ async function findStreamx(rawTitle, isSeries){
  return null;
 }
 
+/* IMDb JSONP returns BOTH poster & tt ID */
 function fetchImdbJsonp(query){
  return new Promise(resolve => {
   const slug = query.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"").slice(0,30);
-  if(!slug) return resolve("");
+  if(!slug) return resolve({ poster:"", ttId:"" });
   const cbName = "imdb$" + slug;
   let done = false;
-  const finish = (url, el) => {
+  const finish = (val, el) => {
    if(done) return;
    done = true;
    try{ delete window[cbName]; }catch(e){ window[cbName] = undefined; }
    if(el && el.parentNode) el.parentNode.removeChild(el);
-   resolve(url || "");
+   resolve(val);
   };
   const script = document.createElement("script");
-  const timer = setTimeout(() => finish("", script), 4500);
+  const timer = setTimeout(() => finish({ poster:"", ttId:"" }, script), 4500);
   window[cbName] = function(res){
    clearTimeout(timer);
-   let found = "";
-   for(const item of ((res && res.d) || [])){
+   let poster = "";
+   let ttId = "";
+   const list = (res && res.d) || [];
+   for(const item of list){
+    const curTt = extractTtId(item && item.id);
+    if(curTt && !ttId) ttId = curTt;
     const img = item && item.i && item.i[0];
-    if(img && typeof img === "string"){
-     found = img.replace(/\._V1_.*\.jpg$/i, "._V1_UX450_.jpg");
+    if(img && typeof img === "string" && !poster){
+     poster = img.replace(/\._V1_.*\.jpg$/i, "._V1_UX450_.jpg");
+     if(curTt) ttId = curTt;
      break;
     }
    }
-   finish(found, script);
+   finish({ poster, ttId }, script);
   };
-  script.onerror = () => { clearTimeout(timer); finish("", script); };
+  script.onerror = () => { clearTimeout(timer); finish({ poster:"", ttId:"" }, script); };
   script.src = `https://sg.media-imdb.com/suggests/${slug[0]}/${slug}.json`;
   document.head.appendChild(script);
  });
@@ -623,7 +704,7 @@ function resolveMedia(rawTitle, isSeries){
  if(!title) return Promise.resolve(null);
 
  const normKey = `${isSeries ? "s" : "m"}_${title}_${year}`.toLowerCase();
- const cacheKey = "fd66_sx_v1_" + normKey;
+ const cacheKey = "fd66_sx_v2_" + normKey;
 
  try{
   const cached = localStorage.getItem(cacheKey);
@@ -635,17 +716,29 @@ function resolveMedia(rawTitle, isSeries){
  const promise = (async () => {
   let info = await findStreamx(rawTitle, isSeries);
 
-  if(!info || !info.poster){
-   let fbUrl = await fetchImdbJsonp(year ? `${title} ${year}` : title);
-   if(!fbUrl) fbUrl = await fetchImdbJsonp(title);
-   if(!fbUrl) fbUrl = await fetchItunes(title);
-   if(!fbUrl) fbUrl = await fetchWiki(title, year);
-   if(fbUrl){
-    info = Object.assign({ id:"", type: isSeries ? "series" : "movie", fallback:"" }, info || {}, { poster: fbUrl });
+  // If poster OR ttId missing, check IMDb JSONP
+  if(!info || !info.poster || !info.ttId){
+   let imdb = await fetchImdbJsonp(year ? `${title} ${year}` : title);
+   if(!imdb.poster && !imdb.ttId) imdb = await fetchImdbJsonp(title);
+
+   if(imdb.poster || imdb.ttId){
+    info = Object.assign({ id:"", ttId:"", type: isSeries ? "series" : "movie", poster:"", fallback:"" }, info || {});
+    if(!info.ttId && imdb.ttId) info.ttId = imdb.ttId;
+    if(!info.id && imdb.ttId) info.id = imdb.ttId;
+    if(!info.poster && imdb.poster) info.poster = imdb.poster;
    }
   }
 
-  if(info && (info.poster || info.id)){
+  // Final poster fallbacks (iTunes / Wikipedia)
+  if(!info || !info.poster){
+   let fbUrl = await fetchItunes(title);
+   if(!fbUrl) fbUrl = await fetchWiki(title, year);
+   if(fbUrl){
+    info = Object.assign({ id:"", ttId:"", type: isSeries ? "series" : "movie", fallback:"" }, info || {}, { poster: fbUrl });
+   }
+  }
+
+  if(info && (info.poster || info.ttId || info.id)){
    try{ localStorage.setItem(cacheKey, JSON.stringify(info)); }catch(e){}
   }
   inFlight.delete(normKey);
@@ -748,6 +841,40 @@ function posterImgHtml(item, title, isSeries){
  const raw = rawPosterUrl(item);
  if(!raw) return "";
  return `<img src="${safe(proxiedPoster(raw))}" data-raw="${safe(raw)}" data-title="${safe(title)}" data-series="${isSeries ? "1" : "0"}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)">`;
+}
+
+/* ================= WATCH ONLINE BOX HANDLER ================= */
+
+function loadWatchIframe(url){
+ const area = document.getElementById("watchPlayerArea");
+ if(!area) return;
+ area.innerHTML = `<iframe src="${safe(url)}" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="no-referrer"></iframe>`;
+}
+
+function renderWatchOnline(ttId){
+ const box = document.getElementById("watchBox");
+ const content = document.getElementById("watchContent");
+ if(!box || !content) return;
+
+ if(!ttId){
+  box.classList.add("hidden");
+  return;
+ }
+
+ const watchUrl = WATCH_BASE + encodeURIComponent(ttId);
+ box.classList.remove("hidden");
+ content.className = "";
+ content.innerHTML = `
+  <div class="watch-player" id="watchPlayerArea">
+   <button type="button" class="play-overlay" onclick="loadWatchIframe('${safe(watchUrl)}')">
+    <span class="play-circle">▶</span>
+    <span>Tap to Play Online</span>
+   </button>
+  </div>
+  <a class="watch-open-btn" href="${safe(watchUrl)}" target="_blank" rel="noopener">
+   ▶ Watch Online (Full Screen)
+  </a>
+ `;
 }
 
 /* ================= UI LOGIC ================= */
@@ -906,20 +1033,43 @@ async function renderDetail(movieKey, cat){
     <span class="b-lang" style="background:#333">${safe(realCat)}</span>
    </div>
    <p class="detail-plot hidden" id="detailPlot"></p>
+
+   <!-- WATCH ONLINE BOX ABOVE DOWNLOAD LINKS -->
+   <div id="watchBox" class="watch-box">
+    <div class="watch-label">▶ WATCH ONLINE</div>
+    <div id="watchContent" class="watch-loading">Loading Watch Server...</div>
+   </div>
+
    <div class="dl-label">Download Links</div>
    <div class="dl-list">${dlHtml}</div>
   </div>
  `;
 
+ // 1) Check direct tt ID from JSON first
+ let ttId = extractTtId(item.imdb_id, item.imdb, item.tt, item.tt_id, item.id, item.watch);
+ if(ttId) renderWatchOnline(ttId);
+
+ // 2) Fetch StreamX + IMDb info for Poster, tt ID, Rating & Plot
  const info = await resolveMedia(rawTitle, isSeries);
  const box = document.getElementById("detailPosterBox");
  if(info && info.poster && box && !box.querySelector("img")){
   attachImgToBox(box, info.poster, info.fallback);
  }
 
+ if(!ttId && info){
+  ttId = extractTtId(info.ttId, info.id);
+  if(ttId) renderWatchOnline(ttId);
+ }
+
  if(info && info.id){
   const metaRes = await api(`/meta/${info.type}/${encodeURIComponent(info.id)}`);
   const meta = (metaRes && (metaRes.meta || metaRes)) || null;
+
+  if(!ttId && meta){
+   ttId = extractTtId(meta.imdb_id, meta.imdbId, meta.id);
+   if(ttId) renderWatchOnline(ttId);
+  }
+
   const rating = (meta && (meta.imdbRating || meta.rating || meta.vote_average)) || info.rating;
   const plot = meta && (meta.description || meta.overview || meta.plot);
 
@@ -935,6 +1085,9 @@ async function renderDetail(movieKey, cat){
    }
   }
  }
+
+ // If still no tt ID found, hide Watch Online box cleanly
+ if(!ttId) renderWatchOnline("");
 }
 
 async function init(){
