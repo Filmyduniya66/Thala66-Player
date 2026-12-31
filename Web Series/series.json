@@ -1,5 +1,22 @@
 [
   {
+    "id": "tt10839422",
+    "title": "Sex/Life",
+    "year": 2023,
+    "type": "series",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/kfcJl5e8CRWDU7e4vX6uNABPRbS.jpg",
+    "industry": "Hollywood"
+  },
+  {
     "id": "tt11343600",
     "title": "Brand New Cherry Flavor",
     "year": 2021,
