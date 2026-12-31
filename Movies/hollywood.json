@@ -1,0 +1,4341 @@
+[
+  {
+    "id": "tt2557490",
+    "title": "A Million Ways to Die in the West",
+    "year": 2014,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Western"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/1fhAJzhzlaHYAPqiKZN5ap7d5PE.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt17024450",
+    "title": "The Equalizer 3",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/b0Ej6fnXAP8fK75hlyi2jKqdhHz.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt3766354",
+    "title": "The Equalizer 2",
+    "year": 2018,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/cQvc9N6JiMVKqol3wcYrGshsIdZ.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0455944",
+    "title": "The Equalizer",
+    "year": 2014,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9u4yW7yPA0BQ2pv9XwiNzItwvp8.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt2446042",
+    "title": "Taken 3",
+    "year": 2014,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "English"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/vzvMXMypMq7ieDofKThsxjHj9hn.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0936501",
+    "title": "Taken",
+    "year": 2008,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "English"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ognkaUSNgJe1a2pjB4UNdzEo5jT.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1397280",
+    "title": "Taken 2",
+    "year": 2012,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/yzAlcuJhpnxRPjaj7AHBRbNPQCJ.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt32558705",
+    "title": "The Hunger Games: Sunrise on the Reaping",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt31450459",
+    "title": "Digger",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "languages": [
+      "English"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/1ATXKrIPJyKNwnJ6lcG088Sa6zi.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1355644",
+    "title": "Passengers",
+    "year": 2016,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jK9S6HANSf2no64v1x1HxfcpmcA.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1649418",
+    "title": "The Gray Man",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/8cXbitsS6dWQ5gfMTZdorpAAzEH.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt13314558",
+    "title": "Day Shift",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Horror"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/tkl7n5r542S40hnYDI27lGNCACu.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt5442430",
+    "title": "Life",
+    "year": 2017,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/wztfli5NgYDgurVgShNflvnyA3Z.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt4876134",
+    "title": "The Misfits",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/dPOyYnCkRbWAEem85N3VFpQODf5.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt38773219",
+    "title": "Ebenezer",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/dW6CyAIlQTsvdJ3bLrCxY2SSchn.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt14309446",
+    "title": "Me Time",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Comedy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/bkjPoisqAavXUvtoirxTEcLLQyI.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt38686316",
+    "title": "Ghost Soldier",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt11057644",
+    "title": "The Christmas Chronicles: Part Two",
+    "year": 2020,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Comedy",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Japanese"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6sG0kbEvAi3RRLcGGU5h8l3qAPa.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt2990140",
+    "title": "The Christmas Chronicles",
+    "year": 2018,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Comedy",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Japanese"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/5Il2EMSF2KecrUKZPuen6BZmaCP.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt36591419",
+    "title": "Man Finds Tape",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/1WMaJEwwsw8ALCo1mRGjjTV5e8T.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt37369064",
+    "title": "Lockbox",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/eRLuOfJyVJBN6htK6pGoVDUxkPa.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt33095251",
+    "title": "Tony",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6k9I5gJioRFXLTs3KEDGOmyLM89.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt13603966",
+    "title": "Heart of Stone",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/vB8o2p4ETnrfiWEgVxHmHWP9yRl.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt36408401",
+    "title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt6264654",
+    "title": "Free Guy",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Comedy",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/dxraF0qPr1OEgJk17ltQTO84kQF.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt12747748",
+    "title": "Leave the World Behind",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/29rhl1xopxA7JlGVVsf1UHfYPvN.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0948470",
+    "title": "The Amazing Spider-Man",
+    "year": 2012,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Bengali",
+      "Punjabi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jexoNYnPd6vVrmygwF6QZmWPFdu.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt14371256",
+    "title": "Klara and the Sun",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/xqovj2p6HRsgHxN81qYAYF4StgM.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt35309713",
+    "title": "Citizen Vigilante",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6LmJD3Wohe0g4U62wgi7RyJqfE4.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt11464826",
+    "title": "The Social Dilemma",
+    "year": 2020,
+    "type": "movie",
+    "genres": [
+      "Documentary",
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jcaM6V2tCtu6iMHDsGLBUbaYgYp.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1375666",
+    "title": "Inception",
+    "year": 2010,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt2321555",
+    "title": "The Cat in the Hat",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Comedy",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/mWN6knIVJ2o7eGwSm7mOgSCwNUc.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt51000136",
+    "title": "The Chosen: The Three Kings",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/b8IsqOqVdN5PpaiyCL3cQuxNgaf.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0120338",
+    "title": "Titanic",
+    "year": 1997,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt12361974",
+    "title": "Zack Snyder's Justice League",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/tnAuB8q5vv7Ax9UAEje5Xi4BXik.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt35856037",
+    "title": "Your Mother Your Mother Your Mother",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/58g3PjU11nBszOWc836lC8t2Mzi.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt39219651",
+    "title": "The 12 Dates of Christmas",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/w82vKEoYNZ9SxYxvccxO85CnZKE.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt47656914",
+    "title": "Killer",
+    "year": null,
+    "type": "movie",
+    "genres": [],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt32338669",
+    "title": "Mutiny",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/pu2VxGlpGwffOx292w18b1tv96j.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt18270542",
+    "title": "Ray Gunn",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Animation",
+      "Crime",
+      "Mystery",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/rpP29aOKpHy1FhX8OZQdUICEs2j.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt29218808",
+    "title": "Infiltrate",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada",
+      "Bengali",
+      "Punjabi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/8Cw8GF9wG63kF8pRRXwOx2kXGt.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt2274648",
+    "title": "Hellboy",
+    "year": 2019,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy",
+      "Horror"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/bk8LyaMqUtaQ9hUShuvFznQYQKR.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt13186482",
+    "title": "Mufasa: The Lion King",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Family"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jbOSUAWMGzGL1L4EaUF8K6zYFo7.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt26757462",
+    "title": "Hellboy: The Crooked Man",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Fantasy",
+      "Horror"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/iz2GabtToVB05gLTVSH7ZvFtsMM.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0167190",
+    "title": "Hellboy",
+    "year": 2004,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/21hS8mD8uxBVvf8xVYR30LbbmPO.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt6105098",
+    "title": "The Lion King",
+    "year": 2019,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Drama",
+      "Family"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/dzBtMocZuJbjLOXvrl4zGYigDzh.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0454921",
+    "title": "The Pursuit of Happyness",
+    "year": 2006,
+    "type": "movie",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/lBYOKAMcxIvuk9s9hMuecB9dPBV.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt5433140",
+    "title": "Fast X",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/fiVW06jE7z9YnO4trhaMEdclSiC.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1714203",
+    "title": "Piranha 3DD",
+    "year": 2012,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/eOLA3IrZATSz5FQ6fmG0Q6sSVyq.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt11389872",
+    "title": "Kingdom of the Planet of the Apes",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/gKkl37BQuKTanygYQG1pyYgLVgf.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt3450958",
+    "title": "War for the Planet of the Apes",
+    "year": 2017,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Science Fiction",
+      "War"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3vYhLLxrTtZLysXtIWktmd57Snv.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt2103281",
+    "title": "Dawn of the Planet of the Apes",
+    "year": 2014,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/mSmAc9G25fhOHH45SLEeagR0qi7.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1318514",
+    "title": "Rise of the Planet of the Apes",
+    "year": 2011,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/oqA45qMyyo1TtrnVEBKxqmTPhbN.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1488555",
+    "title": "The Change-Up",
+    "year": 2011,
+    "type": "movie",
+    "genres": [
+      "Comedy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/iV6ARQZyGpjygtzFMdWH9U1Lj9x.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0167261",
+    "title": "The Lord of the Rings: The Two Towers",
+    "year": 2002,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/5VTN0pR8gcqV3EPUHHfMGnJYN9L.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0167260",
+    "title": "The Lord of the Rings: The Return of the King",
+    "year": 2003,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0120737",
+    "title": "The Lord of the Rings: The Fellowship of the Ring",
+    "year": 2001,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0119643",
+    "title": "Meet Joe Black",
+    "year": 1998,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Fantasy",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/baH1LWTmKooo35s9YXkGabDJJaG.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt36304003",
+    "title": "72 HOURS",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Crime"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9Bu1PW2R1XayqRqnl0aDOgMcrdS.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0119217",
+    "title": "Good Will Hunting",
+    "year": 1997,
+    "type": "movie",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/z2FnLKpFi1HPO7BEJxdkv6hpJSU.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt4154664",
+    "title": "Captain Marvel",
+    "year": 2019,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/AtsgWhDnHTq68L0lLsUrCnM7TjG.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt31176520",
+    "title": "Eddington",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Crime",
+      "Western"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/4GIqZUgPZ146BhibsPHMHef2nXX.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt26743210",
+    "title": "How to Train Your Dragon",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/53dsJ3oEnBhTBVMigWJ9tkA5bzJ.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt3359350",
+    "title": "Road House",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/fDEdtS4P0gJsxHDIt8dG8TR5dx1.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt22004344",
+    "title": "Snack Shack",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/wCXd5tpUSc12LVPd2oN9OKU1EVQ.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt4729430",
+    "title": "Klaus",
+    "year": 2019,
+    "type": "movie",
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Family"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/q125RHUDgR4gjwh1QkfYuJLYkL.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt7097896",
+    "title": "Venom: Let There Be Carnage",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/pzKsRuKLFmYrW5Q0q8E8G78Tcgo.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt2386490",
+    "title": "How to Train Your Dragon: The Hidden World",
+    "year": 2019,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Family"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/xvx4Yhf0DVH8G4LzNISpMfFBDy2.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0126029",
+    "title": "Shrek",
+    "year": 2001,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Comedy",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/zscUsmzDJFZjUY8f8BQqMSWlmNQ.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1646971",
+    "title": "How to Train Your Dragon 2",
+    "year": 2014,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Animation",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/d13Uj86LdbDLrfDoHR5aDOFYyJC.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt37593192",
+    "title": "Bad Day",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/sWtEGYtjxdWnStGDObst0QQK7Ij.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0892769",
+    "title": "How to Train Your Dragon",
+    "year": 2010,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ygGmAO60t8GyqUo9xYeYxSZAR3b.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt31192372",
+    "title": "Fall 2: Deadpoint",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/fgSm5ylwiXbIHn8UbUXDjk9RRu4.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt30575838",
+    "title": "I Really Love My Husband",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9UMDSQzBTFJ4pXZ3MMDFmYPLvov.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt16366836",
+    "title": "Venom: The Last Dance",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/vGXptEdgZIhPg3cGlc7e8sNPC2e.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1270797",
+    "title": "Venom",
+    "year": 2018,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/2uNW4WbgBXL25BAbXGLnLqX71Sw.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt20969586",
+    "title": "Thunderbolts*",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/hqcexYHbiTBfDIdDWxrxPtVndBX.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt10676048",
+    "title": "The Marvels",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9GBhzXMFjgcZ3FdR9w3bUMMTps5.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0356910",
+    "title": "Mr. & Mrs. Smith",
+    "year": 2005,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/kjD700RtyhveN3ZbOnSvUSne0Qj.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt6791350",
+    "title": "Guardians of the Galaxy Vol. 3",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/r2J02Z2OpNTctfOSN1Ydgii51I3.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt10954600",
+    "title": "Ant-Man and the Wasp: Quantumania",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/14SLpyaZRyld83ERrxbjvD73D6Q.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt9114286",
+    "title": "Black Panther: Wakanda Forever",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/sv1xJUazXeYqALzczSZ3O6nkH75.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt3480822",
+    "title": "Black Widow",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qAZ0pzat24kLdO3o8ejmbLxyOac.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt10872600",
+    "title": "Spider-Man: No Way Home",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt9032400",
+    "title": "Eternals",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/lFByFSLV5WDJEv3KabbdAF959F2.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt5095030",
+    "title": "Ant-Man and the Wasp",
+    "year": 2018,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/cFQEO687n1K6umXbInzocxcnAQz.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt35866986",
+    "title": "How to Rob a Bank",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ifYDZkr2qkHFz87TNVvlxajOxl5.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt2250912",
+    "title": "Spider-Man: Homecoming",
+    "year": 2017,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/c24sv2weTHPsmDa7jEMN0m2P3RT.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt4154756",
+    "title": "Avengers: Infinity War",
+    "year": 2018,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt36958376",
+    "title": "Your Fault: London",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/nLxu237EJAisFCYKK48hN9Plobx.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt28510079",
+    "title": "Your Fault",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada",
+      "Japanese",
+      "PT",
+      "HU",
+      "EU"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/1sQA7lfcF9yUyoLYC0e6Zo3jmxE.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt3896198",
+    "title": "Guardians of the Galaxy Vol. 2",
+    "year": 2017,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/y4MBh0EjBlMuOzv9axM4qJlmhzz.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0478970",
+    "title": "Ant-Man",
+    "year": 2015,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/rQRnQfUl3kfp78nCWq8Ks04vnq1.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt2015381",
+    "title": "Guardians of the Galaxy",
+    "year": 2014,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/r7vmZjiyZw9rpJMQJdXpjgiCOk9.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0848228",
+    "title": "The Avengers",
+    "year": 2012,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0800080",
+    "title": "The Incredible Hulk",
+    "year": 2008,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/gKzYx79y0AQTL4UAk1cBQJ3nvrm.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt7979580",
+    "title": "The Mitchells vs. the Machines",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Comedy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/mI2Di7HmskQQ34kz0iau6J1vr70.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt34890576",
+    "title": "Clayface",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0437086",
+    "title": "Alita: Battle Angel",
+    "year": 2019,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/xRWht48C2V8XNfzvPehyClOvDni.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt13654226",
+    "title": "The Gorge",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Romance",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "languages": [
+      "English"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/7iMBZzVZtG0oBug4TfqDb9ZxAOa.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt34691287",
+    "title": "In a Holidaze",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Fantasy",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/xJDXz51NMvxZMnLuw8Li6Z1Obhz.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt8579674",
+    "title": "1917",
+    "year": 2019,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "History",
+      "War"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/iZf0KyrE25z1sage4SYFLCCrMi9.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt16995302",
+    "title": "The Man with the Bag",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/s5nq2q5tB9N0nUYsZE9LR1BuQw6.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt9603208",
+    "title": "Mission: Impossible - The Final Reckoning",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/iKPsC9EFUafRP9SrUznI61getVP.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt31036941",
+    "title": "Jurassic World Rebirth",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/1RICxzeoNCAO5NpcRMIgg1XT6fm.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt5950044",
+    "title": "Superman",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ombsmhYUqR4qqOLOxAyr5V8hbyv.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt30017619",
+    "title": "The Bad Guys 2",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Animation",
+      "Comedy",
+      "Crime",
+      "Family"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/26oSPnq0ct59l07QOXZKyzsiRtN.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt3402138",
+    "title": "The Naked Gun",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Crime"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/rwla9vqzrKVVKVKiOuROTIXGsxj.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt28996126",
+    "title": "Nobody 2",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/svXVRoRSu6zzFtCzkRsjZS7Lqpd.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt31170389",
+    "title": "Evil Dead Burn",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/uRxrNXQWkHoENm3nwVOZDYSCx2F.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt2226417",
+    "title": "Insidious: Chapter 2",
+    "year": 2013,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/w5JjiB3O1CLDXbTJe1QpU5RHmlU.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt32393988",
+    "title": "Insidious: Out of the Further",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/4tTrW9dXCByS5wt2pXVWb58zNjz.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt5726086",
+    "title": "Insidious: The Last Key",
+    "year": 2018,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6c9ti2JcR3dHyR3qFXoZqVMx0SH.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt26443616",
+    "title": "Hoppers",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Comedy",
+      "Family",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/xjtWQ2CL1mpmMNwuU5HeS4Iuwuu.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt13405778",
+    "title": "Insidious: The Red Door",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/d07phJqCx6z5wILDYqkyraorDPi.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt11378946",
+    "title": "Michael",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Music"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/dueFqKLvjftnELZaGYwY7xinfaI.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt3195644",
+    "title": "Insidious: Chapter 3",
+    "year": 2015,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/iDdGfdNvY1EX0uDdA4Ru77fwMfc.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt14641788",
+    "title": "Enola Holmes 2",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Crime",
+      "Mystery"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/tegBpjM5ODoYoM1NjaiHVLEA0QM.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1591095",
+    "title": "Insidious",
+    "year": 2011,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/tmlDFIUpGRKiuWm9Ixc6CYDk4y0.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt9619824",
+    "title": "Final Destination Bloodlines",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Mystery"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6WxhEvFsauuACfv8HyoVX6mZKFj.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt7846844",
+    "title": "Enola Holmes",
+    "year": 2020,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Crime",
+      "Mystery"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/riYInlsq2kf1AWoGm80JQW5dLKp.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt32278481",
+    "title": "Enola Holmes 3",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Crime",
+      "Mystery"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/7kRYHH9H9PjBFwz1FprbHB2AAjI.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt17717416",
+    "title": "Bad Genius",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/h5hONXZ4hPgniv1DXMB1IZohhpO.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt5848272",
+    "title": "Ralph Breaks the Internet",
+    "year": 2018,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Comedy",
+      "Family",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/iVCrhBcpDaHGvv7CLYbK6PuXZo1.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1485796",
+    "title": "The Greatest Showman",
+    "year": 2017,
+    "type": "movie",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/b9CeobiihCx1uG1tpw8hXmpi7nm.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0383574",
+    "title": "Pirates of the Caribbean: Dead Man's Chest",
+    "year": 2006,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/uXEqmloGyP7UXAiphJUu2v2pcuE.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1298650",
+    "title": "Pirates of the Caribbean: On Stranger Tides",
+    "year": 2011,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/keGfSvCmYj7CvdRx36OdVrAEibE.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0449088",
+    "title": "Pirates of the Caribbean: At World's End",
+    "year": 2007,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jGWpG4YhpQwVmjyHEGkxEkeRf0S.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1790809",
+    "title": "Pirates of the Caribbean: Dead Men Tell No Tales",
+    "year": 2017,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6lAPOAFYFWIO3SQRemEY2wInQMC.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt27419420",
+    "title": "Street Fighter",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/1r8IbJqmctfcAEw8KMmHhE63fA9.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0325980",
+    "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+    "year": 2003,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/poHwCZeWzJCShH7tOjg8RIoyjcw.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt30850718",
+    "title": "April X",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/Aqth7r2pr79YPYj6WPGDs23F4Wb.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt4633694",
+    "title": "Spider-Man: Into the Spider-Verse",
+    "year": 2018,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Animation",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Bengali"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/iiZZdoQBEYBv6id8su7ImL0oCbD.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0360717",
+    "title": "King Kong",
+    "year": 2005,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6a2HY6UmD7XiDD3NokgaBAXEsD2.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt10954652",
+    "title": "Old",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/vclShucpUmPhdAOmKgf3B3Z4POD.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0804516",
+    "title": "P2",
+    "year": 2007,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3mTtQSKoFNyvhbcqBUJl8tPRqMz.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1519461",
+    "title": "Area 51",
+    "year": 2015,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ochcUJTPQSfU5fDMA21y4xoDzeX.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0114436",
+    "title": "Showgirls",
+    "year": 1995,
+    "type": "movie",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/mPHcQLyR2WXl30X4rOGHyuuWPEr.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt16311594",
+    "title": "F1",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9PXZIUsSDh4alB80jheWX4fhZmy.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt36413910",
+    "title": "The Mosquito Bowl",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "History",
+      "War"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/zbT4sxoCEeFWlQG4SC5X9Q8v6PC.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt31227572",
+    "title": "Predator: Badlands",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/pHpq9yNUIo6aDoCXEBzjSolywgz.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt2769184",
+    "title": "Debug",
+    "year": 2014,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/lnsqg7ukZe9S0uoPQ7633sWtMno.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt36893729",
+    "title": "Ice Cream Man",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/w2dr5aFRtRB1ojcHbCEPlfTXkbf.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt37510326",
+    "title": "The Social Reckoning",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/7jK6NuxVg1XuEV7UdNa6KO03IgZ.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1211837",
+    "title": "Doctor Strange",
+    "year": 2016,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/uGBVj3bEbCoZbDjjl9wTxcygko1.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt39316936",
+    "title": "Clashing Through the Snow",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/95K1Y96ELBDL3M8kyTVb5wocCtX.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt14413964",
+    "title": "Steps",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Comedy",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jtfCcWZ3ZyKdgi0u7JVOxEOSSJP.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0770828",
+    "title": "Man of Steel",
+    "year": 2013,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/8GFtkImmK0K1VaUChR0n9O61CFU.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt26452781",
+    "title": "Marked Men: Rule + Shaw",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/gZQU8BtCH2IbMZq6QETiU4HXQSR.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt36980377",
+    "title": "Zip Wire",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/cO7J0XSVKPlAjUCMWC7DVBn1Py2.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt6611324",
+    "title": "Guarding Stars",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/wWNizZ4IcSld3xXH1WEXziJiNJN.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt9419884",
+    "title": "Doctor Strange in the Multiverse of Madness",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ddJcSKbcp4rKZTmuyWaMhuwcfMz.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt29256561",
+    "title": "The Beast",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ocg5JfJP19fodcv5uQUApkmZMdI.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt15239678",
+    "title": "Dune: Part Two",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Kannada",
+      "Marathi",
+      "Bengali"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt37287335",
+    "title": "Obsession",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/bRwnj8WEKBCvmfeUNOukJPwB43K.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt38213251",
+    "title": "Heartland",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Music",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/zhxlzxBlO1sWB1rPn7RmAoeQ2na.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1160419",
+    "title": "Dune",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/v1tRXZ4JtD2Iv6fjkPvT4GiwslV.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt4154796",
+    "title": "Avengers Endgame: Encore (2026)",
+    "year": 2019,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w400/auDGSOatAJ8T2Fk8rTKNCmDeuwc.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt8879928",
+    "title": "Cold Storage",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Horror",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3HA2iiq982e01EKXJvPFyfMADVM.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt7069210",
+    "title": "The Conjuring: The Devil Made Me Do It",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/xbSuFiJbbBWCkyCCKIMfuDCA4yV.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt22898462",
+    "title": "The Conjuring: Last Rites",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/umvkcIb0XAk486TEmx1V5aVzhbm.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1457767",
+    "title": "The Conjuring",
+    "year": 2013,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/wVYREutTvI2tmxr6ujrHT704wGF.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt3065204",
+    "title": "The Conjuring 2",
+    "year": 2016,
+    "type": "movie",
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/zEqyD0SBt6HL7W9JQoWwtd5Do1T.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt10545296",
+    "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Marathi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/mBaXZ95R2OxueZhvQbcEWy2DqyO.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1951266",
+    "title": "The Hunger Games: Mockingjay - Part 2",
+    "year": 2015,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/lImKHDfExAulp16grYm8zD5eONE.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1951265",
+    "title": "The Hunger Games: Mockingjay - Part 1",
+    "year": 2014,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/meSGXQ8MXqiC8bXxkKu7lPqnu0L.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1951264",
+    "title": "The Hunger Games: Catching Fire",
+    "year": 2013,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Marathi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/vrQHDXjVmbYzadOXQ0UaObunoy2.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt36586020",
+    "title": "Other Mommy",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/fGRNCssTRrhYZxNzykGGCoMsAVq.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt22084616",
+    "title": "Spider-Man: Brand New Day",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1392170",
+    "title": "The Hunger Games",
+    "year": 2012,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Marathi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/apa5G43Hha7kH7wJG0gkkHT7FA9.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt44954660",
+    "title": "WWE Crown Jewel 2026",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/610Cv9gRQLAmwm2a0iCfEWGNFtG.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt33397980",
+    "title": "Office Romance",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/1HRUTqEVDmJC4L6tp6zd85MI6uH.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt36583977",
+    "title": "Forgotten Island",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Animation",
+      "Comedy",
+      "Family",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/myd1K3gefdNAWFsGNRDdMeiK9Qg.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt27681354",
+    "title": "In the Grey",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/dQgIcW6Th08kMRf2HBoYWoFE6OD.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt7526136",
+    "title": "Heart of the Beast",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/1ApfSA8JTqeha3GTFEY8syV4auq.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt32261958",
+    "title": "Verity",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/zPHfsaiMZT1HNz1ZS55iyLKZkFG.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt35538033",
+    "title": "Resident Evil",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Horror",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/i7UyjfPio0VFHB9rBUZSFyhOoM8.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt13611778",
+    "title": "The Mongoose",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/eSS5mvSG84UUuvtbHel5Yu3Wik4.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt35672862",
+    "title": "Hokum",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/x6rHcQFiYcczLQPrmxXPAicm54E.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt34206385",
+    "title": "Primetime",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "English"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/lmrulvLbmaejTix1YaMxo1oGhH1.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt14513804",
+    "title": "Captain America: Brave New World",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/pzIddUEMWhWzfvLI3TwxUG2wGoi.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt3498820",
+    "title": "Captain America: Civil War",
+    "year": 2016,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/rAGiXaUfPzY7CDEyNKUofk3Kw2e.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt16280138",
+    "title": "Magic Mike's Last Dance",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9a9pyJZRhUWUSBT8BQqWihtqbI8.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt36042156",
+    "title": "The Punisher: One Last Kill",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qQclTgLMDvGBuUBFGHRipxkEwWR.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt14539740",
+    "title": "Godzilla x Kong: The New Empire",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/z1p34vh7dEOnLDmyCrlUVLuoDzd.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt37654096",
+    "title": "The Last Sunrise",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3PWJqDfygN0YNNjWsDUOXclCp3h.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt37853455",
+    "title": "One Night Only",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/f1v8IcYcQggeq1N0unoMJMrzTd9.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt5034838",
+    "title": "Godzilla vs. Kong",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/pgqgaUx1cJb5oZQQ5v0tNARCeBp.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt3741700",
+    "title": "Godzilla: King of the Monsters",
+    "year": 2019,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/mzOHg7Q5q9yUmY0b9Esu8Qe6Nnm.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0831387",
+    "title": "Godzilla",
+    "year": 2014,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/tphkjmQq8WebuVwNXelmjLUXuPJ.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0499549",
+    "title": "Avatar",
+    "year": 2009,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/gKY6q7SjCkAU6FqvqWybDYgUKIF.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt15326988",
+    "title": "Ghosted",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/liLN69YgoovHVgmlHJ876PKi5Yi.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1757678",
+    "title": "Avatar: Fire and Ash",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Fantasy",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0468569",
+    "title": "The Dark Knight",
+    "year": 2008,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1219827",
+    "title": "Ghost in the Shell",
+    "year": 2017,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/zCtL3UBgCoZzd7XTVGhvl6XY75E.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt9362722",
+    "title": "Spider-Man: Across the Spider-Verse",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Animation",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt43655467",
+    "title": "Ali G: Who Iz I?",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/uTyVxPeWX8Ai30IQoyDDQONNcq.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt31349844",
+    "title": "Runner",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/vJk2TW1QZAmBiD7oj9ZF9EPTYY1.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1981128",
+    "title": "Geostorm",
+    "year": 2017,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/nrsx0jEaBgXq4PWo7SooSnYJTv.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1190080",
+    "title": "2012",
+    "year": 2009,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/c2PkTPT5D9zB8SIm5wNlDAANEqM.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt12042730",
+    "title": "Project Hail Mary",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1825683",
+    "title": "Black Panther",
+    "year": 2018,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/uxzzxijgPIY7slzFvMotPv8wjKA.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt15047880",
+    "title": "Disclosure Day",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Science Fiction",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/AnJ8IQJI23hNpYXVNaythu061Ru.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0816692",
+    "title": "Interstellar",
+    "year": 2014,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt9663764",
+    "title": "Aquaman and the Lost Kingdom",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/7lTnXOy0iNtBAdRP3TZvaKJ77F6.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1477834",
+    "title": "Aquaman",
+    "year": 2018,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ufl63EFcc5XpByEV2Ecdw6WJZAI.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt10648342",
+    "title": "Thor: Love and Thunder",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/pIkRyD18kl4FhoCNQuWxWu5cBLM.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt3501632",
+    "title": "Thor: Ragnarok",
+    "year": 2017,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/rzRwTcFvttcN1ZpX2xv4j3tSdJu.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1981115",
+    "title": "Thor: The Dark World",
+    "year": 2013,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/wp6OxE4poJ4G7c0U2ZIXasTSMR7.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0800369",
+    "title": "Thor",
+    "year": 2011,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/prSfAi1xGrhLQNxVSUFh61xQ4Qy.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt15314262",
+    "title": "The Beekeeper",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/A7EByudX0eOzlkQ2FIbogzyazm2.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt7126948",
+    "title": "Wonder Woman 1984",
+    "year": 2020,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0451279",
+    "title": "Wonder Woman",
+    "year": 2017,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/v4ncgZjG2Zu8ZW5al1vIZTsSjqX.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt14948432",
+    "title": "Red One",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/cdqLnri3NEGcmfnqwk2TSIYtddg.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0816711",
+    "title": "World War Z",
+    "year": 2013,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Horror",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/aCnVdvExw6UWSeQfr0tUH3jr4qG.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt9376612",
+    "title": "Shang-Chi and the Legend of the Ten Rings",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9f2Q0U3IOsLgrI2HkvldwSABZy5.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0117060",
+    "title": "Mission: Impossible",
+    "year": 1996,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/l5uxY5m5OInWpcExIpKG6AR3rgL.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt6263850",
+    "title": "Deadpool & Wolverine",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt2527338",
+    "title": "Star Wars: The Rise of Skywalker",
+    "year": 2019,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/db32LaOibwEliAmSL2jjDF6oDdj.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1843866",
+    "title": "Captain America: The Winter Soldier",
+    "year": 2014,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/tVFRpFw3xTedgPGqxW0AOI8Qhh0.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1440129",
+    "title": "Battleship",
+    "year": 2012,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9b0Im7SfedHiajTwzSL9zGyBI7M.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt5463162",
+    "title": "Deadpool 2",
+    "year": 2018,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/gyfPKfFYcVW54MoqhYlwwDDIfJR.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1431045",
+    "title": "Deadpool",
+    "year": 2016,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3E53WEZJqP6aM84D8CckXx4pIHw.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt7181546",
+    "title": "Ballerina",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/2VUmvqsHb6cEtdfscEA6fqqVzLg.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt32357218",
+    "title": "Shelter",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/cv7DeQQ7TOozPoTCBdNJIvWKhU1.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0458339",
+    "title": "Captain America: The First Avenger",
+    "year": 2011,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Japanese",
+      "German",
+      "French",
+      "Spanish",
+      "IT"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/vSNxAJTlD0r02V9sPYpOjqDZXUK.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt31049299",
+    "title": "Animals",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/iISM36voS1E8gX9BM0DVK0kgi3E.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt6320628",
+    "title": "Spider-Man: Far From Home",
+    "year": 2019,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/4q2NNj4S5dG2RLF9CpXsej7yXl.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0145487",
+    "title": "Spider-Man",
+    "year": 2002,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/or6XJBVpcEbIkma0V9zshnbEtx4.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt2119532",
+    "title": "Hacksaw Ridge",
+    "year": 2016,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "History",
+      "War"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/fnOMP6mjmOmZwmlC1n0K7ivrzt1.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt2395427",
+    "title": "Avengers: Age of Ultron",
+    "year": 2015,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/4ssDuvEDkSArWEdyBl2X5EHvYKU.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1300854",
+    "title": "Iron Man 3",
+    "year": 2013,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qhPtAc1TKbMPqNvcdXSOn9Bn7hZ.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt1228705",
+    "title": "Iron Man 2",
+    "year": 2010,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6WBeq4fCfn7AN0o21W9qNcRF2l9.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0371746",
+    "title": "Iron Man",
+    "year": 2008,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/78lPtwv72eTNqFW9COBYI0dWDJa.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt4477536",
+    "title": "Fifty Shades Freed",
+    "year": 2018,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jjPJ4s3DWZZvI4vw8Xfi4Vqa1Q8.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0137523",
+    "title": "Fight Club",
+    "year": 1999,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jSziioSwPVrOy9Yow3XhWIBDjq1.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0068646",
+    "title": "The Godfather",
+    "year": 1972,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0111161",
+    "title": "The Shawshank Redemption",
+    "year": 1994,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt26657236",
+    "title": "Backrooms",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Mystery",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt17490712",
+    "title": "Mortal Kombat II",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/hwRdDFIhaEmpRgoki805YvyyjZf.jpg",
+    "industry": "Hollywood"
+  }
+]

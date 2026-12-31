@@ -1,0 +1,3893 @@
+[
+  {
+    "id": "tt34959070",
+    "title": "Trimukha",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "",
+    "industry": "South"
+  },
+  {
+    "id": "tt23549436",
+    "title": "Brother",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Family"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/tpxmoAHHC7TPtQWJ84YZW4kGJLz.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt29606517",
+    "title": "Ramam Raghavam",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6qfvq926LXBSwo8QO54qAW5moVk.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt30007748",
+    "title": "Roti Kapda Romance",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/vRS5DCSiqLcyIQCtrCHtxTThw9z.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt25405130",
+    "title": "Dada",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/x7C2u4oXoMFQBaSJqqcyU3qpwKy.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt37501035",
+    "title": "DC",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/8k71CD24GIAmEFgHYRhqFvwbXH8.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt28870064",
+    "title": "Tantiram",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Fantasy",
+      "Horror",
+      "Mystery"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/vTvQXnK2U3vtTMhHOVGteOud3av.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33044571",
+    "title": "Aakasamlo Oka Tara",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/tN7NLrqxwhDsAgXuJSMg3CPmtTj.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt39139918",
+    "title": "Cosmic Samson",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Fantasy",
+      "Science Fiction"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/bLZt3m1itByeC8PubRkRQ3Lmqey.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt39379564",
+    "title": "Lambodhara 2.0",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9I5nQegMmMxWeY4agDXe1aa0B9v.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt44090225",
+    "title": "Hail Mary",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3AwDx1ltLo7ueIe625XyfBeVuu1.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt27730178",
+    "title": "G.O.A.T",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/egWyJwnff55sNXqKWciqs0z0hQI.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt36580813",
+    "title": "Pluto",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Science Fiction"
+    ],
+    "languages": [
+      "Hindi",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/pPxsw4KnZbsklyHUCTKSCHKaC8F.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt26324936",
+    "title": "Ramabanam",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/gYpJc2TdwJugZF3cG7o7HWwixQy.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt9872558",
+    "title": "Takkar",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jEnH2OP8ram32kTaeShZGgkd6zP.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt27219011",
+    "title": "Footage",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/vleGjacXbZzgRJJdSXNpONYSU7n.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt34515768",
+    "title": "O.M: Operation Mole",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/mDZvQNZbDe61PVkx6jTRWh1I4OQ.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt41296534",
+    "title": "Melcow Pondicherry",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/2D8fiwhM6n2QfDAzqAwD8vyPAvk.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt38123579",
+    "title": "Sathyavan Savithiri",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6CTZmOW9YrHxxaYjK56rB8DvefR.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt37501891",
+    "title": "ENE Repeat",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qMBlRfQNusaUhhBAIcHmforVTW5.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt52803314",
+    "title": "Modern Missamma",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ydzcGS9KTMbifTeShHGOPdOd7k3.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt16539454",
+    "title": "Pushpa 2 - The Rule",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada",
+      "Bengali"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/1T21FblunT0y8fz7YaW8JMYgUKm.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33083436",
+    "title": "Ananthan Kaadu",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/a8Ut1fkbqvolWfEIl8Voa1oUsDG.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt13470278",
+    "title": "Sehari",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/e6oQ0L7LTh2xJ7Ag94XVmJduWDv.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt0366180",
+    "title": "Stalin",
+    "year": 2006,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/wNAEnHMBoVySoBF0SJr0fOsTFg2.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt15029754",
+    "title": "Paayum Oli Nee Yenakku",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Romance",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/wR07XZNsWmPGFvitMN1zSk7gFbk.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt15433956",
+    "title": "Hanu-Man",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Fantasy"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/m1zq48rWSXxplzoJR8YtbXWnnHM.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt13927994",
+    "title": "Salaar: Part 1 - Ceasefire",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/wjyUcWRVvXaZQ4iahA3TNvrsDls.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt8178634",
+    "title": "RRR",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "History"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/wE0I6efAW4cDDmZQWtwZMOW44EJ.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt21935200",
+    "title": "Siren",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/gpHjWVPf8h8i40zOLBWKbkZGvW5.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt23790602",
+    "title": "Naa Saami Ranga",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/4xwNsmT0XPFF0Ssa7kB6FR1MZRz.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt9558468",
+    "title": "iSmart Shankar",
+    "year": 2019,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9jZjnhm1SpceX4KKLOR2S8YMHCQ.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt41944664",
+    "title": "Secret of Kalinga",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Horror"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/fIDU3LSWigWq9ges3Dw5KvGn3Av.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33056753",
+    "title": "Bhogi",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/uxHWjikvXrrIKwovfOBE3W3dPFY.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt39131708",
+    "title": "Itllu Arjuna",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Romance",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/305TOBJYCjuZriRu9FrbRHOprPX.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt39460608",
+    "title": "Aaram",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/iH2huh620QFUEfOr1UYE4IMkLCR.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt43738410",
+    "title": "DNK",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Crime"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ycduYExZfOc2baqjNT3pUf90sQu.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt49855692",
+    "title": "John Doe",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/hitsDI6jkuuJRdbC8KZPHeGaqb9.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt28377779",
+    "title": "Bond Ravi",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/7Vqpg1NPsCLYV4wygPm0SncK90N.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt44878818",
+    "title": "Bouma",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3l6fJpEvtWPfLNlpNPdvXi7WAMK.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt12735488",
+    "title": "Kalki 2898-AD",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Fantasy",
+      "Science Fiction"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/nUHY5fxS1T5HdsWTu5kgdB3f737.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt26997803",
+    "title": "Bhimaa",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Fantasy"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/fdaob8wA5SkeGnKA0LrpWb14TFy.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt27510257",
+    "title": "Thalavan",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada",
+      "Marathi",
+      "Bengali"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/142iirjj2365WQTaXgMrmjC0tng.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt13130400",
+    "title": "Maestro",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/5JHjJVv1VTK8ApRcOixbYDYmSjE.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt32592802",
+    "title": "Bougainvillea",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6f4CfOUhsSWgZmD7vAdyB2Y8Ex3.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt29461220",
+    "title": "Pani",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "languages": [
+      "Hindi",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/tyA6vAbkh6NaqUIB0o7utHEZBKc.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt15380608",
+    "title": "Bagheera",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/1oyfAHvzk95XCHdQDFvpYgqvLUd.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt32495687",
+    "title": "Sookshmadarshini",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/rOZt5FVZC51keFRRUSzWGE5y1Rt.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt22036406",
+    "title": "Kanguva",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Fantasy",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/lycbTFBXqFN1kMdPEsnAFutKEEy.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt29383379",
+    "title": "Marco",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/il3ao5gcF6fZNqo1o9o7lusmEyU.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt9179430",
+    "title": "Vikram",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/774UV1aCURb4s4JfEFg3IEMu5Zj.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt14209618",
+    "title": "Game Changer",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qtOGsZoLW7QceqKmsOy5nSM6Aik.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt24330430",
+    "title": "Sabdham",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qx34MnUVrbZVMgWITPvzC4YxLa8.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt32539176",
+    "title": "Pravinkoodu Shappu",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/19RY8hiPUklE2UrjQrUiSgyVO5f.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt32135710",
+    "title": "Bromance",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/2xzgtY0d7xbqeTWdF3tDgd5WeVM.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt10505918",
+    "title": "L2: Empuraan",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/rlK1u6zJp8AJ93XX8dgiZVsE5w8.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt23804696",
+    "title": "HIT: The Third Case",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/wT9tGyFol4RBwkjESXUWeBdnLJn.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt32065993",
+    "title": "Maranamass",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/erU6DGyYGEFrnE4reiGX3pytU2e.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt31969600",
+    "title": "Thudarum",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/uOTDBabtxHA6szYKQNQe9Y7rFlv.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt31945132",
+    "title": "Retro",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/505IHyFUTxvim6LZmn9TMkOjkqr.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt34915705",
+    "title": "Tourist Family",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Family"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/rEffPihtdQXiXfRdfq7pPM5JDqa.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt28479285",
+    "title": "Narivetta",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3xhdWk6y5hVUAOhW7MsBMA7wb10.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt14177202",
+    "title": "Moonwalk",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/72UnYskIKh9LTVIIV9wmDjTsB6d.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35124777",
+    "title": "Baby & Baby",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/rn2zLW90eooVKuDRt5h8oLZRHwA.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt38192494",
+    "title": "Scene",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Crime",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/kfc4w3OX8QsFm8f9MPUdmGheNl3.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt43986787",
+    "title": "Orijinal",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6awkjiQxV4y8R19cDuHvBg85iyK.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt26758372",
+    "title": "Meiyazhagan",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Family"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ngDEH7YqVaMCAD4LpNxRl6ScJnw.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt43089752",
+    "title": "Summer Holidays",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Family"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/cud7NYBCaB5nmljeBGGPnrjYlMj.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt38265603",
+    "title": "Pradhama Drishtiya Kuttakkar",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/yJ78kbekUBZMcxla1lXABI9o2wL.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt32909364",
+    "title": "Mookuthi Amman 2",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Fantasy"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/dNNzsstJeQxnESyH0hZcLGblLMz.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt25433734",
+    "title": "Hi Nanna",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Family",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/hhMLtq9m1aK0dpY9Wcq26XeDH2z.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt10290116",
+    "title": "Gaalipata 2",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Comedy"
+    ],
+    "languages": [
+      "Hindi",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/bA68sKaX8aOnWeKKpLLUriCmY2C.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt23846482",
+    "title": "Kuberaa",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/xjLC5DeA4FQTBv4xe8r3wYqh8lu.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt29471661",
+    "title": "DNA",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/82eWyEvVP01sV5DvBer9QyNgCh2.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33294533",
+    "title": "Ronth",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/50MxvHckUkNgPI4EzjMwcWAq7ea.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt36931506",
+    "title": "Parandhu Po",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Music"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada",
+      "Marathi",
+      "Bengali"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jrkiG3xdfyRDd2OLJ6zQ5cOIZZ5.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt27235882",
+    "title": "Thammudu",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/5rhjx4KLaLrZNxzsBY8j8U6Pntu.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33949346",
+    "title": "Maargan",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/sgNetedu19Ar9LkUXGNheh9NL1D.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt23490324",
+    "title": "Butta Bomma",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9h3yEeMgdISHwU3gJOUC3oWrqUV.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt30818546",
+    "title": "Hridayapoorvam",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Family",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/j6M2odS1RqGEUPKirIvB1VZ9i6Y.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt32161505",
+    "title": "Sundarakanda",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/40dBLbqZunJXjEkXVqIvw8OoYDM.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt27441481",
+    "title": "Coolie",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/kr36awqmziEI5mfUElsHB0pj9zP.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33291871",
+    "title": "Mathu Vadalara 2",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/7gDzqf5tSwnwfREEVJeTAZtK64F.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt24060892",
+    "title": "They Call Him OG",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/oWOJ4VMyF92IEcTmrQO0xFDqeyk.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35019435",
+    "title": "Mirage",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/yLkc12tgINrE7KzSpjsFJnG0C6d.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35624287",
+    "title": "Shakthi Thirumagan",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/eKMNqfF6BJZ47O7OklrMgZ5r6T.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt28508934",
+    "title": "Kaantha",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama",
+      "History"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/89sxJT3d3Mk8Qy5iuTdX6rrEqD4.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33029024",
+    "title": "Idli Kadai",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/uICOfoSskKVy8OlwHDBereZPDnQ.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt32175880",
+    "title": "Kishkindhapuri",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/cMvO0hRBmg35rGpqv5Lfnqk2Rtg.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt30858568",
+    "title": "Mirai",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/28mjgY8UHW96JtOmpgc9lZt5ZFq.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33372494",
+    "title": "Lokah Chapter 1: Chandra",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/nRn6is4m5sikO1rSoCoRT2rYtXB.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35144943",
+    "title": "Bad Girl",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/1vCLv1AyDP5aeNCMJqw7RVCLkSp.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt38202962",
+    "title": "Avihitham",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/gPHdHjoUK2Hft5XpyYQ4s7XqxrE.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt36587142",
+    "title": "Aaromaley",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/80YOW8UVr1ublMX2Q638MCdS2Q4.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt8388508",
+    "title": "Dear Comrade",
+    "year": 2019,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/wEDh02aLl2fkCXi25V4MOOuEuWF.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33500164",
+    "title": "Kalamkaval",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/5vdogNH72GrriiZ45H8U7CPWGfO.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt34159694",
+    "title": "Shambhala",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/toCKv7aKlAzYh0vyrrBZjuWGIMD.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt4981966",
+    "title": "24",
+    "year": 2016,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/8d8TTADw3p75Zr4ypNWD66oqUXI.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt6734984",
+    "title": "DJ: Duvvada Jagannadham",
+    "year": 2017,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/vmiod4WM55FwiAbeOBMUsbtdqFf.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33088719",
+    "title": "Hide N Seek",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/cYSekNhfPK3bMnkgBQAmMSBlMsm.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt24330464",
+    "title": "Butterfly",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ejmnLY3u3LrRGQLiq4fiGVBUx3p.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt9633480",
+    "title": "Uppena",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qO5ofw2mTJgDEguKBadZ7HyOyn.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt39122419",
+    "title": "Happy Raj",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/8hmB6KNUFFzChYJxngIp063H2YR.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt36628923",
+    "title": "Sambhavam Adhyayam Onnu",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Fantasy",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/4ASKGsPMbzChx0YX5Pqc9HFXQm3.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt37049996",
+    "title": "Valathu Vashathe Kallan",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ko4cEKcBHcCNbGok2YxnlD4u16N.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt14338246",
+    "title": "Ustaad Bhagat Singh",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/8n4ypYQWztEXlR8JxD0fctdKwfC.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt38693888",
+    "title": "Youth",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/odMKGyeC2rGuvr3Yy7S8txD0sFx.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt40720168",
+    "title": "Nee Forever",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qEYp2LgileilGofZVVLL8Juuh2G.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt11091572",
+    "title": "RDX Love",
+    "year": 2019,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/x8nCFpzfnYpXprNgActhI71QnvB.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt31593809",
+    "title": "Biker",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Family"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/aduDhtZAcV6OlZzr7zAFbLE5aWE.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt30460421",
+    "title": "Love Insurance Kompany",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Romance",
+      "Science Fiction"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/pOWlTPQtU7sBHaNyQtQS4pwLGuf.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt8142672",
+    "title": "Aadu 3",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Fantasy"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3yqreNY1f4iOXX0vBAqY64ZvxiV.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33245761",
+    "title": "Vaazha II",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/1yLZ7kExd0UGGbaZW4LxmYD4OIf.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt37541677",
+    "title": "Bharathanatyam 2 Mohiniyattam",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/lsg0IxNQCUxKqs63YjturEuY0qQ.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt29959401",
+    "title": "Mollywood Times",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/zUBCBtMsQ8dxnhJhhng4C8U80IU.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33412884",
+    "title": "Patriot",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/5LHrtudEt6Mh6VlfGHoYqqjVOHV.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt38781091",
+    "title": "Madhuvidhu",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Family"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jVSnpXklfxi3FchGqweRMvrC8Gd.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt34942608",
+    "title": "Balti",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/tpgbGGIM76Vk44KLxTNM2UkzmLG.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt37458495",
+    "title": "Gatta Kusthi 2",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/5U8MWIk9XZ60NALyOTpyX7vXIR7.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt39385419",
+    "title": "Parimala and Co",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/hy9HMXxbjh1fPsWKlVaxo45Ajl.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt27263807",
+    "title": "45",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/sfYdbHP1pYu0pvw0uIE7HOjMVSh.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt37079110",
+    "title": "Uyir",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/r512xdTd9aXjpIxjY2JlhvJYvIb.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35254624",
+    "title": "Balan - The Boy",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/boKxdR9tgXfkazf6yWgiDdleBy0.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt37161651",
+    "title": "Chennai Love Story",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qrtPpMEdWCAM6ybsTvD9rcwdWIS.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35741123",
+    "title": "Heartin",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/7xvMocNLZov64aOU1X3BRWawjD7.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35448218",
+    "title": "Epic - First Semester",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/pXf3VlwaCgxvS7kvQlQ3QBwjZpy.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt28961625",
+    "title": "Mark",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6LTDv6XHiHN0N77QIFg2tidVvhh.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt37458112",
+    "title": "Kara",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/uIrFdMWlJFdc1jPBP9bxeaISCDj.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt37737315",
+    "title": "29",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/aQZ4OxzaYTN7cRN7fALi9BhPucp.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35992024",
+    "title": "Ugly Story",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/hzg1qQmlFF0h4iY6Vw06IcIng9a.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35518410",
+    "title": "Dridam",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9JqWaizfeplMDEZGuJAZZUO4Xtp.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33988385",
+    "title": "Karuppu",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Fantasy"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/4KZXlZ5tTT6ghbW77gS4hSLkCd7.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt37971394",
+    "title": "Blast",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/lpsUpXieodUhN6DlK9ZDnjkysLk.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt15327088",
+    "title": "Kantara",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jIsKmkxMzdCZ0Ux1GVSnu8m6Na6.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt9389998",
+    "title": "Pushpa: The Rise",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/4DpNRjV7ITZ1GzCvrvCk86th0w.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt30768979",
+    "title": "Aadarsha Kutumbam House No: 47 - AK47",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Family"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/icXcj5raB97nXpGU0AAwKZ9ZdYR.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt37645628",
+    "title": "Garividi Lakshmi",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Family"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qhZ01fVnKZ39zSboOgHWZ648wxa.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt26694732",
+    "title": "Janata Bar",
+    "year": 2025,
+    "type": "movie",
+    "genres": [],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/zUo1VGlqfmeSH3nLLEkuIjXGmJN.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt38984184",
+    "title": "418",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/oaZFZQtqQFQOdSoaZanDeNQZc25.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt10698680",
+    "title": "K.G.F: Chapter 2",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/khNVygolU0TxLIDWff5tQlAhZ23.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt7838252",
+    "title": "K.G.F: Chapter 1",
+    "year": 2018,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ltHlJwvxKv7d0ooCiKSAvfwV9tX.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt39378361",
+    "title": "Mayookha",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/7DPJPa3IX8jgthqK8sSnENrVzhA.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt39313274",
+    "title": "Son Of",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Family",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/fQGZgfMgSc2x2h2sKlh5KEPQh7b.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt39239818",
+    "title": "Haiku",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/thZGedKvZnnvuLpNWEA1nmalM7K.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt43723233",
+    "title": "Drones",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Fantasy",
+      "Horror",
+      "Mystery",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/k14luImbnzAhFZzqFKgvVrnOF4D.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35682855",
+    "title": "Anbil Avan",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Romance",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/2cN2WjL4xQvbJIhxSjGmhXL41rX.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt41740111",
+    "title": "Kiku Chiranjeevi",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/uAlTYjwLAX9VCP8mSbKDiKzkqcS.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt36915004",
+    "title": "#Cult",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/lU5R4437Dtgom9q5HVlt6ArxwcM.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33381528",
+    "title": "Premada Oorali",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Family"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/iPqNw8FDqi34SiB0z9BuYKFqPm3.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt34365591",
+    "title": "Mahavatar Narsimha",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Animation",
+      "Drama",
+      "Fantasy"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/eQKigyEgoisgvtLtLpSR94ghbcw.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt36451817",
+    "title": "Raakaasa",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Fantasy"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/sXwVJJMIPB4duU1mWbagt5ikUtq.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt26439764",
+    "title": "Kantara - A Legend: Chapter 1",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Fantasy"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ehQPboTPaIMkMUOoNOh8e7pZ5Rp.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt38916037",
+    "title": "Lenin Pandiyan",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qhvvef3ayMfnuA4wQcPscC8em0A.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt32324552",
+    "title": "Ranabaali",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "History"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/cXaCyYYbafVyMrs8rwKmxezBYPJ.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt27512908",
+    "title": "The Third Murder",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jNKwDvLdx81UqY4KVl0KybtSTqo.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33318732",
+    "title": "Jailer 2",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/upwdEyhhYZ7pT2hD535fr2MGfpx.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35019998",
+    "title": "Parasakthi",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "History",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/cpKJGYU8Z1iSXzkgDl8vhazk5EQ.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt15327256",
+    "title": "Viruman",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Family"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/d6kc9cgm9c3bVa3xWPM7Z15ZJQ0.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt45370533",
+    "title": "The Dark Heaven",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/xFr0Q7j2JmOwBJnvImIgTAWBk4U.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt30050236",
+    "title": "Mahendragiri Vaaraahi",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Fantasy",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/hYfu1SIE1wViNVPT0zdlqTwpPeb.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt30985064",
+    "title": "Madraskaaran",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/zw4imaAGB8cWa4mrwABxHiVS0KR.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt18933846",
+    "title": "Nooru Kodi Vaanavil",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/gSJodOp12s5qFU3pO9Cz1sjQSYZ.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt34284946",
+    "title": "I'm Game",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/h1ezPKcMYv5FHbHDuHcZfTbWTY5.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt36931126",
+    "title": "Immortal",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Fantasy",
+      "Horror",
+      "Romance",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/54rgidfb1yeNxmRI0iwCeYFzdRZ.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt44090278",
+    "title": "Baththa",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/n8Df1H1TmcmZfjGgWh5uQyRFzHy.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt15509506",
+    "title": "The 100",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/vY7OxwSmJdrdcNWVyimkly12ufe.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt38097205",
+    "title": "Meesaya Murukku 2",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qD1QwmInB9ezd2peVb5EbhaM4Mo.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt41221277",
+    "title": "Anakapalli",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ApPj1Gj7FhO10YUF3axKMhkjuTT.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt39239754",
+    "title": "Sigma",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/18Lhkc3nf92bY1cacQomXIqihhN.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt31841170",
+    "title": "Don't Trouble the Trouble",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Fantasy"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/A0uqqpeLhGfOsW6muky7xvLd8Qf.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33083471",
+    "title": "Funky",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/iICU2CBNat7q9tm88SzrUFwR1hA.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt22069414",
+    "title": "Kick",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/8s6s8PMGMDHkEPLhHiBLhaEfjFu.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt39182439",
+    "title": "Con City",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/pJ4UwvLpek1jK8d540Ho8xI08iL.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35668756",
+    "title": "Kattalan",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/53FATyQirV8BuBcrsQMGPvGKgCu.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt32237111",
+    "title": "Maa Inti Bangaram",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/iSRIxnizjINdc7Dy68HQRkcPSR2.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt5256640",
+    "title": "Lenin",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/rAHQviBq8Fxi20hNtHPGLnr4L0f.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt26445387",
+    "title": "I, Nobody",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qFJl3w9KpVXpfZ3rpmv7p0UYZkP.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35836025",
+    "title": "Vishwanath & Sons",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/mLsvCffzpxxDwC7yVLJSLLjgzoq.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt37510017",
+    "title": "Thudakkam",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/A8Y0QLNqaFvsergQe80tC6Nfa2k.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt42262473",
+    "title": "Modha Rathri",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Family"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3VuNFeniljhEe9MDW12MnDbETgH.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33379543",
+    "title": "Jana Nayagan",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jt8pfSIdi47YpFMMWVRr8w5u2S0.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt39108319",
+    "title": "Irumudi",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/dVFtTKMWW1aq7aWq30wjwOP6W3J.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt12472554",
+    "title": "Mahaan",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/rHcwUUy3gRVUEUepYOd7xkesiNf.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt34792531",
+    "title": "Avaraachan & Sons",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/xFCMObAyeWE7iWFH30XNiOjcWsv.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt32089596",
+    "title": "Comrade Kalyan",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/pvRJWA4WnaoPeQ7Fs7G9P7EKu6h.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt38915678",
+    "title": "Dorothy",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/o3r5DmWhOKdFmeIUoRJj4CvCqOP.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt25151410",
+    "title": "Demonte Colony 2",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/lZmH9hea8fstTK49fplSQS0NWUd.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt4701688",
+    "title": "Demonte Colony",
+    "year": 2015,
+    "type": "movie",
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/4v0rLDCAV0CuZTAoeu8CDPBkksB.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35694565",
+    "title": "#Single",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3cX5JISvLrOrwfb0gCOV7Mz7if0.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt11773426",
+    "title": "Kingdom",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6x0wmp2LlLqhEbd8XKjJpTHdHsT.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt31969655",
+    "title": "The Paradise",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/smghVMoMWSIFi5dgIz4w1UIcEcY.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt2691804",
+    "title": "Hari Hara Veera Mallu: Part 1 – Sword vs Spirit",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/mKM3yC7kepjfs8A723dqd9hOky8.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt32135720",
+    "title": "Mass Jathara",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qvSyQdI2Mlpa5X7dRDBmIi30oHT.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt11663228",
+    "title": "Jailer",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/pTmMxAHqX4vsIDE6HPPxOR0Q6TN.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt33095205",
+    "title": "Enna Vilai",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/NkklX4xp3BlLmlMT0LXehkStJZ.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt7294534",
+    "title": "Arjun Reddy",
+    "year": 2017,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/kHubDgL59I5hCn7ccBYvU7bKY1r.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt39283431",
+    "title": "Prathichaya",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/4VD2H8ZwFDORWCaYS5TbhMVPdAv.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt30413898",
+    "title": "Dacoit",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Romance",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/lbrnJY7E0a9xxgj2cotNp6YI4dz.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt10515398",
+    "title": "Pallichattambi",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/kT8sH49Yhn4QBzNJvrL0wUglE06.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35723557",
+    "title": "Idhayam Murali",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/89FVZLNurx7Y0lhGrwYXyRHmKnh.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt37894980",
+    "title": "Aasha",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/dZyMVwRhI0Y1ANDRM4sAk7P4hYC.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt35712605",
+    "title": "G.D.N",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/aAbvbKbNU6YyYDZ5ntSQcOygliw.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt37535100",
+    "title": "Bethlehem Kudumba Unit",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/uaSZiH6yoGaVJcqzKtrfSkqDuHX.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt7060344",
+    "title": "Ratsasan",
+    "year": 2018,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/mRObdeazn263na5zXzZSRJTBvi7.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt22797990",
+    "title": "Khalifa: The Ruler",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/cAl7uuRojdxysptYBj9Mg0czGmI.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt28541577",
+    "title": "Sardar 2",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/muGsRtsNrG1gnlF2fPYrBa4TGlr.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt36596965",
+    "title": "Mandaadi",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/cDFW9BI1PSqrBWu8W0ZoeUQivEM.jpg",
+    "industry": "South"
+  }
+]
