@@ -105,7 +105,6 @@ button,input,a{font:inherit;color:inherit}
 .latest-slider .movie-card{flex:0 0 132px;scroll-snap-align:start}
 .latest-empty{color:var(--muted);font-size:12.5px;padding:12px 2px}
 .filter-pill-reset{border:1px solid #354261;background:#161f33;color:var(--amber);font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer}
-.retry-btn{margin-top:16px;padding:10px 20px;border-radius:10px;border:0;background:var(--amber);color:#0b0d14;font-weight:800;font-size:13px;cursor:pointer}
 
 .poster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 @media(max-width:340px){.poster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -304,9 +303,9 @@ const API_BASES=[
 "https://streamx-api.pages.dev"
 ];
 
-const CACHE_KEY="fd66_thala66_json_v6";
-const COMMIT_CACHE_KEY="fd66_commits_v6";
-const SEEN_KEY="fd66_seen_items_v6";
+const CACHE_KEY="fd66_thala66_json_v5";
+const COMMIT_CACHE_KEY="fd66_commits_v5";
+const SEEN_KEY="fd66_seen_items_v5";
 const POSTER_KEY="fd66_streamx_v3";
 const WATCHLIST_KEY="fd66_watchlist_v1";
 
@@ -394,18 +393,6 @@ h^=str.charCodeAt(i);
 h=Math.imul(h,16777619);
 }
 return (h>>>0).toString(36);
-}
-
-/* SIMPLE CORS-SAFE FETCH WITH TIMEOUT (NO PREFLIGHT HEADERS) */
-async function safeFetch(url,timeoutMs=12000){
-if(typeof AbortController==="undefined")return fetch(url);
-const ctrl=new AbortController();
-const timer=setTimeout(()=>ctrl.abort(),timeoutMs);
-try{
-return await fetch(url,{signal:ctrl.signal});
-}finally{
-clearTimeout(timer);
-}
 }
 
 /* WEB SERIES PART / SEASON / EPISODE CLEANER */
@@ -502,7 +489,7 @@ async function api(path){
 let error;
 for(const base of API_BASES){
 try{
-const response=await safeFetch(base+path,10000);
+const response=await fetch(base+path);
 if(!response.ok)throw new Error("HTTP "+response.status);
 const data=await response.json();
 if(data.ok===false)throw new Error(data.error||"API error");
@@ -562,6 +549,7 @@ if(typeof patch!=="string"||!patch)return changedIds;
 const hunks=patch.split(/^@@.*@@.*$/m).slice(1);
 hunks.forEach(hunk=>{
 const lines=hunk.split("\n");
+/* Collect all removed lines (normalized without trailing commas/spaces) so comma-only edits are ignored */
 const removedNorms=new Set();
 lines.forEach(line=>{
 if(line.startsWith("-")&&!line.startsWith("---")){
@@ -576,10 +564,12 @@ if(!line.startsWith("+")||line.startsWith("+++"))continue;
 const added=line.slice(1);
 const normAdded=normDiffLine(added);
 
+/* Skip empty/bracket-only lines OR unchanged lines that only had a trailing comma added */
 if(isStructuralJsonLine(normAdded)||removedNorms.has(normAdded))continue;
 
 let foundIds=extractIdentifiersFromLine(added);
 
+/* If a sub-field inside an existing object changed (e.g. playUrl/poster/rating), scan strictly within that same { ... } object */
 if(!foundIds.length&&/^\s*"[^"]+"\s*:/.test(added)){
 for(let back=1;back<=8&&i-back>=0;back++){
 const prev=lines[i-back].replace(/^[+\- ]/,"");
@@ -614,7 +604,10 @@ updates:cached?.updates||{itemDates:{}}
 };
 
 try{
-const listRes=await safeFetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits?sha="+BRANCH+"&per_page=8",6000);
+const listRes=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits?sha="+BRANCH+"&per_page=15&t="+Date.now(),{
+headers:{"Accept":"application/vnd.github+json"},
+cache:"no-store"
+});
 if(!listRes.ok)return fallbackResult;
 const commits=await listRes.json();
 if(!Array.isArray(commits)||!commits.length)return fallbackResult;
@@ -634,11 +627,14 @@ if(!k)return;
 if(!prevItemDates[k]||ms>prevItemDates[k])prevItemDates[k]=ms;
 };
 
-/* Keep API calls low (max 4 unprocessed commits) so GitHub rate limit is never hit */
-const toFetch=commits.slice(0,6).filter(c=>!processedShas.has(c.sha)).slice(0,4);
+/* Only fetch commit details for commits we haven't processed yet */
+const toFetch=commits.slice(0,12).filter(c=>!processedShas.has(c.sha)).slice(0,8);
 const details=await Promise.all(toFetch.map(async c=>{
 try{
-const r=await safeFetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits/"+c.sha,6000);
+const r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits/"+c.sha,{
+headers:{"Accept":"application/vnd.github+json"},
+cache:"no-store"
+});
 return r.ok?await r.json():null;
 }catch(e){return null;}
 }));
@@ -655,6 +651,7 @@ c.files.forEach(f=>{
 const fname=String(f.filename||"").replace(/^\/+/,"");
 if(!isTrackedRepoFile(fname))return;
 
+/* Direct HTML file added/edited */
 if(/\.html?$/i.test(fname)){
 const base=fname.split("/").pop().replace(/\.html?$/i,"");
 const stamp=baseMs+(++lineOrder);
@@ -666,6 +663,7 @@ if(normBase)markStamp("norm:"+normBase,stamp);
 return;
 }
 
+/* JSON file edited -> mark ONLY the exact added/modified entries inside the patch */
 if(/\.json$/i.test(fname)&&typeof f.patch==="string"&&f.patch){
 const changedIds=parsePatchForChangedItems(f.patch);
 changedIds.forEach(id=>{
@@ -684,35 +682,12 @@ return fallbackResult;
 }
 }
 
-/* MULTI-FALLBACK REPO PATH DISCOVERY (NO PREFLIGHT HEADERS) */
-async function listViaGitHubContents(dir,depth=0){
-if(depth>2)return [];
-try{
-const res=await safeFetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+encodePath(dir)+"?ref="+BRANCH,7000);
-if(!res.ok)return [];
-const items=await res.json();
-if(!Array.isArray(items))return [];
-const found=[];
-const subDirs=[];
-items.forEach(x=>{
-if(x.type==="file"&&x.path)found.push(x.path);
-else if(x.type==="dir"&&x.path)subDirs.push(x.path);
-});
-if(subDirs.length&&depth<2){
-const nested=await Promise.all(subDirs.map(d=>listViaGitHubContents(d,depth+1)));
-nested.forEach(arr=>found.push(...arr));
-}
-return found;
-}catch(e){return [];}
-}
-
+/* DISCOVER ALL JSON (AND BACKUP HTML/IMAGE) FILES UNDER Movies/ AND Web Series/ */
 async function fetchRepoPaths(force=false,refSha=""){
 const ref=refSha||BRANCH;
-
-/* 1. Try GitHub Recursive Tree (instant updates) */
 try{
-const url="https://api.github.com/repos/"+OWNER+"/"+REPO+"/git/trees/"+ref+"?recursive=1";
-const res=await safeFetch(url,8000);
+const url="https://api.github.com/repos/"+OWNER+"/"+REPO+"/git/trees/"+ref+"?recursive=1"+(force?"&t="+Date.now():"");
+const res=await fetch(url,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
 if(res.ok){
 const data=await res.json();
 if(Array.isArray(data.tree)){
@@ -721,28 +696,10 @@ return data.tree.filter(x=>x.type==="blob").map(x=>String(x.path||"").replace(/^
 }
 }catch(e){}
 
-/* 2. Fallback: jsDelivr Flat File List (unlimited, no rate limit, always @main) */
-try{
-const res=await safeFetch("https://data.jsdelivr.com/v1/packages/gh/"+OWNER+"/"+REPO+"@"+BRANCH+"?structure=flat",9000);
-if(res.ok){
+const res=await fetch("https://data.jsdelivr.net/v1/packages/gh/"+OWNER+"/"+REPO+"@"+ref+"?structure=flat",{cache:"no-store"});
+if(!res.ok)throw new Error("Repo file list unavailable (HTTP "+res.status+")");
 const data=await res.json();
-if(Array.isArray(data.files)){
-return data.files.map(x=>String(x.name||"").replace(/^\/+/,""));
-}
-}
-}catch(e){}
-
-/* 3. Fallback: GitHub Contents API for Movies/ and Web Series/ */
-try{
-const [mFiles,sFiles]=await Promise.all([
-listViaGitHubContents("Movies",0),
-listViaGitHubContents("Web Series",0)
-]);
-const combined=[...mFiles,...sFiles];
-if(combined.length)return combined;
-}catch(e){}
-
-throw new Error("Could not connect to GitHub / jsDelivr. Please check your internet connection and tap Retry.");
+return (data.files||[]).map(x=>String(x.name||"").replace(/^\/+/,""));
 }
 
 async function fetchJSONFile(filePath,force=false,refSha=""){
@@ -751,12 +708,12 @@ const urls=[];
 if(refSha){
 urls.push("https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+refSha+"/"+ep);
 }
-urls.push("https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/"+ep+(force?"?t="+Date.now():""));
-urls.push("https://cdn.jsdelivr.net/gh/"+OWNER+"/"+REPO+"@"+BRANCH+"/"+ep);
+urls.push("https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/"+ep+"?t="+Date.now());
+urls.push("https://cdn.jsdelivr.net/gh/"+OWNER+"/"+REPO+"@"+(refSha||BRANCH)+"/"+ep);
 
 for(const url of urls){
 try{
-const res=await safeFetch(url,10000);
+const res=await fetch(url,{cache:"no-store"});
 if(!res.ok)continue;
 const data=await res.json();
 if(data!==null&&typeof data==="object")return {path:filePath,data};
@@ -1145,6 +1102,7 @@ item.updatedMs=nowMs;
 item.isLatest=true;
 }
 }else if(prevSeen.sig!==itemSig){
+/* Only this exact modified item gets promoted to Latest */
 const detectedMs=item.updatedMs>(prevSeen.ms||0)?item.updatedMs:nowMs;
 item.updatedMs=detectedMs;
 item.isLatest=true;
@@ -1207,7 +1165,7 @@ partPlayMap.set(pt.path.replace(/\.html?$/i,"").toLowerCase(),{item:x,part:pt});
 }
 });
 
-/* STRICT Latest Updates: ONLY items genuinely added/updated */
+/* STRICT Latest Updates: ONLY items genuinely added/updated (never unrelated items from edited JSON) */
 const latestSet=new Map();
 mergedMap.forEach((item,k)=>{
 if(item.updatedMs>0||item.isLatest)latestSet.set(k,item);
@@ -1755,7 +1713,7 @@ const urls=directUrl?[directUrl]:[
 ];
 for(const url of urls){
 try{
-const res=await safeFetch(url,10000);if(!res.ok)continue;
+const res=await fetch(url);if(!res.ok)continue;
 const html=await res.text();
 const ttInside=extractTT(html);
 if(ttInside){
@@ -1944,9 +1902,7 @@ render();
 }catch(e){
 $("redirectScreen").classList.remove("show");
 $("sectionCount").textContent="Error";
-$("content").innerHTML='<div class="status">Data load failed.<br>'+esc(e.message)+'<br><br>Check that Filmyduniya66/Thala66-Player repo is public and Movies / Web Series folders have valid JSON files.<br><button class="retry-btn" id="retryLoadBtn">↻ Retry</button></div>';
-const rBtn=$("retryLoadBtn");
-if(rBtn)rBtn.onclick=()=>{$("sectionCount").textContent="Loading...";$("content").innerHTML='<div class="status">Loading collection...</div>';init();};
+$("content").innerHTML='<div class="status">Data load failed.<br>'+esc(e.message)+'<br><br>Check that Filmyduniya66/Thala66-Player repo is public and Movies / Web Series folders have valid JSON files.</div>';
 }
 }
 init();
