@@ -1,15 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>FILMYDUNIYA66</title>
 <style>
 :root{--bg:#080b12;--card:#151b28;--gold:#f5c451;--muted:#9ba6b8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
 header{padding:20px 15px;background:linear-gradient(120deg,#171c2a,#080b12);border-bottom:1px solid #303746}
+header a{text-decoration:none}
 .logo{font-size:24px;font-weight:900;color:var(--gold)}
 .sub{font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:2px}
 main{padding:15px;max-width:1100px;margin:auto}
@@ -20,36 +21,51 @@ h2{font-size:19px;margin:20px 0 12px}
 .folder b{display:block;font-size:15px;margin-top:9px}
 .folder small{color:var(--muted);font-size:11px}
 .folder .ico{font-size:25px}
-.folder.active{border-color:var(--gold);background:#29251b}
-.sectionhead{display:flex;justify-content:space-between;align-items:center}
-.back{background:#252e40;color:white;border:0;padding:9px 13px;border-radius:8px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back{background:#252e40;color:white;border:0;padding:9px 13px;border-radius:8px;text-decoration:none;font-size:13px;cursor:pointer;display:inline-block}
 .movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.movie{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid #273044}
-.poster{height:190px;background:linear-gradient(145deg,#29354b,#101622);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;position:relative}
+.movie{display:block;text-decoration:none;color:white;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid #273044;transition:transform .15s,border-color .15s}
+.movie:active,.movie:hover{border-color:var(--gold);transform:translateY(-2px)}
+.poster{height:210px;background:linear-gradient(145deg,#29354b,#101622);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
 .poster img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.poster span{font-size:35px;opacity:.5}
+.poster span{font-size:38px;opacity:.5}
 .movieinfo{padding:11px}
-.movieinfo b{font-size:13px;line-height:1.4;display:block}
-.movieinfo small{color:var(--muted);font-size:11px}
-.quality{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.quality a{background:var(--gold);color:#151515;text-decoration:none;padding:8px 9px;border-radius:7px;font-size:11px;font-weight:bold}
+.movieinfo b{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.movieinfo small{color:var(--muted);font-size:11px;display:block;margin-top:5px}
+
+/* Alag Download Page Styles */
+.detail-box{background:var(--card);border:1px solid #273044;border-radius:14px;padding:18px;max-width:650px;margin:14px auto 0}
+.detail-poster{width:100%;max-width:250px;aspect-ratio:2/3;margin:0 auto 16px;border-radius:12px;background:linear-gradient(145deg,#29354b,#101622);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid #303b50}
+.detail-poster img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.detail-poster span{font-size:50px;opacity:.5}
+.detail-title{font-size:19px;line-height:1.4;text-align:center;margin:0 0 8px}
+.detail-meta{text-align:center;color:var(--muted);font-size:12px;margin-bottom:18px}
+.dl-heading{font-size:14px;color:var(--gold);margin:0 0 10px;text-transform:uppercase;letter-spacing:1px}
+.quality-list{display:flex;flex-direction:column;gap:10px}
+.quality-list a{display:block;text-align:center;background:var(--gold);color:#151515;text-decoration:none;padding:13px 14px;border-radius:10px;font-size:14px;font-weight:bold}
+.quality-list a:active{opacity:.85}
+
 .empty{text-align:center;color:var(--muted);padding:35px 10px}
 .hidden{display:none!important}
 footer{text-align:center;color:#677386;padding:25px;font-size:11px}
-@media(min-width:650px){.folders{grid-template-columns:repeat(3,1fr)}.movies{grid-template-columns:repeat(4,1fr)}.poster{height:230px}}
+@media(min-width:650px){.folders{grid-template-columns:repeat(3,1fr)}.movies{grid-template-columns:repeat(4,1fr)}.poster{height:250px}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">🔥 FILMYDUNIYA66</div>
- <div class="sub">MOVIES • SERIES • ENTERTAINMENT</div>
+ <a href="?" id="brandLink">
+  <div class="logo">🔥 FILMYDUNIYA66</div>
+  <div class="sub">MOVIES • SERIES • ENTERTAINMENT</div>
+ </a>
 </header>
 <main>
- <input class="search" id="search" placeholder="🔍 Search movies or series..." oninput="render()">
+ <input class="search" id="search" placeholder="🔍 Search movies or series..." oninput="handleSearch()">
+
  <section id="home">
   <h2>📁 Browse Collections</h2>
   <div class="folders" id="folders"></div>
  </section>
+
  <section id="listing" class="hidden">
   <div class="sectionhead">
    <h2 id="heading">Movies</h2>
@@ -57,6 +73,14 @@ footer{text-align:center;color:#677386;padding:25px;font-size:11px}
   </div>
   <div class="movies" id="movies"></div>
  </section>
+
+ <section id="detail" class="hidden">
+  <div class="sectionhead">
+   <a id="detailBack" class="back" href="?">← Back</a>
+  </div>
+  <div id="detailContent"></div>
+ </section>
+
  <div id="status" class="empty">Loading collection...</div>
 </main>
 <footer>© FILMYDUNIYA66 • Powered by Thala66</footer>
@@ -64,6 +88,9 @@ footer{text-align:center;color:#677386;padding:25px;font-size:11px}
 <script>
 const JSON_URL =
 "https://raw.githubusercontent.com/Filmyduniya66/Thala66-Player/main/pixeldrain/pixeldrain.json";
+
+// Optional: Jo JSON ma poster link na hoy to free TMDB API key ahiya mukvathi auto poster aavi jase
+const TMDB_API_KEY = "";
 
 const categories = [
  {id:"Bollywood",icon:"🎬",desc:"Hindi Movies"},
@@ -80,7 +107,6 @@ let selected="";
 function classify(name,item){
  const s=(name+" "+(item?.category||"")).toLowerCase();
 
- // Explicit category in JSON takes priority
  if(item && typeof item==="object" && item.category){
   const c=item.category.toLowerCase();
   if(c.includes("mcu")||c.includes("marvel"))return "MCU";
@@ -116,12 +142,88 @@ function getQualities(item){
  if(item.downloads && typeof item.downloads==="object")obj=item.downloads;
  return Object.entries(obj).filter(([k,v])=>
   typeof v==="string" && /^https?:\/\//i.test(v) &&
-  !["poster","category","year","title"].includes(k.toLowerCase())
+  !["poster","poster_url","image","img","thumb","thumbnail","category","year","title"].includes(k.toLowerCase())
  );
 }
 
-function posterUrl(item){
- return item.poster || item.poster_url || "";
+function rawPosterUrl(item){
+ let u = item.poster || item.poster_url || item.image || item.img || item.thumb || item.thumbnail || "";
+ u = String(u).trim();
+ if(!u) return "";
+ if(u.startsWith("//")) u = "https:" + u;
+ return /^https?:\/\//i.test(u) ? u : "";
+}
+
+function proxiedPoster(raw){
+ return "https://wsrv.nl/?url=" + encodeURIComponent(raw) + "&w=500&output=webp";
+}
+
+function cleanTitle(raw){
+ return String(raw)
+  .split(/(?:\b(?:19|20)\d{2}\b|dual\s*audio|hindi|tamil|telugu|malayalam|kannada|english|web[- ]?dl|hdrip|ds4k|esub|movie|filmycab|season|s0?\d)/i)[0]
+  .replace(/[-_().]/g," ")
+  .replace(/\s+/g," ")
+  .trim();
+}
+
+async function fetchTmdbPoster(title, box){
+ if(!TMDB_API_KEY || !box) return;
+ const q = cleanTitle(title);
+ if(!q) return;
+ const cacheKey = "fd66_poster_" + q.toLowerCase();
+ let url = localStorage.getItem(cacheKey);
+ if(url === null){
+  try{
+   const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`);
+   const j = await res.json();
+   const hit = (j.results || []).find(r => r.poster_path);
+   url = hit ? `https://image.tmdb.org/t/p/w500${hit.poster_path}` : "";
+   localStorage.setItem(cacheKey, url);
+  }catch(e){ url = ""; }
+ }
+ if(url && !box.querySelector("img")){
+  const img = document.createElement("img");
+  img.src = url;
+  img.loading = "lazy";
+  img.referrerPolicy = "no-referrer";
+  img.onerror = () => img.remove();
+  box.appendChild(img);
+ }
+}
+
+function imgFallback(img){
+ const box = img.parentElement;
+ if(!img.dataset.triedRaw && img.dataset.raw){
+  img.dataset.triedRaw = "1";
+  img.src = img.dataset.raw;
+  return;
+ }
+ const title = img.dataset.title || "";
+ img.remove();
+ if(TMDB_API_KEY && title) fetchTmdbPoster(title, box);
+}
+
+function buildPosterHtml(item, title){
+ const raw = rawPosterUrl(item);
+ if(!raw){
+  return `<span>🎬</span>`;
+ }
+ return `<span>🎬</span>
+  <img src="${safe(proxiedPoster(raw))}"
+       data-raw="${safe(raw)}"
+       data-title="${safe(title)}"
+       loading="lazy"
+       referrerpolicy="no-referrer"
+       onerror="imgFallback(this)">`;
+}
+
+function fillMissingPosters(){
+ if(!TMDB_API_KEY) return;
+ document.querySelectorAll("[data-auto-poster]").forEach(box=>{
+  if(!box.querySelector("img")){
+   fetchTmdbPoster(box.dataset.autoPoster, box);
+  }
+ });
 }
 
 function renderFolders(){
@@ -138,9 +240,12 @@ function renderFolders(){
 function openFolder(id){
  selected=id;
  document.getElementById("home").classList.add("hidden");
+ document.getElementById("detail").classList.add("hidden");
  document.getElementById("listing").classList.remove("hidden");
+ document.getElementById("search").classList.remove("hidden");
  document.getElementById("heading").textContent=id;
  document.getElementById("search").value="";
+ history.replaceState(null,"","?cat="+encodeURIComponent(id));
  render();
 }
 
@@ -148,37 +253,94 @@ function goHome(){
  selected="";
  document.getElementById("home").classList.remove("hidden");
  document.getElementById("listing").classList.add("hidden");
+ document.getElementById("detail").classList.add("hidden");
+ document.getElementById("search").classList.remove("hidden");
  document.getElementById("search").value="";
+ history.replaceState(null,"",location.pathname);
  renderFolders();
  document.getElementById("status").textContent="";
 }
 
-function render(){
- if(!selected)return;
+function handleSearch(){
+ const q = document.getElementById("search").value.trim();
+ if(!selected && q){
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("listing").classList.remove("hidden");
+  document.getElementById("heading").textContent = "Search Results";
+  render(true);
+ } else if(!selected && !q){
+  goHome();
+ } else {
+  render(false);
+ }
+}
+
+function render(searchAll=false){
  const q=document.getElementById("search").value.toLowerCase();
- const list=getEntries().filter(([name,item])=>
-  classify(name,item)===selected && name.toLowerCase().includes(q)
- );
+ const list=getEntries().filter(([name,item])=>{
+  const catOk = searchAll ? true : classify(name,item)===selected;
+  const title=(item.title||name).toLowerCase();
+  return catOk && (name.toLowerCase().includes(q) || title.includes(q));
+ });
+
  document.getElementById("movies").innerHTML=list.map(([name,item])=>{
-  const qualities=getQualities(item);
-  const poster=posterUrl(item);
   const title=item.title||name;
-  const links=qualities.map(([quality,url])=>
-   `<a href="${safe(url)}" target="_blank" rel="noopener">⬇ ${safe(quality)}</a>`
-  ).join("");
-  return `<article class="movie">
-   <div class="poster">
-    <span>🎬</span>
-    ${poster?`<img src="${safe(poster)}" loading="lazy" onerror="this.remove()">`:""}
+  const cat=selected || classify(name,item);
+  const movieLink=`?movie=${encodeURIComponent(name)}&cat=${encodeURIComponent(cat)}`;
+  return `<a class="movie" href="${safe(movieLink)}">
+   <div class="poster" data-auto-poster="${safe(title)}">
+    ${buildPosterHtml(item, title)}
    </div>
    <div class="movieinfo">
     <b>${safe(title)}</b>
-    <small>${safe(item.year||"FILMYDUNIYA66")}</small>
-    <div class="quality">${links||"<small>No download links</small>"}</div>
+    <small>${safe(item.year||cat)}</small>
    </div>
-  </article>`;
+  </a>`;
  }).join("");
- document.getElementById("status").textContent=list.length?"": "No movies found in this folder.";
+
+ document.getElementById("status").textContent=list.length?"":"No movies found.";
+ fillMissingPosters();
+}
+
+function renderDetail(movieKey, cat){
+ const item = data[movieKey];
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("listing").classList.add("hidden");
+ document.getElementById("search").classList.add("hidden");
+ document.getElementById("detail").classList.remove("hidden");
+ document.getElementById("status").textContent="";
+
+ const backUrl = cat ? `?cat=${encodeURIComponent(cat)}` : location.pathname;
+ document.getElementById("detailBack").href = backUrl;
+
+ if(!item){
+  document.getElementById("detailContent").innerHTML = `<div class="empty">Movie not found.</div>`;
+  return;
+ }
+
+ const title = item.title || movieKey;
+ const category = cat || classify(movieKey, item);
+ const qualities = getQualities(item);
+ document.title = `${title} - FILMYDUNIYA66`;
+
+ const linksHtml = qualities.length
+  ? qualities.map(([quality, url])=>
+     `<a href="${safe(url)}" target="_blank" rel="noopener">⬇ ${safe(quality)}</a>`
+    ).join("")
+  : `<div class="empty">No download links available.</div>`;
+
+ document.getElementById("detailContent").innerHTML = `
+  <div class="detail-box">
+   <div class="detail-poster" data-auto-poster="${safe(title)}">
+    ${buildPosterHtml(item, title)}
+   </div>
+   <h1 class="detail-title">${safe(title)}</h1>
+   <div class="detail-meta">${safe(category)}${item.year ? " • " + safe(item.year) : ""} • FILMYDUNIYA66</div>
+   <div class="dl-heading">Download Links</div>
+   <div class="quality-list">${linksHtml}</div>
+  </div>
+ `;
+ fillMissingPosters();
 }
 
 function safe(s){
@@ -192,8 +354,20 @@ async function load(){
   const r=await fetch(JSON_URL+"?t="+Date.now());
   if(!r.ok)throw new Error("JSON HTTP "+r.status);
   data=await r.json();
-  renderFolders();
+
+  const params = new URLSearchParams(location.search);
+  const movieKey = params.get("movie");
+  const cat = params.get("cat");
+
   document.getElementById("status").textContent="";
+
+  if(movieKey){
+   renderDetail(movieKey, cat);
+  } else if(cat && categories.some(c=>c.id===cat)){
+   openFolder(cat);
+  } else {
+   renderFolders();
+  }
  }catch(e){
   document.getElementById("status").textContent="JSON load error. Check GitHub JSON file.";
  }
