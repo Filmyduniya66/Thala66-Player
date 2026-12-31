@@ -1,5 +1,171 @@
 [
   {
+    "id": "tt30447822",
+    "title": "Hai Jawani Toh Ishq Hona Hai",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/vmlJvz6qVzYgei2V74GvnmcuQfW.jpg",
+    "industry": "Bollywood"
+  },
+  {
+    "id": "tt33334267",
+    "title": "Bharat Bhhagya Viddhaata",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/tf5lLrrikOswHKHpzW0UiHycJEx.jpg",
+    "industry": "Bollywood"
+  },
+  {
+    "id": "tt4022278",
+    "title": "Fever",
+    "year": 2016,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Mystery"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qQAlVN4rgMpkFKJLdkRndG6Mi6N.jpg",
+    "industry": "Bollywood"
+  },
+  {
+    "id": "tt41110859",
+    "title": "Aakhri Sawal",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9CXBZH6sRJpFTMSaY3wj1jx98F4.jpg",
+    "industry": "Bollywood"
+  },
+  {
+    "id": "tt11112532",
+    "title": "Agra",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/biX8D3kSh4HuZzf1r0ynRgaEJte.jpg",
+    "industry": "Bollywood"
+  },
+  {
+    "id": "tt5784852",
+    "title": "Tera Intezaar",
+    "year": 2017,
+    "type": "movie",
+    "genres": [
+      "Romance",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/nl00RCslUwrzMPlp9qCr7ExbgWu.jpg",
+    "industry": "Bollywood"
+  },
+  {
+    "id": "tt34498111",
+    "title": "Chand Mera Dil",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6JQD3eA3QDcC1sURMvSO543dZXv.jpg",
+    "industry": "Bollywood"
+  },
+  {
+    "id": "tt1740710",
+    "title": "Mere Brother Ki Dulhan",
+    "year": 2011,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/xPOnbPiAVkRu6GIHDnsyRl3Kb0K.jpg",
+    "industry": "Bollywood"
+  },
+  {
+    "id": "tt8907986",
+    "title": "Angrezi Medium",
+    "year": 2020,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/hT41Fi3NAqkPpNkWt7imaOtxGDP.jpg",
+    "industry": "Bollywood"
+  },
+  {
+    "id": "tt2461132",
+    "title": "Happy New Year",
+    "year": 2014,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Crime"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/5kv0trpR00030JmZbLnLMBKIrtD.jpg",
+    "industry": "Bollywood"
+  },
+  {
+    "id": "tt32447822",
+    "title": "Love in Vietnam",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/or5aCixxUZOrPoE2LFw1PLMiZWV.jpg",
+    "industry": "Bollywood"
+  },
+  {
     "id": "tt4169250",
     "title": "M.S. Dhoni: The Untold Story",
     "year": 2016,
@@ -1151,21 +1317,6 @@
       "Telugu"
     ],
     "poster": "https://image.tmdb.org/t/p/w342/fp5EAKE8nTx402n1fWz55QsuYY9.jpg",
-    "industry": "Bollywood"
-  },
-  {
-    "id": "tt30447822",
-    "title": "Hai Jawani Toh Ishq Hona Hai",
-    "year": 2026,
-    "type": "movie",
-    "genres": [
-      "Comedy",
-      "Romance"
-    ],
-    "languages": [
-      "Hindi"
-    ],
-    "poster": "https://image.tmdb.org/t/p/w342/vmlJvz6qVzYgei2V74GvnmcuQfW.jpg",
     "industry": "Bollywood"
   },
   {
