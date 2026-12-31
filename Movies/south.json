@@ -106,5 +106,28 @@
     "language": "Unknown",
     "category": "South",
     "path": "Movies/South Movies/Siddharth/Takkar (2023).html"
-  }
+  }, 
+{
+  "title": "K.G.F: Chapter 1 (2018)",
+  "tt": "tt7838252",
+  "year": "2018",
+  "type": "movie",
+  "folder": "Movies/South",
+  "languages": ["Hindi", "Kannada"],
+  "genres": ["Action", "Crime", "Drama"],
+  "updatedAt": "2026-12-31T10:48:00+05:30",
+  "isLatest": true
+},
+{
+  "title": "K.G.F: Chapter 2 (2022)",
+  "tt": "tt10698680",
+  "year": "2022",
+  "type": "movie",
+  "folder": "Movies/South",
+  "languages": ["Hindi", "Kannada"],
+  "genres": ["Action", "Crime", "Drama"],
+  "updatedAt": "2026-12-31T10:49:00+05:30",
+  "isLatest": true
+}
+
 ]
