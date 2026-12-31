@@ -4342,105 +4342,21 @@
     "industry": "Hollywood"
   },
   {
-    "id": "tt0241527",
-    "title": "Harry Potter and the Sorcerer's Stone",
-    "year": 2001,
+    "id": "tt1201607",
+    "title": "Harry Potter and the Deathly Hallows: Part 2",
+    "year": 2011,
     "type": "movie",
     "genres": [
       "Adventure",
-      "Family",
       "Fantasy"
     ],
     "languages": [
       "English",
-      "Hindi"
+      "Hindi",
+      "Tamil",
+      "Telugu"
     ],
-    "poster": "",
-    "industry": "Hollywood"
-  },
-  {
-    "id": "tt0295297",
-    "title": "Harry Potter and the Chamber of Secrets",
-    "year": 2002,
-    "type": "movie",
-    "genres": [
-      "Adventure",
-      "Family",
-      "Fantasy"
-    ],
-    "languages": [
-      "English",
-      "Hindi"
-    ],
-    "poster": "",
-    "industry": "Hollywood"
-  },
-  {
-    "id": "tt0304141",
-    "title": "Harry Potter and the Prisoner of Azkaban",
-    "year": 2004,
-    "type": "movie",
-    "genres": [
-      "Adventure",
-      "Family",
-      "Fantasy"
-    ],
-    "languages": [
-      "English",
-      "Hindi"
-    ],
-    "poster": "",
-    "industry": "Hollywood"
-  },
-  {
-    "id": "tt0330373",
-    "title": "Harry Potter and the Goblet of Fire",
-    "year": 2005,
-    "type": "movie",
-    "genres": [
-      "Adventure",
-      "Family",
-      "Fantasy"
-    ],
-    "languages": [
-      "English",
-      "Hindi"
-    ],
-    "poster": "",
-    "industry": "Hollywood"
-  },
-  {
-    "id": "tt0373889",
-    "title": "Harry Potter and the Order of the Phoenix",
-    "year": 2007,
-    "type": "movie",
-    "genres": [
-      "Adventure",
-      "Family",
-      "Fantasy"
-    ],
-    "languages": [
-      "English",
-      "Hindi"
-    ],
-    "poster": "",
-    "industry": "Hollywood"
-  },
-  {
-    "id": "tt0417741",
-    "title": "Harry Potter and the Half-Blood Prince",
-    "year": 2009,
-    "type": "movie",
-    "genres": [
-      "Adventure",
-      "Family",
-      "Fantasy"
-    ],
-    "languages": [
-      "English",
-      "Hindi"
-    ],
-    "poster": "",
+    "poster": "https://image.tmdb.org/t/p/w342/c54HpQmuwXjHq2C9wmoACjxoom3.jpg",
     "industry": "Hollywood"
   },
   {
@@ -4450,31 +4366,123 @@
     "type": "movie",
     "genres": [
       "Adventure",
-      "Family",
       "Fantasy"
     ],
     "languages": [
       "English",
-      "Hindi"
+      "Hindi",
+      "Tamil",
+      "Telugu"
     ],
-    "poster": "",
+    "poster": "https://image.tmdb.org/t/p/w342/iGoXIpQb7Pot00EEdwpwPajheZ5.jpg",
     "industry": "Hollywood"
   },
   {
-    "id": "tt1201607",
-    "title": "Harry Potter and the Deathly Hallows: Part 2",
-    "year": 2011,
+    "id": "tt0417741",
+    "title": "Harry Potter and the Half-Blood Prince",
+    "year": 2009,
     "type": "movie",
     "genres": [
       "Adventure",
-      "Family",
       "Fantasy"
     ],
     "languages": [
       "English",
-      "Hindi"
+      "Hindi",
+      "Tamil",
+      "Telugu"
     ],
-    "poster": "",
+    "poster": "https://image.tmdb.org/t/p/w342/z7uo9zmQdQwU5ZJHFpv2Upl30i1.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0373889",
+    "title": "Harry Potter and the Order of the Phoenix",
+    "year": 2007,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/5aOyriWkPec0zUDxmHFP9qMmBaj.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0330373",
+    "title": "Harry Potter and the Goblet of Fire",
+    "year": 2005,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/fECBtHlr0RB3foNHDiCBXeg9Bv9.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0304141",
+    "title": "Harry Potter and the Prisoner of Azkaban",
+    "year": 2004,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/aWxwnYoe8p2d2fcxOqtvAtJ72Rw.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0295297",
+    "title": "Harry Potter and the Chamber of Secrets",
+    "year": 2002,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/sdEOH0992YZ0QSxgXNIGLq1ToUi.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt0241527",
+    "title": "Harry Potter and the Philosopher's Stone",
+    "year": 2001,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg",
     "industry": "Hollywood"
   }
 ]

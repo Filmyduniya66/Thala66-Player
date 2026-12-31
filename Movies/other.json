@@ -1,1 +1,1292 @@
-
+[
+  {
+    "id": "tt31951179",
+    "title": "Jongli",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/y6AGAsNYdNcGL9CxF41QOZ1d04g.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt21237030",
+    "title": "Carter",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Korean"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/uzAh3Ub2YttCz13cnyB9PvhpmIL.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt13611770",
+    "title": "Seoul Vibe",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Crime"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Korean"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/txaOvJ6HURmqFbpVtJezWNWqaR4.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt38958590",
+    "title": "Mission: Cross 2",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Korean"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/4Yfg0RyYgGft8BdQE9npHmZb9c0.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt33029380",
+    "title": "Marsupilami",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Adventure",
+      "Comedy",
+      "Family"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "French"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/kMhVs1XqmzXlD0mDQ4rTJh4Kvf1.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt26350277",
+    "title": "Ballerina",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Korean"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/oE7xtGDqZnr7tFHfwb8oM9iRW6H.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt24870072",
+    "title": "Locked In",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/blQaj6biyBMLo34cuFKKwbgjIBz.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt39018561",
+    "title": "Sengkolo: Petaka Satu Suro",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/aIUwa380i4HNaLyQFfzHjP9WZlN.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt0443584",
+    "title": "Melissa P.",
+    "year": 2005,
+    "type": "movie",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "IT"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/7gzvKhFsLvGM5mf5h0Z2nWtn8uJ.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt0364569",
+    "title": "Oldboy",
+    "year": 2003,
+    "type": "movie",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Korean"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/pWDtjs568ZfOTMbURQBYuT4Qxka.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt30515931",
+    "title": "Mission: Cross",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Korean"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/aE9WqOApdRYsowsGE0118dyA4c9.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt39227595",
+    "title": "The Night Mother Returns Home",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/a0SQm1YLYvzBGbigpFWzLWjPX9v.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt41228546",
+    "title": "Sultana",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Music"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/kz8c0LVbhinCLGTwuRIPvyCax1V.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt34336331",
+    "title": "The Bodyguard",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/xbMFxU9EeAmOFAByonIGFYD9szx.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt38973703",
+    "title": "Proxies",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Spanish"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/fRgomFlxYExJnCfjBmsXNoQyf6q.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt4357198",
+    "title": "How to Make a Killing",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/vxMeKC7o5Gi8IHMi6lUgsdprTqv.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt15574124",
+    "title": "Peaky Blinders: The Immortal Man",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/gRMalasZEzsZi4w2VFuYusfSfqf.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt21909764",
+    "title": "My Fault",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/w46Vw536HwNnEzOa7J24YH9DPRS.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt32434379",
+    "title": "My Fault: London",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ttN5D6GKOwKWHmCzDGctAvaNMAi.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt33311244",
+    "title": "Our Fault",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada",
+      "Spanish"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/yzqHt4m1SeY9FbPrfZ0C2Hi9x1s.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt34375721",
+    "title": "Operation Kabul",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "History",
+      "War"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "HU"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3cnmJVJA3CGVBYdSOrniTuPeuCM.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt1726592",
+    "title": "Before I Go to Sleep",
+    "year": 2014,
+    "type": "movie",
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/1sSWpTupVixOanIpZdLGzsKvcZS.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt39107065",
+    "title": "My Crazy Feminist Girlfriend",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Japanese"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/wifnHZrBBmCdV3qlnFNQVoOV2su.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt27369017",
+    "title": "Hope",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Mystery",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Korean"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6VY1ZKgpsc8CfGsQcCGiYEgHdH0.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt13609648",
+    "title": "Sense and Sensibility",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/czsyPHosFNbh4PPqXfqWu1aBXnA.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt39749979",
+    "title": "My Dearest Assassin",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "TH"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ul4dQcA68mtSx8J56N5gEcaCCtP.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt14140954",
+    "title": "Mission: Possible",
+    "year": 2021,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Korean"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/l2VrjVMJvyYizizmTkro22GLLnt.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt35899314",
+    "title": "Somebody",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Korean"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/9pNlDKn3TX67u8hHEZH4zkXPkTL.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt33083649",
+    "title": "Ghost Train",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Mystery"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Korean"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/rOTXYy5ScOHdaC2YMQowVwQex5s.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt34383465",
+    "title": "Nightborn",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "FI"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/cF1g9qtuRyATaZ75O6zRop2zmfZ.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt36823912",
+    "title": "The Child",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Spanish"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/y3oxSIOM8NJulwUITCMP1P3GnIs.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt37267166",
+    "title": "The Hunchback, Soul of Paris",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "French"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3dHSDFEyUsjwRldplaRGygC5zkJ.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt13086266",
+    "title": "Concrete Utopia",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Korean"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/bHH5jiumG6QXpvKfUEN2QsaBVV.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt33312131",
+    "title": "Mantis",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Korean"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/wuXW1OS7q6rlXN7SjL9LJ8xU0Je.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt37658798",
+    "title": "Project Y",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Korean"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/5KbWvXsXqwA1UDDtdodAt4wEi2c.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt39303509",
+    "title": "The Raid",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action"
+    ],
+    "languages": [
+      "Hindi",
+      "Chinese"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/t5KjYZTYyWWfnBKBQllkH4NuANK.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt36474012",
+    "title": "Our Girls",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada",
+      "NL"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/8g8kx20bZCJ2nqCwORfRLTbKYWf.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt18351090",
+    "title": "Perfect Liars",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/kej8EipJOvfHUHFg5wtT7gQ6bNb.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt50016818",
+    "title": "Last Dinner",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "TR"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/kdz0fHndmpFKb0iwJvauyPHRAh7.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt6215522",
+    "title": "Under Your Feet",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Horror"
+    ],
+    "languages": [
+      "Hindi",
+      "Spanish"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/sk5DjLp7x9cmi0V1423YJmIVJbC.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt36778423",
+    "title": "Fight Against Evil 3",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Chinese"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/ivsJigetkc9ziOc6j0FenDilrRA.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt31844586",
+    "title": "Sisu: Road to Revenge",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller",
+      "War"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/roCMOuMQ55Z2TxVx1vZZTevlo0n.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt14846026",
+    "title": "Sisu",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller",
+      "War"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/xgb30M1wL4nibyFvlHh3w4XlDYq.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt33764258",
+    "title": "The Odyssey",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt34724686",
+    "title": "Brawlers",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "French"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jbZ1HbrM5Cf6U7mnJLQV6Td9L2s.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt32430579",
+    "title": "Crime 101",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/tVvpFIoteRHNnoZMhdnwIVwJpCA.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt39453578",
+    "title": "The Good Lawyer",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "French"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/5gLUXJZzyL1GQAAGdfnz1KEH8gj.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt41617470",
+    "title": "Desire",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Mystery"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3bEqHqeaQlFykaLQ7N4gDkIvL5w.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt31723358",
+    "title": "Tell Me What You Want",
+    "year": 2024,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Spanish"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/yZXYCiZQPB7Ui6D5206W1zDKv8P.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt23806182",
+    "title": "Naughty",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/e5E8pwxKNAOO5HAUIa3G118Jc7I.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt37803364",
+    "title": "Possible Love",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Korean"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/1ERGPNiKtnEcsvJS1ywsmqmcIDO.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt34564059",
+    "title": "The Runner",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/uxCaBoYXsDC4A0SqTm3SISj0OwK.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt26787296",
+    "title": "Burning Betrayal",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Spanish"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3MxgXI3VO7QCNnP0mPBjxLIemNM.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt32478708",
+    "title": "Close to Me",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Romance",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "IT"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/nOGdCCuLdlEaAI8iFHseeLvoJUm.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt23289160",
+    "title": "Godzilla Minus One",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Horror",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Japanese"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/2E2WTX0TJEflAged6kzErwqX1kt.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt2316801",
+    "title": "Beauty and the Beast",
+    "year": 2014,
+    "type": "movie",
+    "genres": [
+      "Fantasy",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/8bErT2koHXAUSW5PdLQqgL5gEEe.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt36073210",
+    "title": "Drawn Together",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Romance",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Spanish"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/6rpvddXbaQPOi0fB2HKWbZ3uUSg.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt32820897",
+    "title": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
+    "year": 2025,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Animation",
+      "Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Japanese"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/fWVSwgjpT2D78VUh6X8UBd2rorW.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt10886166",
+    "title": "365 Days",
+    "year": 2020,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/qV4cTQaFfjkBDEnArKpIhcj7pED.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt12996154",
+    "title": "365 Days: This Day",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/7qU0SOVcQ8BTJLodcAlulUAG16C.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt21106646",
+    "title": "The Next 365 Days",
+    "year": 2022,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/8AWm7iMcsCI3DdGz4YEJtiMDp8Z.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt38793125",
+    "title": "Collision Course",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Spanish"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/s2eAK0uiODjlNUSIiOBwdp3at2u.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt38999812",
+    "title": "The Birthday​ Gift​",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "German"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/jqGFILLsEDwsLteNDQextojsYFV.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt37522541",
+    "title": "Apocalypse Z: New World",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Spanish"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/plu8tTviVZDO5jP7nzNXsDHLu8P.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt37284855",
+    "title": "All That We Never Were",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "Hindi",
+      "Spanish"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/zqxIT48mWFsC4NSjGEHAcp1pjEo.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt9000310",
+    "title": "Ghost in the Cell",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Horror",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "ID"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/zxcMdx0w5Zmg8yZuuiS7CJ8vOea.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt37180686",
+    "title": "Drive - The Pretenders",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Romance",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada",
+      "German"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/c6Gx7JTc8pYyW2WH7yLWj5Rx66I.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt32141377",
+    "title": "28 Years Later: The Bone Temple",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Horror",
+      "Science Fiction",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/kK1BGkG3KAvWB0WMV1DfOx9yTMZ.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt3890160",
+    "title": "Baby Driver",
+    "year": 2017,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Crime"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/tYzFuYXmT8LOYASlFCkaPiAFAl0.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt29714073",
+    "title": "Bad Apples",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Comedy",
+      "Thriller"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/pcPLnxCThCIo9JFQIMFX4kAE5Yz.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt2802144",
+    "title": "Kingsman: The Secret Service",
+    "year": 2015,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Comedy",
+      "Crime"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/r6q9wZK5a2K51KFj4LWVID6Ja1r.jpg",
+    "industry": "Other"
+  },
+  {
+    "id": "tt43617372",
+    "title": "You+Me - Against the World",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "French"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/bAbBNVplg7h79sm94OyHeKk8Phz.jpg",
+    "industry": "Other"
+  }
+]
