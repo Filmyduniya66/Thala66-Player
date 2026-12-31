@@ -17,12 +17,19 @@ body{padding-bottom:44px}
 body.no-scroll{overflow:hidden}
 button,input,a{font:inherit;color:inherit}
 
+.redirect-screen{position:fixed;inset:0;z-index:3000;background:#000;color:#e2e8f0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px}
+.redirect-screen.show{display:flex}
+.redirect-spinner{width:34px;height:34px;border:3px solid rgba(255,255,255,.18);border-top-color:var(--amber);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);z-index:2500;background:#151f33;color:#f8fafc;border:1px solid var(--amber);padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
 .topbar{position:sticky;top:0;z-index:200;background:rgba(9,13,22,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(34,44,66,.55)}
 .topbar-inner{max-width:1180px;margin:auto;padding:10px 12px}
 .nav-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.nav-left,.nav-right{display:flex;align-items:center;gap:10px;min-width:0}
-.icon-btn{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;cursor:pointer;position:relative;font-size:18px}
-.icon-btn:disabled{opacity:.5;cursor:wait}
+.nav-left{display:flex;align-items:center;gap:12px;min-width:0}
+.icon-btn{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;cursor:pointer;position:relative}
 .icon-btn svg{width:21px;height:21px;stroke:#e2e8f0;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .header-wl-btn svg{stroke:#38bdf8}
 .wl-dot{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--amber);color:#0b0d14;font-size:10px;font-weight:800;display:none;place-items:center}
@@ -77,12 +84,22 @@ button,input,a{font:inherit;color:inherit}
 .sub-empty{font-size:12px;color:#6c7a96;padding:6px 10px}
 
 .container{max-width:1180px;margin:auto;padding:12px 12px 0}
-.latest-section{margin:6px 0 22px}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.section-title{font-size:1.05rem;font-weight:800;color:#f8fafc;display:flex;align-items:center;gap:8px;min-width:0}
+.latest-section{margin:6px 0 20px}
+.folder-sliders{display:flex;flex-direction:column;gap:18px;margin:4px 0 22px}
+.folder-slider-block{min-width:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.section-title{font-size:1.03rem;font-weight:800;color:#f8fafc;display:flex;align-items:center;gap:8px;min-width:0}
+.section-title-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.folder-badge{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:#192338;color:#9eb0d0;border:1px solid #283552;flex:0 0 auto}
 .section-count{font-size:12px;color:#8e9bb6;white-space:nowrap;font-weight:600}
-.latest-controls{display:flex;align-items:center;gap:6px}
-.slider-arrow{background:#161e30;color:var(--amber);border:1px solid #293550;border-radius:8px;width:30px;height:28px;cursor:pointer;font-size:12px}
+.latest-controls{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.slider-arrow{background:#161e30;color:var(--amber);border:1px solid #293550;border-radius:8px;width:30px;height:28px;cursor:pointer;font-size:12px;display:grid;place-items:center}
+.slider-arrow:hover{border-color:var(--amber)}
+.view-all-btn{background:#161e30;color:var(--amber);border:1px solid #293550;border-radius:8px;height:28px;padding:0 10px;cursor:pointer;font-size:11.5px;font-weight:700;white-space:nowrap}
+.view-all-btn:hover{background:rgba(255,152,0,.14);border-color:var(--amber)}
+.refresh-btn{background:#161e30;color:#94a3b8;border:1px solid #293550;border-radius:8px;width:30px;height:28px;cursor:pointer;font-size:13px;display:grid;place-items:center}
+.refresh-btn:hover{color:var(--amber);border-color:var(--amber)}
+.refresh-btn.spinning{animation:spin .8s linear infinite;color:var(--amber)}
 .latest-slider{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
 .latest-slider::-webkit-scrollbar{display:none}
 .latest-slider .movie-card{flex:0 0 132px;scroll-snap-align:start}
@@ -138,6 +155,9 @@ button,input,a{font:inherit;color:inherit}
 .detail-cast{font-size:12.5px;line-height:1.65;color:#cbd5e1}
 .score-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .score{background:#1f2b42;border-radius:8px;padding:6px 10px;font-size:11.5px;color:var(--yellow);font-weight:700}
+.parts-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.part-pill{padding:7px 12px;border-radius:8px;background:#182237;border:1px solid #2e3d5e;color:#d7e0f2;font-size:12px;font-weight:700;cursor:pointer}
+.part-pill.active{background:var(--amber);color:#0b0d14;border-color:var(--amber)}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
 .watch-btn,.wl-toggle-btn,.close-btn{flex:1 1 120px;padding:12px;border:0;border-radius:10px;text-align:center;font-weight:800;cursor:pointer;text-decoration:none;font-size:13px}
 .watch-btn{background:var(--accent);color:#fff}
@@ -151,6 +171,12 @@ button,input,a{font:inherit;color:inherit}
 </head>
 
 <body>
+
+<div class="redirect-screen" id="redirectScreen">
+  <div class="redirect-spinner"></div>
+  <div id="redirectMsg">Opening Player...</div>
+</div>
+<div class="toast" id="toast"></div>
 
 <div class="drawer-overlay" id="drawerOverlay"></div>
 <aside class="drawer" id="drawer" aria-label="Main menu">
@@ -195,10 +221,7 @@ button,input,a{font:inherit;color:inherit}
 <button class="icon-btn" id="menuBtn">☰</button>
 <div class="brand" id="brandHome"><span class="brand-text"><span class="b1">FILMY</span><span class="b2">DUNIYA</span><span class="b3">66</span></span></div>
 </div>
-<div class="nav-right">
-<button class="icon-btn" id="refreshBtn" title="Refresh updates">↻</button>
 <button class="icon-btn header-wl-btn" id="headerWatchlistBtn">▤<span class="wl-dot" id="headerWatchlistBadge">0</span></button>
-</div>
 </div>
 <div class="search-wrap">
 <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
@@ -212,14 +235,18 @@ button,input,a{font:inherit;color:inherit}
 <main class="container">
 <section class="latest-section hidden" id="latestSection">
 <div class="section-head">
-<div class="section-title">New Releases & Updates</div>
+<div class="section-title"><span class="section-title-text">New Releases & Updates</span></div>
 <div class="latest-controls">
+<button class="refresh-btn" id="refreshLatestBtn" title="Check Latest Updates">↻</button>
+<button class="view-all-btn" id="latestViewAll">All ›</button>
 <button class="slider-arrow" id="slideLeft">❮</button>
 <button class="slider-arrow" id="slideRight">❯</button>
 </div>
 </div>
 <div id="latestSlider" class="latest-slider"></div>
 </section>
+
+<div id="folderSliders" class="folder-sliders hidden"></div>
 
 <div class="section-head" id="mainHead">
 <div class="section-title"><span id="sectionTitle">Now Playing</span><button class="filter-pill-reset hidden" id="clearFilterBtn">Reset</button></div>
@@ -238,6 +265,10 @@ button,input,a{font:inherit;color:inherit}
 <div class="detail-meta" id="detailMeta">Loading...</div>
 <div class="score-row" id="scores"></div>
 <div class="detail-desc" id="detailDesc"></div>
+<div id="detailPartsWrap" class="hidden">
+<div class="detail-heading">PARTS / SEASONS</div>
+<div class="parts-row" id="detailParts"></div>
+</div>
 <div class="detail-heading">GENRES</div>
 <div class="detail-cast" id="detailGenres">Loading...</div>
 <div class="detail-heading">CAST & CREW</div>
@@ -255,32 +286,29 @@ button,input,a{font:inherit;color:inherit}
 </div>
 
 <script>
-/* CONFIG */
+/* GITHUB REPO CONFIG (Movies & Web Series JSON Folders) */
 const OWNER="Filmyduniya66";
 const REPO="Thala66-Player";
 const BRANCH="main";
+const ROOT_FOLDERS=["Movies","Web Series"];
 
-/* Unlimited Zero-API-Limit Catalog URLs (auto-generated by GitHub Action) */
-const CATALOG_URLS=[
-"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/catalog.json",
-"https://"+OWNER.toLowerCase()+".github.io/"+REPO+"/catalog.json"
-];
+/* FILMY4U PLAYER WORKER URL */
+const FILMY4U_BASE="https://filmy4u.theironman.workers.dev/";
 
+/* METADATA API */
 const API_BASES=[
 "https://api.streamx.qzz.io",
 "https://streamx-api.pages.dev"
 ];
 
-const ROOT_FOLDERS=["Movies","Web Series"];
-const INDEX_KEY="fd66_index_v7";
-const POSTER_KEY="fd66_streamx_v1";
-const LATEST_KEY="fd66_latest_v5";
-const COMMIT_CACHE_KEY="fd66_commit_files_v1";
+const CACHE_KEY="fd66_thala66_json_v3";
+const COMMIT_CACHE_KEY="fd66_commits_v3";
+const SEEN_KEY="fd66_seen_items_v3";
+const POSTER_KEY="fd66_streamx_v3";
 const WATCHLIST_KEY="fd66_watchlist_v1";
 
-const CHECK_TTL=30*1000;
-const LATEST_COMMIT_LIMIT=15;
-const LATEST_SLIDER_LIMIT=15;
+const LATEST_SLIDER_LIMIT=18;
+const FOLDER_SLIDER_LIMIT=15;
 const PAGE_SIZE=30;
 
 const KNOWN_LANGUAGES=[
@@ -288,30 +316,86 @@ const KNOWN_LANGUAGES=[
 "Gujarati","Punjabi","Marathi","Bengali","Korean","Japanese","Dual Audio"
 ];
 
+const GENERIC_JSON_NAMES=[
+"index","data","all","list","catalog","movies","series",
+"webseries","web-series","latest","recent","updates"
+];
+
+const PART_ONLY_RE=/^(?:(?:season|s|series|part|pt|episode|ep|e|vol|volume|chapter|ch|disc|cd)\s*[-_.:#]?\s*\d+(?:\s*[-_.:#]?\s*(?:episode|ep|e|part|pt)\s*\d+)?|\d{1,3})$/i;
+
 const $=id=>document.getElementById(id);
 
-let allFolders=[],allItems=[],itemMap=new Map();
-let latestItems=[],latestDates={},posterCache={},commitCache={},watchlist=[];
-let currentHeadSha="",isSyncing=false;
+let allFolders=[],allItems=[],itemMap=new Map(),itemMapLower=new Map(),partPlayMap=new Map();
+let latestItems=[],posterCache={},watchlist=[],seenMap={};
 let viewMode="home",filterValue="",currentPage=1;
 let posterObserver=null,queue=[],active=0,currentMovie=null;
+let lastRepoSignature="",lastBgCheck=0,isRefreshing=false,toastTimer=null;
 
 try{posterCache=JSON.parse(localStorage.getItem(POSTER_KEY)||"{}");}catch(e){posterCache={};}
-try{commitCache=JSON.parse(localStorage.getItem(COMMIT_CACHE_KEY)||"{}");}catch(e){commitCache={};}
-try{const s=JSON.parse(localStorage.getItem(LATEST_KEY)||"null");if(s?.dates)latestDates=s.dates;}catch(e){}
 try{watchlist=JSON.parse(localStorage.getItem(WATCHLIST_KEY)||"[]");if(!Array.isArray(watchlist))watchlist=[];}catch(e){watchlist=[];}
+try{seenMap=JSON.parse(localStorage.getItem(SEEN_KEY)||"{}");if(!seenMap||typeof seenMap!=="object")seenMap={};}catch(e){seenMap={};}
+
+function showToast(msg){
+const el=$("toast");
+if(!el||!msg)return;
+el.textContent=msg;
+el.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
+}
 
 function esc(s){
 return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function encodePath(p){return p.split("/").map(encodeURIComponent).join("/");}
-function allowed(p){return ROOT_FOLDERS.some(r=>p.toLowerCase()===r.toLowerCase()||p.toLowerCase().startsWith(r.toLowerCase()+"/"));}
+function encodePath(p){return String(p||"").split("/").map(encodeURIComponent).join("/");}
 function normalize(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");}
+function allowed(p){return ROOT_FOLDERS.some(r=>p.toLowerCase()===r.toLowerCase()||p.toLowerCase().startsWith(r.toLowerCase()+"/"));}
+function isLatestRootFile(p){return /^(latest|recent|updates)\.json$/i.test(String(p||"").replace(/^\/+/,""));}
+function isTrackedRepoFile(p){return allowed(p)||isLatestRootFile(p);}
+function toList(val){
+if(Array.isArray(val))return val.map(x=>String(x||"").trim()).filter(Boolean);
+if(typeof val==="string")return val.split(/[,|•/]+/).map(x=>x.trim()).filter(Boolean);
+return [];
+}
+function titleCase(s){
+return String(s||"").replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase()).trim();
+}
+function extractTT(val){
+const m=String(val||"").trim().match(/\b(tt\d{5,})\b/i);
+return m?m[1].toLowerCase():"";
+}
+function isTTOnly(s){return /^tt\d{5,}$/i.test(String(s||"").trim());}
+
+function hashString(str){
+let h=2166136261;
+for(let i=0;i<str.length;i++){
+h^=str.charCodeAt(i);
+h=Math.imul(h,16777619);
+}
+return (h>>>0).toString(36);
+}
+
+/* WEB SERIES PART / SEASON / EPISODE CLEANER */
+function extractPartLabel(text){
+const s=String(text||"").trim();
+if(PART_ONLY_RE.test(s))return s;
+const m=s.match(/\b(S\d{1,2}\s*E\d{1,3}|(?:Season|Part|Pt\.?|Episode|Ep\.?|Vol(?:ume)?|Chapter|Ch\.?)\s*[-_.:#]?\s*\d+(?:\s*(?:Episode|Ep\.?|E)\s*\d+)?)\b/i);
+return m?m[1].replace(/\s+/g," ").trim():"";
+}
+function stripSeriesPartSuffix(name){
+let s=String(name||"").trim();
+s=s.replace(/\bS\d{1,2}\s*[-_.:]?\s*E\d{1,3}\b/gi," ");
+s=s.replace(/[\s\-_:–—|([{]*(?:season|part|pt\.?|episode|ep\.?|vol(?:ume)?|chapter|ch\.?|disc|complete\s*series|all\s*episodes?)\s*[-_.:#]?\s*\d*(?:\s*(?:to|-|–|&)\s*\d+)?[\])}]*/gi," ");
+s=s.replace(/\bS\d{1,2}\b/gi," ");
+s=s.replace(/\(\s*\)/g,"").replace(/\[\s*\]/g,"");
+s=s.replace(/[\s\-_:–—|]+$/g,"").replace(/^[\s\-_:–—|]+/g,"").replace(/\s+/g," ").trim();
+return s||String(name||"").trim();
+}
 
 function parseTitle(name){
-const match=name.match(/\b(19\d{2}|20\d{2})\b/);
+const match=String(name||"").match(/\b(19\d{2}|20\d{2})\b/);
 const year=match?match[1]:"";
-let title=name.replace(/\b(19\d{2}|20\d{2})\b/g," ")
+let title=String(name||"").replace(/\b(19\d{2}|20\d{2})\b/g," ")
 .replace(/\b(480p|720p|1080p|2160p|4k|hd|hdr|web-?dl|webrip|bluray|brrip|hindi|english|tamil|telugu|malayalam|kannada|gujarati|dual audio|esub)\b/gi," ")
 .replace(/[:._]+/g," ").replace(/\s+/g," ").trim();
 return {title:title||name,year};
@@ -325,19 +409,20 @@ if(re.test(low))found.push(lang);
 return found;
 }
 function getType(item){return item.isMovie?"movie":"series";}
-function getCacheKey(item){return getType(item)+":"+normalize(item.cleanTitle)+":"+item.year;}
-function getItemGenres(item){const c=posterCache[getCacheKey(item)];return c&&Array.isArray(c.genres)?c.genres:[];}
+function getCacheKey(item){
+if(item.ttId)return "tt:"+item.ttId.toLowerCase();
+return getType(item)+":"+normalize(item.cleanTitle)+":"+item.year;
+}
+function getItemGenres(item){
+if(Array.isArray(item.genres)&&item.genres.length)return item.genres;
+const c=posterCache[getCacheKey(item)];
+return c&&Array.isArray(c.genres)?c.genres:[];
+}
 
 function saveCache(){
 try{const keys=Object.keys(posterCache);if(keys.length>700)keys.slice(0,100).forEach(k=>delete posterCache[k]);localStorage.setItem(POSTER_KEY,JSON.stringify(posterCache));}catch(e){}
 }
-function saveCommitCache(){
-try{
-const keys=Object.keys(commitCache);
-if(keys.length>60)keys.slice(0,keys.length-60).forEach(k=>delete commitCache[k]);
-localStorage.setItem(COMMIT_CACHE_KEY,JSON.stringify(commitCache));
-}catch(e){}
-}
+function saveSeenMap(){try{localStorage.setItem(SEEN_KEY,JSON.stringify(seenMap));}catch(e){}}
 function saveWatchlist(){try{localStorage.setItem(WATCHLIST_KEY,JSON.stringify(watchlist));}catch(e){}updateWatchlistUI();}
 function isInWatchlist(path){return watchlist.includes(path);}
 function toggleWatchlist(path){
@@ -365,10 +450,19 @@ function closeDrawer(){$("drawer").classList.remove("open");$("drawerOverlay").c
 $("menuBtn").onclick=openDrawer;
 $("drawerClose").onclick=closeDrawer;
 $("drawerOverlay").onclick=closeDrawer;
-$("refreshBtn").onclick=()=>syncCollection(true);
 
 document.querySelectorAll(".acc-header").forEach(h=>h.onclick=()=>h.closest(".acc-group").classList.toggle("open"));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();closeModal();}});
+
+/* REDIRECT TO FILMY4U WORKER */
+function redirectToFilmy4u(ttSlug,title=""){
+const cleanSlug=String(ttSlug||"").trim().replace(/^\/+/,"");
+if(!cleanSlug)return false;
+let target=FILMY4U_BASE+encodePath(cleanSlug);
+if(title&&!isTTOnly(title))target+="?title="+encodeURIComponent(title);
+window.location.replace(target);
+return true;
+}
 
 /* STREAMX API */
 async function api(path){
@@ -395,229 +489,735 @@ const partial=results.find(m=>{const n=normalize(m.name);return n.includes(targe
 return partial||results[0];
 }
 
-/* UNLIMITED CATALOG LOADER (0 GitHub API calls) */
-async function fetchStaticCatalog(){
-const bust="?t="+Date.now();
-for(const url of CATALOG_URLS){
+/* AUTO-DETECT LATEST UPDATES FROM GITHUB COMMITS (ADD + EDIT + ZERO-DELAY HEAD SHA) */
+function extractIdentifiersFromLine(rawLine){
+const ids=[];
+const tts=rawLine.match(/\btt\d{5,}\b/gi);
+if(tts)tts.forEach(t=>ids.push(t.toLowerCase()));
+
+const mProp=rawLine.match(/"(?:title|name|seriesTitle|seriesName|path|file|filePath)"\s*:\s*"([^"]+)"/i);
+if(mProp&&mProp[1]){
+const v=mProp[1].trim();
+ids.push(v.toLowerCase());
+const norm=normalize(parseTitle(stripSeriesPartSuffix(v)).title);
+if(norm)ids.push("norm:"+norm);
+}
+const mStr=rawLine.match(/^\s*"([^"]{2,140})"\s*,?\s*$/);
+if(mStr&&mStr[1]){
+const v=mStr[1].trim();
+const tt=extractTT(v);
+if(tt)ids.push(tt);
+else{
+ids.push(v.toLowerCase());
+const norm=normalize(parseTitle(stripSeriesPartSuffix(v)).title);
+if(norm)ids.push("norm:"+norm);
+}
+}
+return ids;
+}
+
+async function fetchHeadAndCommitUpdates(force=false){
+let cached=null;
+try{cached=JSON.parse(localStorage.getItem(COMMIT_CACHE_KEY)||"null");}catch(e){}
+const fallbackResult={
+headSha:cached?.headSha||"",
+updates:cached?.updates||{itemDates:{},fileDates:{}}
+};
+
 try{
-const res=await fetch(url+bust,{cache:"no-store"});
+const listRes=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits?sha="+BRANCH+"&per_page=10&t="+Date.now(),{
+headers:{"Accept":"application/vnd.github+json"},
+cache:"no-store"
+});
+if(!listRes.ok)return fallbackResult;
+const commits=await listRes.json();
+if(!Array.isArray(commits)||!commits.length)return fallbackResult;
+
+const headSha=commits[0].sha;
+const prevItemDates=Object.assign({},cached?.updates?.itemDates||{});
+const prevFileDates=Object.assign({},cached?.updates?.fileDates||{});
+const processedShas=new Set(Array.isArray(cached?.processedShas)?cached.processedShas:[]);
+
+/* Fast exit if repo has no new commits since last check */
+if(!force&&cached&&cached.headSha===headSha&&cached.updates){
+return {headSha,updates:cached.updates};
+}
+
+const markDate=(key,dt)=>{
+if(!key||!dt)return;
+const k=String(key).toLowerCase().trim();
+if(!k)return;
+if(!prevItemDates[k]||Date.parse(dt)>Date.parse(prevItemDates[k]))prevItemDates[k]=dt;
+};
+
+/* Only fetch commit details for unprocessed commits (max 6) */
+const toFetch=commits.slice(0,8).filter(c=>force||!processedShas.has(c.sha)).slice(0,6);
+const details=await Promise.all(toFetch.map(async c=>{
+try{
+const r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits/"+c.sha,{
+headers:{"Accept":"application/vnd.github+json"},
+cache:"no-store"
+});
+return r.ok?await r.json():null;
+}catch(e){return null;}
+}));
+
+details.forEach(c=>{
+if(!c||!Array.isArray(c.files))return;
+processedShas.add(c.sha);
+const dt=c.commit?.committer?.date||c.commit?.author?.date||"";
+if(!dt)return;
+c.files.forEach(f=>{
+const fname=String(f.filename||"").replace(/^\/+/,"");
+if(!isTrackedRepoFile(fname))return;
+const fLow=fname.toLowerCase();
+if(!prevFileDates[fLow]||Date.parse(dt)>Date.parse(prevFileDates[fLow])){
+prevFileDates[fLow]=dt;
+}
+if(/\.html?$/i.test(fname)){
+const base=fname.split("/").pop().replace(/\.html?$/i,"");
+markDate(fname,dt);
+markDate(fname.replace(/\.html?$/i,""),dt);
+markDate(base,dt);
+const normBase=normalize(parseTitle(stripSeriesPartSuffix(base)).title);
+if(normBase)markDate("norm:"+normBase,dt);
+}
+if(typeof f.patch==="string"&&f.patch){
+const lines=f.patch.split("\n");
+for(let i=0;i<lines.length;i++){
+const line=lines[i];
+if(!line.startsWith("+")||line.startsWith("+++"))continue;
+const added=line.slice(1);
+let foundIds=extractIdentifiersFromLine(added);
+
+/* If user edited a sub-field (like url/parts/rating) inside an existing object, look nearby in hunk for its title/tt */
+if(!foundIds.length){
+for(let back=1;back<=8&&i-back>=0;back++){
+const prevLine=lines[i-back];
+if(prevLine.startsWith("@@"))break;
+const cleanPrev=prevLine.replace(/^[+\- ]/,"");
+const ids=extractIdentifiersFromLine(cleanPrev);
+if(ids.length){foundIds=ids;break;}
+if(/^\s*\{\s*$/.test(cleanPrev))break;
+}
+if(!foundIds.length){
+for(let fwd=1;fwd<=8&&i+fwd<lines.length;fwd++){
+const nextLine=lines[i+fwd];
+if(nextLine.startsWith("@@"))break;
+const cleanNext=nextLine.replace(/^[+\- ]/,"");
+const ids=extractIdentifiersFromLine(cleanNext);
+if(ids.length){foundIds=ids;break;}
+if(/^\s*\}\s*,?\s*$/.test(cleanNext))break;
+}
+}
+}
+foundIds.forEach(id=>markDate(id,dt));
+}
+}
+});
+});
+
+/* Trim cache to keep localStorage lightweight */
+const recentShas=[...processedShas].slice(-30);
+const updates={itemDates:prevItemDates,fileDates:prevFileDates};
+try{localStorage.setItem(COMMIT_CACHE_KEY,JSON.stringify({headSha,time:Date.now(),processedShas:recentShas,updates}));}catch(e){}
+return {headSha,updates};
+}catch(e){
+return fallbackResult;
+}
+}
+
+/* DISCOVER ALL JSON (AND BACKUP HTML/IMAGE) FILES UNDER Movies/ AND Web Series/ */
+async function fetchRepoPaths(force=false,refSha=""){
+const ref=refSha||BRANCH;
+try{
+const url="https://api.github.com/repos/"+OWNER+"/"+REPO+"/git/trees/"+ref+"?recursive=1"+(force?"&t="+Date.now():"");
+const res=await fetch(url,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
+if(res.ok){
+const data=await res.json();
+if(Array.isArray(data.tree)){
+return data.tree.filter(x=>x.type==="blob").map(x=>String(x.path||"").replace(/^\/+/,""));
+}
+}
+}catch(e){}
+
+const res=await fetch("https://data.jsdelivr.net/v1/packages/gh/"+OWNER+"/"+REPO+"@"+ref+"?structure=flat",{cache:"no-store"});
+if(!res.ok)throw new Error("Repo file list unavailable (HTTP "+res.status+")");
+const data=await res.json();
+return (data.files||[]).map(x=>String(x.name||"").replace(/^\/+/,""));
+}
+
+async function fetchJSONFile(filePath,force=false,refSha=""){
+const ep=encodePath(filePath);
+const urls=[];
+/* Using exact commit SHA bypasses raw.githubusercontent.com 5-min branch cache completely */
+if(refSha){
+urls.push("https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+refSha+"/"+ep);
+}
+urls.push("https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/"+ep+"?t="+Date.now());
+urls.push("https://cdn.jsdelivr.net/gh/"+OWNER+"/"+REPO+"@"+(refSha||BRANCH)+"/"+ep);
+
+for(const url of urls){
+try{
+const res=await fetch(url,{cache:"no-store"});
 if(!res.ok)continue;
 const data=await res.json();
-if(Array.isArray(data.paths)&&data.paths.length){
-return data;
-}
+if(data!==null&&typeof data==="object")return {path:filePath,data};
 }catch(e){}
 }
 return null;
 }
 
-/* FALLBACK GITHUB API & JSDELIVR */
-async function fetchGitHubTree(ref){
-const url="https://api.github.com/repos/"+OWNER+"/"+REPO+"/git/trees/"+encodeURIComponent(ref||BRANCH)+"?recursive=1";
-const res=await fetch(url,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
-if(!res.ok)throw new Error("GitHub HTTP "+res.status);
-const data=await res.json();
-if(!Array.isArray(data.tree))throw new Error("Invalid GitHub tree");
-return data.tree.filter(x=>x.type==="blob").map(x=>x.path);
+async function fetchAllRepoData(force=false){
+const {headSha,updates:commitUpdates}=await fetchHeadAndCommitUpdates(force);
+const rawPaths=await fetchRepoPaths(force,headSha);
+const allPaths=rawPaths.filter(isTrackedRepoFile);
+const jsonPaths=allPaths.filter(p=>/\.json$/i.test(p));
+const htmlPaths=allPaths.filter(p=>/\.html?$/i.test(p)&&allowed(p));
+const imgPaths=allPaths.filter(p=>/\.(jpg|jpeg|png|webp)$/i.test(p)&&allowed(p));
+
+const fetched=await Promise.all(jsonPaths.map(p=>fetchJSONFile(p,force,headSha)));
+const jsonPayloads=fetched.filter(Boolean);
+
+if(!jsonPayloads.length&&!htmlPaths.length){
+throw new Error("No JSON or HTML files found in Movies/ or Web Series/");
 }
-async function fetchJsDelivr(ref){
-const url="https://data.jsdelivr.com/v1/packages/gh/"+OWNER+"/"+REPO+"@"+encodeURIComponent(ref||BRANCH)+"?structure=flat";
-const res=await fetch(url,{cache:"no-store"});
-if(!res.ok)throw new Error("CDN HTTP "+res.status);
-const data=await res.json();
-return data.files.map(x=>x.name);
-}
-async function fetchCommitDetails(sha){
-const url="https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits/"+encodeURIComponent(sha);
-const res=await fetch(url,{headers:{"Accept":"application/vnd.github+json"}});
-if(!res.ok)throw new Error("Commit HTTP "+res.status);
-return await res.json();
+return {headSha,jsonPayloads,htmlPaths,imgPaths,commitUpdates};
 }
 
-function buildIndex(paths){
-const ref=currentHeadSha||BRANCH;
-const folderSet=new Set(),items=[],images={};
-paths.forEach(path=>{
-path=String(path).replace(/^\/+/,"");
-if(!allowed(path))return;
-if(/\.(jpg|jpeg|png|webp)$/i.test(path)){
-images[path.replace(/\.(jpg|jpeg|png|webp)$/i,"").toLowerCase()]="https://cdn.jsdelivr.net/gh/"+OWNER+"/"+REPO+"@"+ref+"/"+encodePath(path);
+/* BUILD INDEX FROM Movies/*.json AND Web Series/*.json */
+function buildIndexFromRepoData(repoData){
+const {jsonPayloads=[],htmlPaths=[],imgPaths=[],commitUpdates={itemDates:{},fileDates:{}}}=repoData||{};
+const commitItemDates=commitUpdates?.itemDates||{};
+const commitFileDates=commitUpdates?.fileDates||{};
+
+const mergedMap=new Map();
+const seriesTitleKeyMap=new Map();
+const folderSet=new Set();
+const latestDates={};
+const latestOrder=[];
+const images={};
+let autoId=0;
+let seqCounter=0;
+
+imgPaths.forEach(p=>{
+images[p.replace(/\.(jpg|jpeg|png|webp)$/i,"").toLowerCase()]="https://cdn.jsdelivr.net/gh/"+OWNER+"/"+REPO+"@"+BRANCH+"/"+encodePath(p);
+});
+
+function registerLatestKey(key,dateStr){
+if(!key)return;
+const k=String(key).toLowerCase().trim();
+if(!k)return;
+if(!latestOrder.includes(k))latestOrder.push(k);
+if(dateStr&&(!latestDates[k]||Date.parse(dateStr)>Date.parse(latestDates[k]))){
+latestDates[k]=dateStr;
+}
+}
+
+function addPartToItem(item,partObj){
+if(!item.parts)item.parts=[];
+const sig=(partObj.ttPlaySlug||partObj.playUrl||partObj.path||partObj.label||"").toLowerCase();
+if(!sig)return;
+if(item.parts.some(p=>((p.ttPlaySlug||p.playUrl||p.path||p.label||"").toLowerCase()===sig)))return;
+item.parts.push(partObj);
+}
+
+function addEntry(rawEntry,ctx){
+if(!rawEntry)return;
+const isStr=typeof rawEntry==="string";
+const obj=isStr?(extractTT(rawEntry)&&!rawEntry.includes("/")?{tt:rawEntry.trim()}:{path:rawEntry.trim()}):rawEntry;
+if(typeof obj!=="object")return;
+
+const rawTTField=String(obj.tt||obj.ttId||obj.tt_id||obj.imdb||obj.imdbId||obj.imdb_id||"").trim();
+const ttId=extractTT(rawTTField)||extractTT(obj.id)||extractTT(obj.path)||extractTT(obj.url)||extractTT(obj.playUrl)||"";
+const ttPlaySlug=rawTTField&&/^tt\d{5,}/i.test(rawTTField)?rawTTField.replace(/^\/+/,""):ttId;
+
+const playUrl=String(obj.playUrl||obj.url||obj.link||obj.embed||obj.stream||obj.rawUrl||"").trim();
+
+const explicitPath=String(obj.path||obj.file||obj.filePath||"").trim().replace(/^\/+/,"");
+const pathParts=explicitPath&&!/^https?:\/\//i.test(explicitPath)&&explicitPath.includes("/")?explicitPath.split("/").filter(Boolean):[];
+const fileName=pathParts.length?pathParts[pathParts.length-1]:explicitPath;
+const fileBase=fileName.replace(/\.html?$/i,"").trim();
+const dirFromPath=pathParts.length>1?pathParts.slice(0,-1).join("/"):"";
+
+const typeRaw=String(obj.type||obj.mediaType||ctx.hintType||"").toLowerCase();
+let folderRaw=String(obj.folder||obj.category||obj.industry||dirFromPath||ctx.hintFolder||"").replace(/^\/+|\/+$/g,"");
+
+let isMovie=true;
+if(/series|show|tv|season|episode/i.test(typeRaw))isMovie=false;
+else if(/movie|film/i.test(typeRaw))isMovie=true;
+else if(/^web\s*series|^series/i.test(folderRaw))isMovie=false;
+
+const rootName=isMovie?"Movies":"Web Series";
+if(!folderRaw)folderRaw=rootName;
+else if(!allowed(folderRaw))folderRaw=rootName+"/"+folderRaw;
+
+let folderParts=folderRaw.split("/").filter(Boolean);
+
+const cachedMeta=ttId?posterCache["tt:"+ttId.toLowerCase()]:null;
+let rawDisplayName=String(
+obj.seriesTitle||obj.seriesName||obj.title||obj.name||
+(fileBase?(fileBase.toLowerCase()==="index"?(folderParts[folderParts.length-1]||fileBase):fileBase):"")||
+(cachedMeta?.name?cachedMeta.name:"")||
+ttId||("Item "+(++autoId))
+).trim();
+if(!rawDisplayName)return;
+
+/* WEB SERIES GROUPING: PREVENT SEPARATE PARTS / SEASONS / EPISODES CARDS */
+let displayName=rawDisplayName;
+let partLabel=String(obj.part||obj.season||obj.episode||"").trim();
+if(partLabel&&/^\d+$/.test(partLabel)){
+partLabel=obj.season?"Season "+partLabel:(obj.episode?"Episode "+partLabel:"Part "+partLabel);
+}
+
+if(!isMovie){
+const extractedPart=extractPartLabel(rawDisplayName);
+if(!partLabel&&extractedPart)partLabel=extractedPart;
+
+if(PART_ONLY_RE.test(rawDisplayName)&&folderParts.length>=2){
+displayName=folderParts[folderParts.length-1];
+folderParts=folderParts.slice(0,-1);
+folderRaw=folderParts.join("/")||rootName;
+}else{
+const cleanedSeriesName=stripSeriesPartSuffix(rawDisplayName);
+if(cleanedSeriesName&&!isTTOnly(cleanedSeriesName)){
+displayName=cleanedSeriesName;
+}
+if(folderParts.length>=2){
+const lastSegNorm=normalize(stripSeriesPartSuffix(folderParts[folderParts.length-1]));
+const titleNorm=normalize(parseTitle(displayName).title);
+if(lastSegNorm&&titleNorm&&(lastSegNorm===titleNorm||lastSegNorm.includes(titleNorm)||titleNorm.includes(lastSegNorm))){
+folderParts=folderParts.slice(0,-1);
+folderRaw=folderParts.join("/")||rootName;
+}
+}
+}
+}
+
+const rawPath=explicitPath||(folderRaw+"/"+rawDisplayName+".html");
+const path=isMovie?rawPath:(folderRaw+"/"+displayName+".html");
+
+const parsed=parseTitle(displayName);
+const year=String(obj.year||obj.releaseYear||obj.releaseInfo||cachedMeta?.year||parsed.year||"").trim();
+const cleanTitle=String(obj.cleanTitle||parsed.title||displayName).trim();
+
+const extraLangs=toList(obj.languages||obj.language||obj.lang);
+const detectedLangs=detectLanguages(rawDisplayName+" "+displayName+" "+folderRaw);
+const languages=[...new Set([...extraLangs,...detectedLangs])];
+const genres=toList(obj.genres||obj.genre);
+
+/* Resolve Updated Date from JSON OR GitHub Commits */
+const commitDateCandidates=[
+obj.updatedAt,obj.updated_at,obj.date,obj.addedAt,obj.createdAt,
+ttId?commitItemDates[ttId.toLowerCase()]:"",
+commitItemDates[rawPath.toLowerCase()],
+commitItemDates[rawPath.replace(/\.html?$/i,"").toLowerCase()],
+commitItemDates[path.toLowerCase()],
+commitItemDates[path.replace(/\.html?$/i,"").toLowerCase()],
+commitItemDates[rawDisplayName.toLowerCase()],
+commitItemDates[displayName.toLowerCase()],
+commitItemDates["norm:"+normalize(cleanTitle)]
+].filter(Boolean);
+
+let updatedAt="";
+commitDateCandidates.forEach(d=>{
+if(d&&(!updatedAt||Date.parse(d)>Date.parse(updatedAt)))updatedAt=String(d).trim();
+});
+
+/* Determine merge key */
+let key;
+if(!isMovie){
+const seriesNorm=normalize(cleanTitle);
+if(ttId&&mergedMap.has("series:tt:"+ttId.toLowerCase())){
+key="series:tt:"+ttId.toLowerCase();
+}else if(seriesNorm&&!isTTOnly(displayName)&&seriesTitleKeyMap.has(seriesNorm)){
+key=seriesTitleKeyMap.get(seriesNorm);
+}else{
+key=ttId?("series:tt:"+ttId.toLowerCase()):("series:title:"+(seriesNorm||rawPath.toLowerCase()));
+}
+if(seriesNorm&&!isTTOnly(displayName))seriesTitleKeyMap.set(seriesNorm,key);
+}else{
+key=(ttId||path).toLowerCase();
+}
+
+const existing=mergedMap.get(key);
+const folderSegments=folderParts.filter(seg=>!ROOT_FOLDERS.some(r=>r.toLowerCase()===seg.toLowerCase()));
+const imgKey=rawPath.replace(/\.html?$/i,"").toLowerCase();
+const seriesImgKey=path.replace(/\.html?$/i,"").toLowerCase();
+const repoThumb=images[seriesImgKey]||images[imgKey]||images[(folderRaw+"/poster").toLowerCase()]||images[(folderRaw+"/cover").toLowerCase()]||"";
+
+let bestUpdatedAt=existing?.updatedAt||"";
+if(updatedAt&&(!bestUpdatedAt||Date.parse(updatedAt)>Date.parse(bestUpdatedAt)))bestUpdatedAt=updatedAt;
+
+const finalTT=ttId||existing?.ttId||"";
+let finalPlaySlug=existing?.ttPlaySlug||ttPlaySlug||finalTT||"";
+if(!isMovie&&finalTT&&existing&&existing.ttId===finalTT&&ttPlaySlug!==existing.ttPlaySlug){
+finalPlaySlug=finalTT;
+}
+
+const nextItem={
+path:existing?.path||path,
+ttId:finalTT,
+ttPlaySlug:finalPlaySlug,
+playUrl:existing?.playUrl||playUrl||"",
+name:existing?.name&&!isTTOnly(existing.name)?existing.name:displayName,
+cleanTitle:existing?.cleanTitle&&!isTTOnly(existing.cleanTitle)?existing.cleanTitle:cleanTitle,
+year:existing?.year||year||"",
+folder:existing?.folder||folderRaw||rootName,
+folderLabel:(existing?.folder||folderRaw||rootName).replace(/\//g," › "),
+folderSegments:existing?.folderSegments?.length?existing.folderSegments:folderSegments,
+isMovie:existing&&ctx.isLatestList?existing.isMovie:isMovie,
+languages:[...new Set([...(existing?.languages||[]),...languages])],
+genres:[...new Set([...(existing?.genres||[]),...genres])],
+rating:String(existing?.rating||obj.rating||obj.imdbRating||obj.imdb||cachedMeta?.rating||"").trim(),
+localThumb:String(existing?.localThumb||obj.poster||obj.thumb||obj.thumbnail||obj.image||obj.cover||repoThumb||"").trim(),
+backdrop:String(existing?.backdrop||obj.backdrop||obj.background||obj.banner||"").trim(),
+description:String(existing?.description||obj.description||obj.desc||obj.overview||"").trim(),
+cast:existing?.cast||toList(obj.cast).join(", ")||"",
+director:existing?.director||toList(obj.director||obj.directors).join(", ")||"",
+runtime:String(existing?.runtime||obj.runtime||"").trim(),
+updatedAt:bestUpdatedAt,
+sourceFileDate:ctx.sourceFileDate||existing?.sourceFileDate||"",
+seqIndex:++seqCounter,
+isLatest:Boolean(existing?.isLatest||obj.isLatest||ctx.isLatestList||Boolean(updatedAt)),
+parts:existing?.parts?[...existing.parts]:[]
+};
+
+if(!isMovie){
+const inlineParts=Array.isArray(obj.parts)?obj.parts:(Array.isArray(obj.episodes)?obj.episodes:(Array.isArray(obj.seasons)?obj.seasons:null));
+if(inlineParts&&inlineParts.length){
+inlineParts.forEach((p,idx)=>{
+const pObj=typeof p==="string"?{label:"Part "+(idx+1),url:p}:p;
+const pTT=extractTT(pObj.tt||pObj.ttId||pObj.url||"");
+const pSlug=(pObj.tt&&/^tt\d{5,}/i.test(String(pObj.tt).trim()))?String(pObj.tt).trim():pTT;
+addPartToItem(nextItem,{
+label:String(pObj.label||pObj.title||pObj.name||("Part "+(idx+1))).trim(),
+path:String(pObj.path||"").trim()||(nextItem.path+"#part"+(idx+1)),
+ttId:pTT||nextItem.ttId,
+ttPlaySlug:pSlug||nextItem.ttPlaySlug,
+playUrl:String(pObj.playUrl||pObj.url||pObj.link||"").trim()
+});
+});
+}else{
+addPartToItem(nextItem,{
+label:partLabel||(nextItem.parts.length?"Part "+(nextItem.parts.length+1):"Part 1"),
+path:rawPath,
+ttId:ttId||nextItem.ttId,
+ttPlaySlug:ttPlaySlug||nextItem.ttPlaySlug,
+playUrl:playUrl
+});
+}
+}
+
+nextItem.searchText=(nextItem.name+" "+nextItem.ttId+" "+nextItem.folder+" "+nextItem.year+" "+nextItem.genres.join(" ")+" "+nextItem.languages.join(" ")).toLowerCase();
+mergedMap.set(key,nextItem);
+
+if(ctx.isLatestList||obj.isLatest||updatedAt){
+registerLatestKey(key,updatedAt);
+if(finalTT)registerLatestKey(finalTT,updatedAt);
+}
+}
+
+const rootHasJson={movies:false,series:false};
+
+/* Process regular Movies/ & Web Series/ JSONs first, then root latest.json so root latest updates match existing items */
+const orderedPayloads=[...jsonPayloads].sort((a,b)=>(isLatestRootFile(a.path)?1:0)-(isLatestRootFile(b.path)?1:0));
+
+orderedPayloads.forEach(file=>{
+const filePath=String(file.path||"").replace(/^\/+/,"");
+const isRootLatest=isLatestRootFile(filePath);
+const parts=filePath.split("/");
+const fileName=(parts.pop()||"").replace(/\.json$/i,"");
+const dirPath=parts.join("/");
+const lowFile=fileName.toLowerCase();
+const isSeriesRoot=/^web\s*series/i.test(filePath);
+if(!isRootLatest){
+if(isSeriesRoot)rootHasJson.series=true;
+else rootHasJson.movies=true;
+}
+
+const isLatestFile=isRootLatest||/latest|recent|update/i.test(lowFile);
+const fileHintType=isSeriesRoot?"series":"movie";
+const fileHintFolder=isRootLatest?"":(GENERIC_JSON_NAMES.includes(lowFile)?dirPath:(dirPath+"/"+titleCase(fileName)));
+const sourceFileDate=commitFileDates[filePath.toLowerCase()]||"";
+const d=file.data;
+
+if(Array.isArray(d)){
+d.forEach(entry=>addEntry(entry,{hintType:fileHintType,hintFolder:fileHintFolder,isLatestList:isLatestFile,sourceFileDate}));
+return;
+}
+
+if(d&&typeof d==="object"){
+if(d.dates&&typeof d.dates==="object"&&!Array.isArray(d.dates)){
+Object.entries(d.dates).forEach(([p,dt])=>{
+const k=extractTT(p)||String(p).replace(/^\/+/,"");
+registerLatestKey(k,String(dt||""));
+const norm=normalize(parseTitle(stripSeriesPartSuffix(String(p).split("/").pop().replace(/\.html?$/i,""))).title);
+if(norm)registerLatestKey("norm:"+norm,String(dt||""));
+});
+}
+
+let matchedKnownKey=false;
+const arrayKeys=[
+{keys:["items","data","files","list","catalog"],hintType:fileHintType,isLatest:isLatestFile},
+{keys:["movies"],hintType:"movie",isLatest:isLatestFile},
+{keys:["series","webSeries","web_series","shows"],hintType:"series",isLatest:isLatestFile},
+{keys:["latest","recent","updates"],hintType:fileHintType,isLatest:true}
+];
+
+arrayKeys.forEach(group=>{
+group.keys.forEach(k=>{
+if(Array.isArray(d[k])){
+matchedKnownKey=true;
+d[k].forEach(entry=>addEntry(entry,{hintType:group.hintType,hintFolder:fileHintFolder,isLatestList:group.isLatest,sourceFileDate}));
 }
 });
-paths.forEach(path=>{
-path=String(path).replace(/^\/+/,"");
-if(!allowed(path))return;
-const parts=path.split("/"),file=parts.pop();
+});
+
+if(!matchedKnownKey){
+const entries=Object.entries(d);
+const hasArrays=entries.some(([,v])=>Array.isArray(v));
+if(hasArrays){
+entries.forEach(([k,v])=>{
+if(Array.isArray(v)){
+const kLow=k.toLowerCase();
+const hType=/series|show|tv/i.test(kLow)?"series":(/movie/i.test(kLow)?"movie":fileHintType);
+const subFolder=GENERIC_JSON_NAMES.includes(kLow)?fileHintFolder:(dirPath?(dirPath+"/"+k):k);
+v.forEach(entry=>addEntry(entry,{hintType:hType,hintFolder:subFolder,isLatestList:isLatestFile||/latest|recent/i.test(kLow),sourceFileDate}));
+}
+});
+}else if(extractTT(d.tt||d.ttId||d.imdb||d.id||d.url)||d.title||d.name){
+addEntry(d,{hintType:fileHintType,hintFolder:dirPath,isLatestList:isLatestFile,sourceFileDate});
+}else{
+entries.forEach(([k,v])=>{
+if(typeof v==="string"&&(k.includes("/")||/\.html?$/i.test(k)||extractTT(k))){
+registerLatestKey(extractTT(k)||k.replace(/^\/+/,""),v);
+}
+});
+}
+}
+}
+});
+
+/* Backup: If Movies/ or Web Series/ has no JSON yet, auto-include its .html files */
+htmlPaths.forEach(p=>{
+const isSeries=/^web\s*series/i.test(p);
+if(isSeries&&rootHasJson.series)return;
+if(!isSeries&&rootHasJson.movies)return;
+addEntry({path:p},{hintType:isSeries?"series":"movie",hintFolder:"",isLatestList:false,sourceFileDate:commitFileDates[p.toLowerCase()]||""});
+});
+
+/* Client-side NEW + UPDATED item detection (instant even if GitHub API is rate-limited) */
+const hadPriorSeen=Object.keys(seenMap).length>0;
+const nowIso=new Date().toISOString();
+let seenChanged=false;
+
+mergedMap.forEach((item,k)=>{
+const lookupKeys=[
+k,
+item.ttId?item.ttId.toLowerCase():"",
+item.path.toLowerCase(),
+item.path.replace(/\.html?$/i,"").toLowerCase(),
+item.name.toLowerCase(),
+"norm:"+normalize(item.cleanTitle)
+].filter(Boolean);
+
+lookupKeys.forEach(lk=>{
+const dt=latestDates[lk]||commitItemDates[lk];
+if(dt&&(!item.updatedAt||Date.parse(dt)>Date.parse(item.updatedAt))){
+item.updatedAt=dt;
+item.isLatest=true;
+}
+if(latestOrder.includes(lk))item.isLatest=true;
+});
+
+if(item.parts&&item.parts.length>1){
+item.parts.sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true}));
+}
+
+const itemSig=[
+item.name,item.ttId,item.ttPlaySlug,item.playUrl,item.folder,item.year,
+(item.parts||[]).map(p=>p.label+":"+(p.ttPlaySlug||p.playUrl||p.path)).join("|")
+].join("::");
+
+const prevSeen=seenMap[k];
+if(!prevSeen){
+const detectedAt=item.updatedAt||(hadPriorSeen?nowIso:"");
+seenMap[k]={sig:itemSig,at:detectedAt};
+seenChanged=true;
+if(hadPriorSeen&&!item.updatedAt){
+item.updatedAt=nowIso;
+item.isLatest=true;
+}
+}else if(typeof prevSeen==="string"){
+const detectedAt=item.updatedAt||prevSeen;
+seenMap[k]={sig:itemSig,at:detectedAt};
+seenChanged=true;
+if(!item.updatedAt&&prevSeen){item.updatedAt=prevSeen;item.isLatest=true;}
+}else if(prevSeen.sig!==itemSig){
+/* Existing item was modified (new part, updated link, ttId, title, etc.) */
+const detectedAt=(item.updatedAt&&Date.parse(item.updatedAt)>Date.parse(prevSeen.at||0))?item.updatedAt:nowIso;
+item.updatedAt=detectedAt;
+item.isLatest=true;
+seenMap[k]={sig:itemSig,at:detectedAt};
+seenChanged=true;
+}else{
+if(item.updatedAt&&(!prevSeen.at||Date.parse(item.updatedAt)>Date.parse(prevSeen.at))){
+seenMap[k]={sig:itemSig,at:item.updatedAt};
+seenChanged=true;
+}else if(!item.updatedAt&&prevSeen.at){
+item.updatedAt=prevSeen.at;
+item.isLatest=true;
+}
+}
+
 let parent="";
-parts.forEach(part=>{parent=parent?parent+"/"+part:part;if(allowed(parent))folderSet.add(parent);});
-if(!/\.html?$/i.test(file))return;
-const raw=file.replace(/\.html?$/i,"").trim();
-const name=raw.toLowerCase()==="index"?(parts[parts.length-1]||raw):raw;
-const {title,year}=parseTitle(name),folder=parts.join("/");
-const key=path.replace(/\.html?$/i,"").toLowerCase();
-items.push({
-path,name,cleanTitle:title,year,folder,
-folderLabel:folder.replace(/\//g," › "),
-folderSegments:parts.slice(1),
-isMovie:path.toLowerCase().startsWith("movies/"),
-languages:detectLanguages(name+" "+folder),
-localThumb:images[key]||images[(folder+"/poster").toLowerCase()]||images[(folder+"/cover").toLowerCase()]||"",
-searchText:(name+" "+folder+" "+year).toLowerCase()
+item.folder.split("/").filter(Boolean).forEach(part=>{
+parent=parent?parent+"/"+part:part;
+folderSet.add(parent);
 });
 });
+if(seenChanged)saveSeenMap();
+
 allFolders=[...folderSet].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-allItems=items.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
-itemMap=new Map(allItems.map(x=>[x.path,x]));
+allItems=[...mergedMap.values()].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+itemMap=new Map();
+itemMapLower=new Map();
+partPlayMap=new Map();
+
+allItems.forEach(x=>{
+itemMap.set(x.path,x);
+itemMapLower.set(x.path.toLowerCase(),x);
+itemMapLower.set(x.path.replace(/\.html?$/i,"").toLowerCase(),x);
+if(x.ttId){
+itemMap.set(x.ttId,x);
+itemMapLower.set(x.ttId.toLowerCase(),x);
+}
+if(Array.isArray(x.parts)){
+x.parts.forEach(pt=>{
+if(pt.path){
+partPlayMap.set(pt.path.toLowerCase(),{item:x,part:pt});
+partPlayMap.set(pt.path.replace(/\.html?$/i,"").toLowerCase(),{item:x,part:pt});
+}
+});
+}
+});
+
+/* Build Latest Updates list (newest real updates ALWAYS at #1) */
+const latestSet=new Map();
+mergedMap.forEach((item,k)=>{
+if(item.updatedAt||item.isLatest)latestSet.set(k,item);
+});
+
+let sortedLatest=[...latestSet.values()].sort((a,b)=>{
+const da=Date.parse(a.updatedAt||0)||0;
+const db=Date.parse(b.updatedAt||0)||0;
+if(da!==db)return db-da;
+const fa=Date.parse(a.sourceFileDate||0)||0;
+const fb=Date.parse(b.sourceFileDate||0)||0;
+if(fa!==fb)return fb-fa;
+return (b.seqIndex||0)-(a.seqIndex||0);
+});
+
+/* Guarantee Latest Updates is never empty */
+if(sortedLatest.length<LATEST_SLIDER_LIMIT){
+const existingPaths=new Set(sortedLatest.map(x=>x.path));
+const fallback=[...allItems]
+.filter(x=>!existingPaths.has(x.path))
+.sort((a,b)=>{
+const da=Date.parse(a.sourceFileDate||0)||0;
+const db=Date.parse(b.sourceFileDate||0)||0;
+if(da!==db)return db-da;
+return (b.seqIndex||0)-(a.seqIndex||0);
+});
+sortedLatest=[...sortedLatest,...fallback.slice(0,LATEST_SLIDER_LIMIT-sortedLatest.length)];
 }
 
-function buildLatestItems(){
-latestItems=Object.keys(latestDates)
-.filter(path=>itemMap.has(path))
-.map(path=>({...itemMap.get(path),updatedAt:latestDates[path]}))
-.sort((a,b)=>Date.parse(b.updatedAt||0)-Date.parse(a.updatedAt||0));
+latestItems=sortedLatest;
 $("navLatestCount").textContent=latestItems.length;
 }
 
-function setRefreshState(loading){
-const btn=$("refreshBtn");
-if(!btn)return;
-btn.disabled=loading;
-btn.textContent=loading?"…":"↻";
+function findItemByPlayKey(playKey){
+const clean=String(playKey||"").trim().replace(/^\/+/,"");
+if(!clean)return null;
+return itemMap.get(clean)
+||itemMapLower.get(clean.toLowerCase())
+||itemMapLower.get(clean.replace(/\.html?$/i,"").toLowerCase())
+||null;
 }
 
-async function syncCollection(force=false){
-if(isSyncing)return false;
-let cachedIndex=null,cachedLatest=null;
-try{cachedIndex=JSON.parse(localStorage.getItem(INDEX_KEY)||"null");}catch(e){}
-try{cachedLatest=JSON.parse(localStorage.getItem(LATEST_KEY)||"null");}catch(e){}
-
-if(!force&&cachedIndex?.paths?.length&&Date.now()-(cachedIndex.time||0)<CHECK_TTL){
-return false;
-}
-
-isSyncing=true;
-setRefreshState(true);
-
+function getRepoSignature(repoData){
 try{
-/* PRIORITY 1: Unlimited catalog.json (0 GitHub API calls!) */
-const catalog=await fetchStaticCatalog();
-if(catalog){
-const sha=catalog.sha||BRANCH;
-currentHeadSha=sha;
-latestDates=catalog.dates||{};
-buildIndex(catalog.paths);
-buildLatestItems();
+return (repoData?.headSha||"")+"_"+hashString(JSON.stringify({
+j:repoData?.jsonPayloads||[],
+h:repoData?.htmlPaths||[],
+c:repoData?.commitUpdates?.itemDates||{}
+}));
+}catch(e){return String(Date.now());}
+}
+
+async function loadIndex(force=false){
+let cached=null;
+try{cached=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");}catch(e){}
+if(!force&&cached?.repoData){
+buildIndexFromRepoData(cached.repoData);
+lastRepoSignature=getRepoSignature(cached.repoData);
+refreshInBackground(false);
+return;
+}
 try{
-localStorage.setItem(INDEX_KEY,JSON.stringify({sha,time:Date.now(),paths:catalog.paths}));
-localStorage.setItem(LATEST_KEY,JSON.stringify({sha,time:Date.now(),dates:latestDates}));
-}catch(e){}
-buildDrawerFilters();
-renderLatestSlider();
-render();
-return true;
-}
-
-/* PRIORITY 2: Smart GitHub API Sync (fallback if catalog.json not created yet) */
-const cUrl="https://api.github.com/repos/"+OWNER+"/"+REPO+"/commits?sha="+BRANCH+"&per_page="+LATEST_COMMIT_LIMIT;
-const cRes=await fetch(cUrl,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
-if(!cRes.ok)throw new Error("GitHub API HTTP "+cRes.status);
-const commits=await cRes.json();
-if(!Array.isArray(commits)||!commits.length)throw new Error("Empty commit list");
-
-const headSha=commits[0].sha;
-currentHeadSha=headSha;
-const isNewCommit=!cachedIndex?.paths?.length||cachedIndex.sha!==headSha;
-let updated=false;
-
-if(isNewCommit||force){
-let paths;
-try{paths=await fetchGitHubTree(headSha);}
-catch(e){paths=await fetchJsDelivr(headSha);}
-if(paths&&paths.length){
-buildIndex(paths);
-try{localStorage.setItem(INDEX_KEY,JSON.stringify({sha:headSha,time:Date.now(),paths}));}catch(e){}
-updated=true;
-}
-}else{
-try{localStorage.setItem(INDEX_KEY,JSON.stringify({...cachedIndex,time:Date.now()}));}catch(e){}
-}
-
-if(isNewCommit||force||!cachedLatest?.dates||cachedLatest.sha!==headSha){
-const uncached=commits.filter(c=>!commitCache[c.sha]);
-let idx=0;
-
-async function worker(){
-while(idx<uncached.length){
-const commit=uncached[idx++];
-try{
-const details=await fetchCommitDetails(commit.sha);
-const date=details.commit?.committer?.date||details.commit?.author?.date||commit.commit?.committer?.date||"";
-if(details.files_truncated||!Array.isArray(details.files)){
-commitCache[commit.sha]={skipped:true,date,files:[]};
-continue;
-}
-const htmlFiles=details.files
-.map(f=>String(f.filename||"").replace(/^\/+/,""))
-.filter(p=>allowed(p)&&/\.html?$/i.test(p));
-
-if(htmlFiles.length>20){
-commitCache[commit.sha]={skipped:true,date,files:[]};
-}else{
-commitCache[commit.sha]={skipped:false,date,files:htmlFiles};
-}
-}catch(e){}
-}
-}
-if(uncached.length){
-await Promise.all([worker(),worker(),worker()]);
-saveCommitCache();
-}
-
-const dates={};
-commits.forEach(c=>{
-const entry=commitCache[c.sha];
-if(!entry||entry.skipped||!entry.date)return;
-entry.files.forEach(path=>{
-if(!dates[path]||Date.parse(entry.date)>Date.parse(dates[path])){
-dates[path]=entry.date;
-}
-});
-});
-latestDates=dates;
-try{localStorage.setItem(LATEST_KEY,JSON.stringify({sha:headSha,time:Date.now(),dates:latestDates}));}catch(e){}
-buildLatestItems();
-updated=true;
-}
-
-if(updated){
-buildDrawerFilters();
-renderLatestSlider();
-render();
-}
-return updated;
-
+const repoData=await fetchAllRepoData(true);
+buildIndexFromRepoData(repoData);
+lastRepoSignature=getRepoSignature(repoData);
+lastBgCheck=Date.now();
+try{localStorage.setItem(CACHE_KEY,JSON.stringify({time:Date.now(),repoData}));}catch(e){}
 }catch(e){
-console.warn("Sync fallback:",e);
-if(!allItems.length){
-let paths;
-try{paths=await fetchGitHubTree(BRANCH);}
-catch(err){paths=await fetchJsDelivr(BRANCH);}
-if(paths&&paths.length){
-buildIndex(paths);
-try{localStorage.setItem(INDEX_KEY,JSON.stringify({sha:"",time:Date.now(),paths}));}catch(err){}
-buildDrawerFilters();
-renderLatestSlider();
-render();
-return true;
+if(cached?.repoData){
+buildIndexFromRepoData(cached.repoData);
+return;
 }
 throw e;
 }
-return false;
+}
+
+async function refreshInBackground(manual=false){
+if(isRefreshing)return;
+isRefreshing=true;
+const btn=$("refreshLatestBtn");
+if(btn&&manual)btn.classList.add("spinning");
+try{
+const prevCount=allItems.length;
+const repoData=await fetchAllRepoData(manual);
+const sig=getRepoSignature(repoData);
+lastBgCheck=Date.now();
+try{localStorage.setItem(CACHE_KEY,JSON.stringify({time:Date.now(),repoData}));}catch(e){}
+if(manual||sig!==lastRepoSignature){
+const changed=sig!==lastRepoSignature;
+lastRepoSignature=sig;
+buildIndexFromRepoData(repoData);
+renderLatestSlider();
+render();
+if(manual){
+const diff=allItems.length-prevCount;
+showToast(changed?(diff>0?`Updated! +${diff} new added`:"Latest updates synced!"):"Already up to date");
+}else if(changed){
+showToast("New updates loaded!");
+}
+}
+}catch(e){
+if(manual)showToast("Refresh failed, try again");
 }finally{
-isSyncing=false;
-setRefreshState(false);
+isRefreshing=false;
+if(btn)btn.classList.remove("spinning");
 }
 }
+
+/* Auto-check for new GitHub updates when returning to tab */
+document.addEventListener("visibilitychange",()=>{
+if(document.visibilityState==="visible"&&Date.now()-lastBgCheck>30000){
+refreshInBackground(false);
+}
+});
 
 /* FILTERS */
 function getIndustryEntries(){
@@ -648,7 +1248,7 @@ let catHtml=`<button class="sub-item" data-cat-mode="home" data-cat-val="">All C
 
 allFolders.forEach(f=>{
 if(ROOT_FOLDERS.some(r=>r.toLowerCase()===f.toLowerCase()))return;
-const cnt=allItems.filter(x=>x.path.toLowerCase().startsWith(f.toLowerCase()+"/")).length;
+const cnt=allItems.filter(x=>x.folder.toLowerCase()===f.toLowerCase()||x.folder.toLowerCase().startsWith(f.toLowerCase()+"/")).length;
 if(!cnt)return;
 catHtml+=`<button class="sub-item" data-cat-mode="dir" data-cat-val="${esc(f)}">${esc(f.replace(/\//g," › "))}<span class="sub-count">${cnt}</span></button>`;
 });
@@ -660,7 +1260,7 @@ $("accIndustry").innerHTML=industries.length?industries.map(ind=>`<button class=
 const langCounts=new Map();
 allItems.forEach(item=>item.languages.forEach(l=>langCounts.set(l,(langCounts.get(l)||0)+1)));
 const langs=[...langCounts.entries()].sort((a,b)=>b[1]-a[1]);
-$("accLanguages").innerHTML=langs.length?langs.map(([lang,cnt])=>`<button class="sub-item" data-cat-mode="language" data-cat-val="${esc(lang)}">${esc(lang)}<span class="sub-count">${cnt}</span></button>`).join(""):'<div class="sub-empty">No language tags in filenames</div>';
+$("accLanguages").innerHTML=langs.length?langs.map(([lang,cnt])=>`<button class="sub-item" data-cat-mode="language" data-cat-val="${esc(lang)}">${esc(lang)}<span class="sub-count">${cnt}</span></button>`).join(""):'<div class="sub-empty">No language tags found</div>';
 
 buildGenresAccordion();
 document.querySelectorAll(".sub-item[data-cat-mode]").forEach(btn=>btn.onclick=()=>{navigate(btn.dataset.catMode,btn.dataset.catVal||"");closeDrawer();});
@@ -679,16 +1279,39 @@ $("chipBar").innerHTML=chips.map(c=>`<button class="chip ${(viewMode===c.mode&&(
 $("chipBar").querySelectorAll(".chip").forEach(btn=>btn.onclick=()=>navigate(btn.dataset.chipMode,btn.dataset.chipVal||""));
 }
 
-/* POSTERS */
+/* POSTERS & METADATA */
 async function findMovie(item){
 const key=getCacheKey(item);
 if(posterCache[key])return posterCache[key];
-const type=getType(item);
-const result=await api("/search?q="+encodeURIComponent(item.cleanTitle)+"&type="+type);
+
+const primaryType=getType(item);
+
+if(item.ttId){
+let meta=null,usedType=primaryType;
+for(const t of [primaryType,primaryType==="movie"?"series":"movie"]){
+try{
+const res=await api("/meta/"+t+"/"+encodeURIComponent(item.ttId));
+if(res?.meta&&res.meta.name){meta=res.meta;usedType=t;break;}
+}catch(e){}
+}
+const data={
+id:item.ttId,
+type:usedType,
+name:meta?.name||(isTTOnly(item.name)?item.ttId:item.name),
+poster:meta?.poster||apiImage(item.ttId,"poster","large"),
+background:meta?.background||apiImage(item.ttId,"background","large"),
+year:String(meta?.releaseInfo||item.year||""),
+rating:String(meta?.imdbRating||item.rating||""),
+genres:Array.isArray(meta?.genres)?meta.genres:[]
+};
+posterCache[key]=data;saveCache();return data;
+}
+
+const result=await api("/search?q="+encodeURIComponent(item.cleanTitle)+"&type="+primaryType);
 const movie=chooseResult(result.metas||[],item);
 if(!movie)throw new Error("Movie not found");
 const data={
-id:movie.id,type,name:movie.name||item.cleanTitle,
+id:movie.id,type:primaryType,name:movie.name||item.cleanTitle,
 poster:movie.poster||apiImage(movie.id,"poster","large"),
 background:movie.background||apiImage(movie.id,"background","large"),
 year:movie.releaseInfo||item.year||"",
@@ -697,11 +1320,28 @@ genres:Array.isArray(movie.genres)?movie.genres:[]
 };
 posterCache[key]=data;saveCache();return data;
 }
+
 function setImage(img,url){
 if(!img||!url)return;
+if(img.src===url&&img.classList.contains("loaded"))return;
 img.onload=()=>img.classList.add("loaded");
 img.onerror=()=>img.classList.remove("loaded");
 img.src=url;
+}
+function syncMatchingCards(item,data){
+document.querySelectorAll('.movie-card').forEach(card=>{
+if(card.dataset.path!==item.path)return;
+const img=card.querySelector("img.poster-img");
+if(img&&!item.localThumb&&data.poster)setImage(img,data.poster);
+const titleEl=card.querySelector(".movie-title");
+if(titleEl&&isTTOnly(titleEl.textContent)&&item.name)titleEl.textContent=item.name;
+const fbEl=card.querySelector(".poster-fallback b");
+if(fbEl&&isTTOnly(fbEl.textContent)&&item.name)fbEl.textContent=item.name;
+const rating=card.querySelector(".rating");
+if(rating&&data.rating&&!rating.textContent)rating.textContent="⭐ "+data.rating;
+const sub=card.querySelector(".movie-sub");
+if(sub&&!sub.dataset.keepFolder)sub.textContent=[data.year,data.rating?"IMDb "+data.rating:""].filter(Boolean).join(" • ")||item.folderLabel;
+});
 }
 function runQueue(){
 while(active<3&&queue.length){
@@ -710,14 +1350,13 @@ const task=queue.shift();active++;
 try{
 if(!task.img.isConnected)return;
 const data=await findMovie(task.item);
-setImage(task.img,data.poster);
-const card=task.img.closest(".movie-card");
-if(card){
-const rating=card.querySelector(".rating");
-if(rating&&data.rating)rating.textContent="⭐ "+data.rating;
-const sub=card.querySelector(".movie-sub");
-if(sub&&!sub.dataset.keepFolder)sub.textContent=[data.year,data.rating?"IMDb "+data.rating:""].filter(Boolean).join(" • ")||task.item.folderLabel;
+if(isTTOnly(task.item.name)&&data.name&&!isTTOnly(data.name)){
+task.item.name=data.year?`${data.name} (${String(data.year).slice(0,4)})`:data.name;
+task.item.cleanTitle=data.name;
+task.item.searchText=(task.item.name+" "+task.item.ttId+" "+task.item.folder+" "+task.item.year+" "+data.genres.join(" ")).toLowerCase();
 }
+if(!task.item.year&&data.year)task.item.year=String(data.year).slice(0,4);
+syncMatchingCards(task.item,data);
 }catch(e){}finally{active--;runQueue();}
 })();
 }
@@ -728,9 +1367,11 @@ queue=[];
 const imgs=document.querySelectorAll("img.poster-img");
 if(!("IntersectionObserver" in window)){
 imgs.forEach(img=>{
+if(img.dataset.bound==="1")return;
+img.dataset.bound="1";
 const item=itemMap.get(img.dataset.path);
 if(!item)return;
-if(item.localThumb)setImage(img,item.localThumb);
+if(item.localThumb){setImage(img,item.localThumb);if(isTTOnly(item.name))queue.push({img,item});}
 else queue.push({img,item});
 });
 runQueue();return;
@@ -739,19 +1380,37 @@ posterObserver=new IntersectionObserver(entries=>{
 entries.forEach(entry=>{
 if(!entry.isIntersecting)return;
 const img=entry.target;posterObserver.unobserve(img);
+if(img.dataset.bound==="1")return;
+img.dataset.bound="1";
 const item=itemMap.get(img.dataset.path);
 if(!item)return;
-if(item.localThumb){setImage(img,item.localThumb);return;}
+if(item.localThumb){
+setImage(img,item.localThumb);
+if(isTTOnly(item.name)){queue.push({img,item});runQueue();}
+return;
+}
+if(item.ttId&&!posterCache[getCacheKey(item)]){
+setImage(img,apiImage(item.ttId,"poster","large"));
+}
 queue.push({img,item});runQueue();
 });
 },{rootMargin:"260px"});
-imgs.forEach(img=>posterObserver.observe(img));
+imgs.forEach(img=>{
+if(img.dataset.bound!=="1")posterObserver.observe(img);
+});
 }
 
 function formatDate(date){
 if(!date)return "";
 const d=new Date(date);
 if(Number.isNaN(d.getTime()))return "";
+const now=new Date();
+const diffMs=now.getTime()-d.getTime();
+if(diffMs>=0&&diffMs<5*60*1000)return "Just now";
+const sameDay=d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate();
+if(sameDay)return "Today, "+d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",hour12:true});
+const yest=new Date(now);yest.setDate(now.getDate()-1);
+if(d.getFullYear()===yest.getFullYear()&&d.getMonth()===yest.getMonth()&&d.getDate()===yest.getDate())return "Yesterday";
 return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
 }
 function cardHTML(item,opts={}){
@@ -759,10 +1418,10 @@ const isNew=Boolean(opts.isNew),showDate=Boolean(opts.showDate&&item.updatedAt);
 return `<div class="movie-card" data-path="${esc(item.path)}">
 <div class="poster-wrap">
 ${isNew?'<span class="latest-label">NEW</span>':`<span class="tag-type">${item.isMovie?"MOVIE":"SERIES"}</span>`}
-${item.year?`<span class="tag-year">${esc(item.year)}</span>`:""}
+${item.year?`<span class="tag-year">${esc(String(item.year).slice(0,4))}</span>`:""}
 <div class="poster-fallback"><span>${item.isMovie?"🎬":"📺"}</span><b>${esc(item.name)}</b></div>
 <img class="poster-img" alt="${esc(item.name)}" loading="lazy" referrerpolicy="no-referrer" data-path="${esc(item.path)}">
-<span class="rating"></span><div class="play-pill">▶</div>
+<span class="rating">${item.rating?"⭐ "+esc(item.rating):""}</span><div class="play-pill">▶</div>
 </div>
 <div class="movie-meta">
 <div class="movie-title">${esc(item.name)}</div>
@@ -781,8 +1440,76 @@ if(!latestItems.length){slider.innerHTML='<div class="latest-empty">No recent up
 slider.innerHTML=latestItems.slice(0,LATEST_SLIDER_LIMIT).map(item=>cardHTML(item,{isNew:true,showDate:true,keepFolder:true})).join("");
 bindCards(slider);
 }
+
+/* ALL FOLDER SLIDERS */
+function renderFolderSliders(q){
+const wrap=$("folderSliders");
+if(q||!["home","movies","series","dir"].includes(viewMode)){
+wrap.classList.add("hidden");
+wrap.innerHTML="";
+return;
+}
+
+const grouped=new Map();
+allItems.forEach(item=>{
+const f=item.folder;
+if(viewMode==="movies"&&!item.isMovie)return;
+if(viewMode==="series"&&item.isMovie)return;
+if(viewMode==="dir"){
+const lowF=f.toLowerCase(),lowTarget=filterValue.toLowerCase();
+if(lowF!==lowTarget&&!lowF.startsWith(lowTarget+"/"))return;
+}
+if(!grouped.has(f))grouped.set(f,[]);
+grouped.get(f).push(item);
+});
+
+const folders=[...grouped.entries()].sort((a,b)=>{
+const aIsSeries=/^web\s*series/i.test(a[0])?1:0;
+const bIsSeries=/^web\s*series/i.test(b[0])?1:0;
+if(aIsSeries!==bIsSeries)return aIsSeries-bIsSeries;
+return a[0].localeCompare(b[0],undefined,{numeric:true});
+});
+
+if(!folders.length||(viewMode==="dir"&&folders.length===1&&folders[0][0].toLowerCase()===filterValue.toLowerCase())){
+wrap.classList.add("hidden");
+wrap.innerHTML="";
+return;
+}
+
+wrap.innerHTML=folders.map(([folder,items],idx)=>{
+const sorted=[...items].sort((a,b)=>{
+const da=Date.parse(a.updatedAt||0)||0;
+const db=Date.parse(b.updatedAt||0)||0;
+if(da!==db)return db-da;
+return a.name.localeCompare(b.name,undefined,{numeric:true});
+});
+const sliderId="folderSlider_"+idx;
+return `<section class="folder-slider-block">
+<div class="section-head">
+<div class="section-title"><span class="section-title-text">${esc(folder.replace(/\//g," › "))}</span><span class="folder-badge">${items.length}</span></div>
+<div class="latest-controls">
+<button class="view-all-btn" data-open-folder="${esc(folder)}">View All ›</button>
+<button class="slider-arrow" data-scroll-target="${sliderId}" data-scroll-dir="-1">❮</button>
+<button class="slider-arrow" data-scroll-target="${sliderId}" data-scroll-dir="1">❯</button>
+</div>
+</div>
+<div id="${sliderId}" class="latest-slider">${sorted.slice(0,FOLDER_SLIDER_LIMIT).map(item=>cardHTML(item,{keepFolder:true})).join("")}</div>
+</section>`;
+}).join("");
+
+wrap.classList.remove("hidden");
+bindCards(wrap);
+wrap.querySelectorAll("[data-open-folder]").forEach(btn=>btn.onclick=()=>navigate("dir",btn.dataset.openFolder));
+wrap.querySelectorAll("[data-scroll-target]").forEach(btn=>btn.onclick=()=>{
+const el=$(btn.dataset.scrollTarget);
+if(el)el.scrollBy({left:Number(btn.dataset.scrollDir)*300,behavior:"smooth"});
+});
+}
+
 $("slideLeft").onclick=()=>$("latestSlider").scrollBy({left:-300,behavior:"smooth"});
 $("slideRight").onclick=()=>$("latestSlider").scrollBy({left:300,behavior:"smooth"});
+$("latestViewAll").onclick=()=>navigate("latest");
+$("refreshLatestBtn").onclick=()=>refreshInBackground(true);
 
 /* FILTERED ITEMS */
 function getFilteredItems(){
@@ -796,7 +1523,7 @@ case "latest":return latestItems;
 case "movies":return allItems.filter(x=>x.isMovie);
 case "series":return allItems.filter(x=>!x.isMovie);
 case "watchlist":return watchlist.map(p=>itemMap.get(p)).filter(Boolean);
-case "dir":return allItems.filter(x=>x.path.toLowerCase().startsWith(filterValue.toLowerCase()+"/"));
+case "dir":return allItems.filter(x=>x.folder.toLowerCase()===filterValue.toLowerCase()||x.folder.toLowerCase().startsWith(filterValue.toLowerCase()+"/"));
 case "industry":return allItems.filter(x=>x.folderSegments.some(s=>s.toLowerCase()===filterValue.toLowerCase()));
 case "language":return allItems.filter(x=>x.languages.some(l=>l.toLowerCase()===filterValue.toLowerCase()));
 case "genre":return allItems.filter(x=>getItemGenres(x).some(g=>g.toLowerCase()===filterValue.toLowerCase()));
@@ -824,10 +1551,12 @@ function render(){
 const q=$("search").value.trim();
 $("searchClear").classList.toggle("show",q.length>0);
 document.querySelectorAll(".drawer-item[data-nav]").forEach(btn=>btn.classList.toggle("active",!q&&btn.dataset.nav===viewMode));
-buildChipBar();
+buildChipBar();buildDrawerFilters();
 
 const showLatest=viewMode==="home"&&!q&&latestItems.length>0;
 $("latestSection").classList.toggle("hidden",!showLatest);
+renderFolderSliders(q);
+
 $("sectionTitle").textContent=getSectionTitle(q);
 $("clearFilterBtn").classList.toggle("hidden",!q&&viewMode==="home");
 
@@ -836,8 +1565,8 @@ $("sectionCount").textContent="Help";$("pagination").innerHTML="";
 $("content").innerHTML=`<div class="faq-list">
 <div class="faq-card"><div class="faq-q">How do I play a movie or web series?</div><div class="faq-a">Tap any poster card to open its details and tap WATCH NOW to launch the player.</div></div>
 <div class="faq-card"><div class="faq-q">How do I save items to Watchlist?</div><div class="faq-a">Inside any movie or series popup, tap ＋ Watchlist.</div></div>
-<div class="faq-card"><div class="faq-q">How does the collection update?</div><div class="faq-a">New movies and web series sync automatically, or tap ↻ in the top bar for instant refresh.</div></div>
-<div class="faq-card"><div class="faq-q">Why are some genres missing?</div><div class="faq-a">Genres populate automatically as poster metadata loads.</div></div>
+<div class="faq-card"><div class="faq-q">How does the collection update?</div><div class="faq-a">New movies and web series load automatically from the Movies and Web Series JSON folders and recent GitHub updates.</div></div>
+<div class="faq-card"><div class="faq-q">Why are some genres missing?</div><div class="faq-a">Genres populate automatically from JSON or poster metadata.</div></div>
 </div>`;
 return;
 }
@@ -851,7 +1580,7 @@ $("sectionCount").textContent=total?`${start+1}–${end} of ${total}`:"0 items";
 
 if(!total){
 $("pagination").innerHTML="";
-$("content").innerHTML=`<div class="status">${viewMode==="watchlist"?"Your watchlist is empty. Open any poster and tap ＋ Watchlist to save it here.":viewMode==="latest"?"No recent GitHub updates found yet.":"No movies or series matched your selection."}</div>`;
+$("content").innerHTML=`<div class="status">${viewMode==="watchlist"?"Your watchlist is empty. Open any poster and tap ＋ Watchlist to save it here.":viewMode==="latest"?"No recent updates found yet.":"No movies or series matched your selection."}</div>`;
 setupPosters();return;
 }
 $("content").innerHTML='<div class="poster-grid">'+pageItems.map(item=>cardHTML(item,{
@@ -892,48 +1621,138 @@ $("clearFilterBtn").onclick=()=>navigate("home");
 $("search").addEventListener("input",()=>{currentPage=1;render();});
 $("searchClear").onclick=()=>{$("search").value="";currentPage=1;render();};
 
-/* PLAYER - Bypasses GitHub Raw/CDN cache */
-async function openWebView(path){
-if(!path||path.includes("..")||!allowed(path))return;
-$("latestSection").classList.add("hidden");
-$("mainHead").classList.add("hidden");$("pagination").innerHTML="";
-$("content").innerHTML='<div class="status">Player loading...</div>';
-const ref=currentHeadSha||BRANCH;
-const bust=ref===BRANCH?"?t="+Date.now():"";
-const urls=[
-"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+ref+"/"+encodePath(path)+bust,
-"https://cdn.jsdelivr.net/gh/"+OWNER+"/"+REPO+"@"+ref+"/"+encodePath(path)
+/* PLAY -> REDIRECT TO FILMY4U WORKER */
+async function openWebView(playKey,customTitle=""){
+if(!playKey||playKey.includes(".."))return;
+$("redirectScreen").classList.add("show");
+$("redirectMsg").textContent="Opening Player...";
+
+/* 1. Direct tt ID in ?play=tt21108804 */
+if(/^tt\d{5,}/i.test(playKey.trim())){
+redirectToFilmy4u(playKey.trim(),customTitle);
+return;
+}
+
+/* 2. Match specific Web Series part or main item */
+const cleanKey=String(playKey||"").trim().replace(/^\/+/,"");
+let partMatch=partPlayMap.get(cleanKey.toLowerCase())||partPlayMap.get(cleanKey.replace(/\.html?$/i,"").toLowerCase())||null;
+let item=partMatch?partMatch.item:findItemByPlayKey(cleanKey);
+
+if(!item){
+try{
+await loadIndex(true);
+partMatch=partPlayMap.get(cleanKey.toLowerCase())||partPlayMap.get(cleanKey.replace(/\.html?$/i,"").toLowerCase())||null;
+item=partMatch?partMatch.item:findItemByPlayKey(cleanKey);
+}catch(e){}
+}
+
+const activePart=partMatch?.part||null;
+const title=customTitle||(activePart&&item?.parts?.length>1?(item.name+" - "+activePart.label):item?.name)||"";
+
+/* 3. Redirect to filmy4u worker using tt ID */
+const ttSlug=activePart?.ttPlaySlug||activePart?.ttId||item?.ttPlaySlug||item?.ttId||"";
+if(ttSlug){
+redirectToFilmy4u(ttSlug,title);
+return;
+}
+
+/* 4. Direct external player URL in JSON */
+const directUrl=activePart?.playUrl||item?.playUrl||(/^https?:\/\//i.test(playKey)?playKey:"");
+if(directUrl&&!/\.html?(\?.*)?$/i.test(directUrl)){
+window.location.replace(directUrl);
+return;
+}
+
+/* 5. Backup: If old .html exists in repo, extract tt ID and redirect to filmy4u, else load HTML */
+const ep=encodePath(cleanKey);
+const urls=directUrl?[directUrl]:[
+"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/"+ep,
+"https://cdn.jsdelivr.net/gh/"+OWNER+"/"+REPO+"@"+BRANCH+"/"+ep
 ];
 for(const url of urls){
 try{
-const res=await fetch(url,{cache:"no-store"});if(!res.ok)continue;
+const res=await fetch(url);if(!res.ok)continue;
 const html=await res.text();
+const ttInside=extractTT(html);
+if(ttInside){
+redirectToFilmy4u(ttInside,title);
+return;
+}
 document.open();document.write(html);document.close();return;
 }catch(e){}
 }
-$("content").innerHTML='<div class="status">Movie file load failed.</div>';
+
+/* 6. Auto-resolve tt ID from title via StreamX and redirect to filmy4u */
+try{
+const fallbackItem=item||{
+cleanTitle:parseTitle(cleanKey.split("/").pop().replace(/\.html?$/i,"")).title,
+year:parseTitle(cleanKey).year,
+isMovie:!/^web\s*series/i.test(cleanKey)
+};
+const meta=await findMovie(fallbackItem);
+const resolvedTT=extractTT(meta?.id);
+if(resolvedTT){
+redirectToFilmy4u(resolvedTT,title||meta.name||fallbackItem.cleanTitle);
+return;
+}
+}catch(e){}
+
+$("redirectScreen").classList.remove("show");
+$("latestSection").classList.add("hidden");
+$("folderSliders").classList.add("hidden");
+$("mainHead").classList.add("hidden");
+$("pagination").innerHTML="";
+$("content").innerHTML='<div class="status">Movie player link not found.</div>';
 }
 
 /* DETAILS MODAL */
 function closeModal(){$("modal").classList.remove("show");currentMovie=null;}
+function renderModalParts(item){
+const wrap=$("detailPartsWrap"),row=$("detailParts");
+if(item.isMovie||!Array.isArray(item.parts)||item.parts.length<=1){
+wrap.classList.add("hidden");
+row.innerHTML="";
+return;
+}
+const uniqueTargets=new Set(item.parts.map(p=>(p.ttPlaySlug||p.playUrl||p.path||"").toLowerCase()));
+if(uniqueTargets.size<=1){
+wrap.classList.add("hidden");
+row.innerHTML="";
+return;
+}
+wrap.classList.remove("hidden");
+row.innerHTML=item.parts.map((pt,idx)=>`<button type="button" class="part-pill ${idx===0?"active":""}" data-part-idx="${idx}">${esc(pt.label)}</button>`).join("");
+const firstPart=item.parts[0];
+$("watchBtn").href="?play="+encodeURIComponent(firstPart.path||item.path);
+row.querySelectorAll(".part-pill").forEach(btn=>btn.onclick=()=>{
+row.querySelectorAll(".part-pill").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+const pt=item.parts[Number(btn.dataset.partIdx)];
+if(pt)$("watchBtn").href="?play="+encodeURIComponent(pt.path||item.path);
+});
+}
+
 async function showDetails(item){
 $("modal").classList.add("show");
 $("detailTitle").textContent=item.name;
-$("detailMeta").textContent="Loading movie information...";
-$("detailDesc").textContent="Please wait...";
-$("detailGenres").textContent="Loading...";
-$("detailCast").textContent="Loading...";
+$("detailMeta").textContent=[item.year,item.runtime,item.rating?"⭐ IMDb "+item.rating:""].filter(Boolean).join(" • ")||"Loading movie information...";
+$("detailDesc").textContent=item.description||"Please wait...";
+$("detailGenres").textContent=item.genres.length?item.genres.join(" • "):"Loading...";
+$("detailCast").textContent=item.cast||item.director?("Cast: "+(item.cast||"Not available")+" | Director: "+(item.director||"Not available")):"Loading...";
 $("detailFacts").textContent="";
-$("scores").innerHTML="";$("detailBackdrop").src="";
+$("scores").innerHTML=item.rating?`<span class="score">⭐ IMDb ${esc(item.rating)}</span>`:"";
+$("detailBackdrop").src=item.backdrop||item.localThumb||(item.ttId?apiImage(item.ttId,"background","large"):"");
+
 $("watchBtn").href="?play="+encodeURIComponent(item.path);
+renderModalParts(item);
+
 updateModalWatchlistBtn(item.path);currentMovie=item;
 
 try{
 const data=await findMovie(item);
 if(currentMovie!==item)return;
-$("detailTitle").textContent=data.name;
-$("detailBackdrop").src=data.background;
-$("detailBackdrop").onerror=()=>{$("detailBackdrop").src=apiImage(data.id,"background","large");};
+if(!item.backdrop)$("detailBackdrop").src=data.background;
+$("detailBackdrop").onerror=()=>{$("detailBackdrop").src=item.localThumb||apiImage(data.id,"background","large");};
 
 const [metaResult,scoreResult,creditResult]=await Promise.allSettled([
 api("/meta/"+data.type+"/"+encodeURIComponent(data.id)),
@@ -945,13 +1764,14 @@ if(currentMovie!==item)return;
 const meta=metaResult.status==="fulfilled"?(metaResult.value.meta||{}):{};
 const scores=scoreResult.status==="fulfilled"?scoreResult.value:{};
 const credits=creditResult.status==="fulfilled"?creditResult.value:{};
-$("detailTitle").textContent=meta.name||data.name;
-const rating=meta.imdbRating||scores.imdb?.rating||data.rating;
-const year=meta.releaseInfo||data.year,runtime=meta.runtime||"";
-$("detailMeta").textContent=[year,runtime,rating?"⭐ IMDb "+rating:""].filter(Boolean).join(" • ")||"Movie";
-$("detailDesc").textContent=meta.description||meta.overview||"Description not available.";
+const finalTitle=(!isTTOnly(item.name)?item.name:"")||meta.name||data.name;
+$("detailTitle").textContent=finalTitle;
+const rating=item.rating||meta.imdbRating||scores.imdb?.rating||data.rating;
+const year=item.year||meta.releaseInfo||data.year,runtime=item.runtime||meta.runtime||"";
+$("detailMeta").textContent=[year,runtime,rating?"⭐ IMDb "+rating:""].filter(Boolean).join(" • ")||(item.isMovie?"Movie":"Web Series");
+$("detailDesc").textContent=item.description||meta.description||meta.overview||"Description not available.";
 
-const genreList=meta.genres||data.genres||[];
+const genreList=item.genres.length?item.genres:(meta.genres||data.genres||[]);
 if(Array.isArray(genreList)&&genreList.length){
 const k=getCacheKey(item);
 if(posterCache[k]){posterCache[k].genres=genreList;saveCache();buildGenresAccordion();}
@@ -959,7 +1779,7 @@ if(posterCache[k]){posterCache[k].genres=genreList;saveCache();buildGenresAccord
 $("detailGenres").textContent=Array.isArray(genreList)&&genreList.length?genreList.join(" • "):"Not available";
 
 let scoreHTML="";
-if(scores.imdb?.rating)scoreHTML+=`<span class="score">⭐ IMDb ${esc(scores.imdb.rating)}</span>`;
+if(scores.imdb?.rating||item.rating)scoreHTML+=`<span class="score">⭐ IMDb ${esc(scores.imdb?.rating||item.rating)}</span>`;
 if(scores.rottenTomatoes?.critics?.score!=null)scoreHTML+=`<span class="score">🍅 RT ${esc(scores.rottenTomatoes.critics.score)}%</span>`;
 if(scores.metacritic?.critics?.score!=null)scoreHTML+=`<span class="score">Metacritic ${esc(scores.metacritic.critics.score)}</span>`;
 $("scores").innerHTML=scoreHTML;
@@ -967,7 +1787,7 @@ $("scores").innerHTML=scoreHTML;
 const cast=(credits.cast||[]).slice(0,10).map(x=>x.name);
 const directors=(credits.directors||[]).map(x=>x.name);
 const crew=(credits.crew||[]).filter(x=>["director","writer"].includes(x.role)).map(x=>x.name);
-$("detailCast").textContent="Cast: "+(cast.join(", ")||"Not available")+" | Director: "+(directors.join(", ")||crew.join(", ")||"Not available");
+$("detailCast").textContent="Cast: "+(item.cast||cast.join(", ")||"Not available")+" | Director: "+(item.director||directors.join(", ")||crew.join(", ")||"Not available");
 
 const facts=meta.facts||{};
 $("detailFacts").textContent=[
@@ -979,10 +1799,12 @@ facts.productionCompanies?"Production: "+facts.productionCompanies:""
 
 }catch(e){
 if(currentMovie!==item)return;
-$("detailMeta").textContent="Movie information unavailable";
-$("detailDesc").textContent="Metadata service is temporarily unavailable. You can still open the movie.";
-$("detailGenres").textContent="Not available";
-$("detailCast").textContent="Not available";
+if(!item.description){
+$("detailMeta").textContent=[item.year,item.folderLabel].filter(Boolean).join(" • ")||(item.isMovie?"Movie":"Web Series");
+$("detailDesc").textContent="Metadata service is temporarily unavailable. You can still open the player.";
+}
+if(!item.genres.length)$("detailGenres").textContent="Not available";
+if(!item.cast&&!item.director)$("detailCast").textContent="Not available";
 }
 }
 $("modalWatchlistBtn").onclick=()=>{if(currentMovie)toggleWatchlist(currentMovie.path);};
@@ -998,7 +1820,7 @@ else if(p.get("view")==="movies"){viewMode="movies";filterValue="";}
 else if(p.get("view")==="series"){viewMode="series";filterValue="";}
 else if(p.get("watchlist")==="1"){viewMode="watchlist";filterValue="";}
 else if(p.get("faq")==="1"){viewMode="faq";filterValue="";}
-else if(p.get("dir")&&allowed(p.get("dir"))){viewMode="dir";filterValue=p.get("dir");}
+else if(p.get("dir")){viewMode="dir";filterValue=p.get("dir");}
 else if(p.get("industry")){viewMode="industry";filterValue=p.get("industry");}
 else if(p.get("lang")){viewMode="language";filterValue=p.get("lang");}
 else if(p.get("genre")){viewMode="genre";filterValue=p.get("genre");}
@@ -1006,41 +1828,39 @@ else{viewMode="home";filterValue="";}
 currentPage=1;
 }
 window.addEventListener("popstate",()=>{
-const play=new URLSearchParams(location.search).get("play");
-if(play){openWebView(play);return;}
+const p=new URLSearchParams(location.search);
+const play=p.get("play");
+if(play){openWebView(play,p.get("title")||"");return;}
+$("redirectScreen").classList.remove("show");
 $("mainHead").classList.remove("hidden");
 applyRouteFromURL();render();
 });
 
 /* INIT */
 async function init(){
-try{
-let cached=null;
-try{cached=JSON.parse(localStorage.getItem(INDEX_KEY)||"null");}catch(e){}
-if(cached?.sha)currentHeadSha=cached.sha;
+const p=new URLSearchParams(location.search);
+const play=p.get("play");
 
-const play=new URLSearchParams(location.search).get("play");
 if(play){
-openWebView(play);
+$("redirectScreen").classList.add("show");
+if(/^tt\d{5,}/i.test(play.trim())){
+redirectToFilmy4u(play.trim(),p.get("title")||"");
 return;
 }
-
-applyRouteFromURL();
-
-if(cached?.paths?.length){
-buildIndex(cached.paths);
-buildLatestItems();
-buildDrawerFilters();
-renderLatestSlider();
-render();
-syncCollection(false);
-}else{
-await syncCollection(true);
 }
 
+try{
+const force=p.get("refresh")==="1";
+await loadIndex(force);
+if(play){openWebView(play,p.get("title")||"");return;}
+
+applyRouteFromURL();
+renderLatestSlider();
+render();
 }catch(e){
+$("redirectScreen").classList.remove("show");
 $("sectionCount").textContent="Error";
-$("content").innerHTML='<div class="status">GitHub data load failed.<br>'+esc(e.message)+'<br><br>Check that your repository is public and reload the page.</div>';
+$("content").innerHTML='<div class="status">Data load failed.<br>'+esc(e.message)+'<br><br>Check that Filmyduniya66/Thala66-Player repo is public and Movies / Web Series folders have valid JSON files.</div>';
 }
 }
 init();
