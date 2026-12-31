@@ -332,6 +332,46 @@ function safe(s){
  }[c]));
 }
 
+/* Title Formatter: Year (2026), Languages [Hindi + Kannada], FilmyCab -> Filmyduniya66 */
+function formatDisplayTitle(raw){
+ let t = String(raw || "").trim();
+ if(!t) return "";
+
+ // 1) FilmyCab ni jagya ae Filmyduniya66
+ t = t.replace(/\bfilmycab(?:\.[a-z0-9]+)?\b/gi, "Filmyduniya66");
+
+ // 2) Year ne () bracket ma muko
+ t = t.replace(/(^|[^\(\[\d])((?:19|20)\d{2})(?=$|[^\)\]\d])/, "$1($2)");
+
+ // 3) Languages ne [] bracket ma muko
+ const LANG_WORD = "(?:Hindi|English|Eng|Tamil|Telugu|Kannada|Malayalam|Punjabi|Gujarati|Marathi|Bengali|Korean|Japanese|Spanish|French|Chinese)";
+ const LANG_TOKEN = `${LANG_WORD}(?:\\s+\\d\\.\\d)?`;
+ const langRe = new RegExp(`\\[?\\b(${LANG_TOKEN}(?:(?:\\s*[+&,-]\\s*|\\s+)${LANG_TOKEN})*)\\b\\]?`, "gi");
+ const tokenExtractRe = new RegExp(LANG_TOKEN, "gi");
+
+ const formatLangs = str => str.replace(langRe, (_, group) => {
+  const parts = (group.match(tokenExtractRe) || []).map(tok =>
+   tok.replace(/^[a-z]+/i, w =>
+    w.toLowerCase() === "eng"
+     ? "English"
+     : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()
+   )
+  );
+  const unique = [...new Set(parts)];
+  return unique.length ? `[${unique.join(" + ")}]` : group;
+ });
+
+ const yrMatch = t.match(/\((?:19|20)\d{2}\)/);
+ if(yrMatch){
+  const idx = yrMatch.index + yrMatch[0].length;
+  t = t.slice(0, idx) + formatLangs(t.slice(idx));
+ } else {
+  t = formatLangs(t);
+ }
+
+ return t.replace(/\s+/g, " ").trim();
+}
+
 function classify(name, item){
  const s = (name + " " + (item?.title || "") + " " + (item?.category || "")).toLowerCase();
  if(item && typeof item === "object" && item.category){
@@ -439,7 +479,7 @@ function parseTitle(raw){
  const ym = s.match(/\b(19|20)\d{2}\b/);
  const year = ym ? ym[0] : "";
  let title = s
-  .split(/(?:\b(?:19|20)\d{2}\b|dual\s*audio|multi\s*audio|hindi|tamil|telugu|malayalam|kannada|english|web[- ]?dl|hdrip|bluray|ds4k|480p|720p|1080p|4k|hevc|esub|hc[- ]?esub|movie|full\s*movie|filmycab|season|s0?\d)/i)[0]
+  .split(/(?:\b(?:19|20)\d{2}\b|dual\s*audio|multi\s*audio|hindi|tamil|telugu|malayalam|kannada|english|web[- ]?dl|hdrip|bluray|ds4k|480p|720p|1080p|4k|hevc|esub|hc[- ]?esub|movie|full\s*movie|filmycab|filmyduniya66|season|s0?\d)/i)[0]
   .replace(/[-_().|[\]:]/g," ")
   .replace(/\s+/g," ")
   .trim();
@@ -587,10 +627,8 @@ function resolveMedia(rawTitle, isSeries){
  if(inFlight.has(normKey)) return inFlight.get(normKey);
 
  const promise = (async () => {
-  // 1) StreamX API (Primary)
   let info = await findStreamx(rawTitle, isSeries);
 
-  // 2) Fallbacks if StreamX has no match
   if(!info || !info.poster){
    let fbUrl = await fetchImdbJsonp(year ? `${title} ${year}` : title);
    if(!fbUrl) fbUrl = await fetchImdbJsonp(title);
@@ -631,7 +669,7 @@ function attachImgToBox(box, primary, fallback){
  box.appendChild(img);
 }
 
-/* Concurrency Queue (ek sathe 5 requests jethi smooth load thay) */
+/* Concurrency Queue */
 const fetchQueue = [];
 let activeFetches = 0;
 
@@ -767,14 +805,14 @@ function renderCategoryControls(){
 function renderTrending(){
  const entries = getEntries().slice(0, 10);
  document.getElementById("trendingRow").innerHTML = entries.map(([name, item]) => {
-  const title = item.title || name;
+  const rawTitle = item.title || name;
   const cat = classify(name, item);
-  const isSeries = isSeriesCategory(cat, title);
-  const parsed = parseTitle(title).title || title;
+  const isSeries = isSeriesCategory(cat, rawTitle);
+  const parsed = parseTitle(rawTitle).title || formatDisplayTitle(rawTitle);
   const link = `?movie=${encodeURIComponent(name)}&cat=${encodeURIComponent(activeCat)}`;
-  return `<a class="trend-card" href="${safe(link)}" data-auto-poster="${safe(title)}" data-is-series="${isSeries ? "1" : "0"}">
+  return `<a class="trend-card" href="${safe(link)}" data-auto-poster="${safe(rawTitle)}" data-is-series="${isSeries ? "1" : "0"}">
    <div class="trend-fallback"><span>🎬</span>${safe(parsed)}</div>
-   ${posterImgHtml(item, title, isSeries)}
+   ${posterImgHtml(item, rawTitle, isSeries)}
   </a>`;
  }).join("");
 }
@@ -783,8 +821,9 @@ function renderGrid(){
  const q = document.getElementById("searchInput").value.trim().toLowerCase();
  const list = getEntries().filter(([name, item]) => {
   const catMatch = activeCat === "All" ? true : classify(name, item) === activeCat;
-  const title = (item.title || name).toLowerCase();
-  const qMatch = !q || name.toLowerCase().includes(q) || title.includes(q);
+  const rawTitle = item.title || name;
+  const dispTitle = formatDisplayTitle(rawTitle).toLowerCase();
+  const qMatch = !q || name.toLowerCase().includes(q) || rawTitle.toLowerCase().includes(q) || dispTitle.includes(q);
   return catMatch && qMatch;
  });
 
@@ -792,25 +831,26 @@ function renderGrid(){
  document.getElementById("trendingSection").classList.toggle("hidden", Boolean(q));
 
  document.getElementById("movieGrid").innerHTML = list.map(([name, item]) => {
-  const title = item.title || name;
+  const rawTitle = item.title || name;
+  const displayTitle = formatDisplayTitle(rawTitle);
   const cat = classify(name, item);
-  const isSeries = isSeriesCategory(cat, title);
+  const isSeries = isSeriesCategory(cat, rawTitle);
   const qualities = getQualities(item);
-  const qBadge = detectQualityBadge(title, qualities);
-  const lBadge = detectLangBadge(title, cat);
+  const qBadge = detectQualityBadge(rawTitle, qualities);
+  const lBadge = detectLangBadge(rawTitle, cat);
   const link = `?movie=${encodeURIComponent(name)}&cat=${encodeURIComponent(activeCat)}`;
 
   return `<a class="card" href="${safe(link)}">
-   <div class="card-poster" data-auto-poster="${safe(title)}" data-is-series="${isSeries ? "1" : "0"}">
+   <div class="card-poster" data-auto-poster="${safe(rawTitle)}" data-is-series="${isSeries ? "1" : "0"}">
     <span class="ico">🎬</span>
-    ${posterImgHtml(item, title, isSeries)}
+    ${posterImgHtml(item, rawTitle, isSeries)}
    </div>
    <div class="card-overlay">
     <div class="badges">
      <span class="b-q">${safe(qBadge)}</span>
      <span class="b-lang">${safe(lBadge)}</span>
     </div>
-    <div class="card-title">${safe(title)}</div>
+    <div class="card-title">${safe(displayTitle)}</div>
    </div>
   </a>`;
  }).join("");
@@ -832,13 +872,14 @@ async function renderDetail(movieKey, cat){
   return;
  }
 
- const title = item.title || movieKey;
+ const rawTitle = item.title || movieKey;
+ const displayTitle = formatDisplayTitle(rawTitle);
  const realCat = classify(movieKey, item);
- const isSeries = isSeriesCategory(realCat, title);
+ const isSeries = isSeriesCategory(realCat, rawTitle);
  const qualities = getQualities(item);
- const qBadge = detectQualityBadge(title, qualities);
- const lBadge = detectLangBadge(title, realCat);
- document.title = title + " - FILMYDUNIYA66";
+ const qBadge = detectQualityBadge(rawTitle, qualities);
+ const lBadge = detectLangBadge(rawTitle, realCat);
+ document.title = displayTitle;
 
  const dlHtml = qualities.length
   ? qualities.map(([label, url]) =>
@@ -850,9 +891,9 @@ async function renderDetail(movieKey, cat){
   <div class="detail-card">
    <div class="detail-poster" id="detailPosterBox">
     <span class="ico">🎬</span>
-    ${posterImgHtml(item, title, isSeries)}
+    ${posterImgHtml(item, rawTitle, isSeries)}
    </div>
-   <h1 class="detail-title">${safe(title)}</h1>
+   <h1 class="detail-title">${safe(displayTitle)}</h1>
    <div class="detail-badges" id="detailBadges">
     <span class="b-q">${safe(qBadge)}</span>
     <span class="b-lang">${safe(lBadge)}</span>
@@ -864,8 +905,7 @@ async function renderDetail(movieKey, cat){
   </div>
  `;
 
- // StreamX API parthi Poster + Rating + Plot load karo
- const info = await resolveMedia(title, isSeries);
+ const info = await resolveMedia(rawTitle, isSeries);
  const box = document.getElementById("detailPosterBox");
  if(info && info.poster && box && !box.querySelector("img")){
   attachImgToBox(box, info.poster, info.fallback);
