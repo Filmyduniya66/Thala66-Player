@@ -1,5 +1,24 @@
 [
   {
+    "id": "tt21357150",
+    "title": "Avengers: Doomsday",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/3DSrNTHvf7Kiaz6yCqx1665pm9T.jpg",
+    "industry": "Hollywood"
+  },
+  {
     "id": "tt2012616",
     "title": "Motor City",
     "year": 2026,

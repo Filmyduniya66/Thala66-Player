@@ -1,5 +1,23 @@
 [
   {
+    "id": "tt30495117",
+    "title": "The Twin",
+    "year": 2027,
+    "type": "series",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/7efTKzY9TpGFWMWIEpYLZSsrR3r.jpg",
+    "industry": "Hollywood"
+  },
+  {
     "id": "tt10839422",
     "title": "Sex/Life",
     "year": 2023,
