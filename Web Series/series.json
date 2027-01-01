@@ -1,5 +1,51 @@
 [
   {
+    "id": "tt12809988",
+    "title": "Sweet Tooth",
+    "year": 2024,
+    "type": "series",
+    "genres": [
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/rgMfhcrVZjuy5b7Pn0KzCRCEnMX.jpg",
+    "industry": "Hollywood"
+  },
+  {
+    "id": "tt33184638",
+    "title": "Has Fallen",
+    "year": 2024,
+    "type": "series",
+    "genres": [
+      "Action & Adventure",
+      "War & Politics"
+    ],
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/eyK6fy2NWfjmyBjUvRAR14FynPK.jpg"
+  },
+  {
+    "id": "tt10840884",
+    "title": "Taish",
+    "year": 2020,
+    "type": "series",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/clqDiAkzbxek8memfTpMKY2z3vU.jpg",
+    "industry": "Bollywood"
+  },
+  {
     "id": "tt30495117",
     "title": "The Twin",
     "year": 2027,

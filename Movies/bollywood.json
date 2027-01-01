@@ -1,5 +1,42 @@
 [
   {
+    "id": "tt24268454",
+    "title": "The Kerala Story",
+    "year": 2023,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/g70f3hwn5jPaNzqPssoa9unlawo.jpg",
+    "industry": "Bollywood"
+  },
+  {
+    "id": "tt39310158",
+    "title": "The Kerala Story 2",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/v9OG6fgNeaAvSn98BuNpOQsKYTn.jpg",
+    "industry": "Bollywood"
+  },
+  {
     "id": "tt1954470",
     "title": "Gangs of Wasseypur - Part 1",
     "year": 2012,
