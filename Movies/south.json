@@ -16,6 +16,45 @@
     "industry": "South"
   },
   {
+    "id": "tt30224274",
+    "title": "M4M: Motive for Murder",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/FcoRfDLRwiAcNCd5SmeDIIeea7.jpg",
+    "industry": "South"
+  },
+  {
+    "id": "tt39910244",
+    "title": "Achyuta Avataaram",
+    "year": 2026,
+    "type": "movie",
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "languages": [
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w342/pH5QDBV55imyvC31MMdxTtHUT6t.jpg",
+    "industry": "South"
+  },
+  {
     "id": "tt40919730",
     "title": "Mayan - Chapter 1",
     "year": 2026,
